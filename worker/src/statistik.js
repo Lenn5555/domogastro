@@ -1,8 +1,14 @@
 // Eigene Besucherstatistik (Lenn 2026-11-26): ohne Cookies, ohne Einwilligung, ohne IP oder Kennung.
 // Gespeichert werden nur Tageszähler je Ereignis und Quelle, z. B. „2026-11-26 · einstieg · google · 12“.
+// Lenn 2026-11-29: zusätzlich Warenkorbwert. Beim Öffnen der Warenkorbseite („korbseite“) und beim Beginn der Kasse
+// speichern wir je Ereignis eine Zeile mit Tag, Netto-Warenwert und Artikeln – ohne Uhrzeit, IP oder Kennung.
 import { Fehler } from "./hilfe.js";
+import KATALOG from "./katalog.json" with { type: "json" };
+import AKTION from "../../daten/aktion.json" with { type: "json" };
+import { stueckpreis } from "./steuer.js";
 
-export const EREIGNISSE = ["seite", "einstieg", "produkt", "warenkorb", "kasse", "bestellung"];
+export const EREIGNISSE = ["seite", "einstieg", "produkt", "warenkorb", "korbseite", "kasse", "bestellung"];
+export const MIT_WERT = ["korbseite", "kasse"];
 export const QUELLEN = ["ads", "google", "andere", "direkt"];
 
 // Tag in deutscher Zeit, damit ein Abendbesuch nicht im nächsten Tag landet
@@ -10,11 +16,29 @@ export function tag(d = new Date()) {
   return new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Berlin" }).format(d);
 }
 
-export async function zaehlen(env, ereignis, quelle = "") {
+// Warenkorb aus dem Browser: [[sku, menge], …]. Preise nur aus dem Katalog des Servers; Unbekanntes fällt weg.
+export function korbWert(korb, jetzt = Date.now()) {
+  if (!Array.isArray(korb)) return null;
+  const artikel = [];
+  let netto = 0;
+  for (const z of korb.slice(0, 50)) {
+    const sku = String(Array.isArray(z) ? z[0] : "").slice(0, 40), menge = parseInt(Array.isArray(z) ? z[1] : 0, 10);
+    const a = KATALOG.artikel[sku];
+    if (!a || !a.p || !(menge >= 1 && menge <= 99)) continue;
+    netto += stueckpreis(AKTION, a.p, jetzt) * menge;
+    artikel.push([sku, menge]);
+  }
+  return artikel.length ? { netto: Math.round(netto * 100) / 100, artikel } : null;
+}
+
+export async function zaehlen(env, ereignis, quelle = "", korb = null) {
   if (!EREIGNISSE.includes(ereignis)) throw new Fehler("Unbekanntes Ereignis.");
   const q = QUELLEN.includes(quelle) ? quelle : "";
+  const heute = tag();
   await env.DB.prepare(`INSERT INTO statistik (tag, ereignis, quelle, n) VALUES (?, ?, ?, 1)
-    ON CONFLICT(tag, ereignis, quelle) DO UPDATE SET n = n + 1`).bind(tag(), ereignis, q).run();
+    ON CONFLICT(tag, ereignis, quelle) DO UPDATE SET n = n + 1`).bind(heute, ereignis, q).run();
+  const w = MIT_WERT.includes(ereignis) ? korbWert(korb) : null;
+  if (w) await env.DB.prepare("INSERT INTO korbwerte (tag, ereignis, netto, artikel) VALUES (?, ?, ?, ?)").bind(heute, ereignis, w.netto, JSON.stringify(w.artikel)).run();
   return { ok: true };
 }
 
@@ -32,10 +56,22 @@ export async function verwaltungStatistik(env) {
     }
     (tage[z.tag] ||= { tag: z.tag, ...leer() })[z.ereignis] += z.n;
   }
-  return { summe, quellen, tage: Object.values(tage) };
+  // Warenkorbwerte: Anzahl, Summe und Schnitt je Ereignis für 7/30 Tage, dazu die einzelnen Körbe (neueste zuerst)
+  const kw = (await env.DB.prepare("SELECT id, tag, ereignis, netto, artikel FROM korbwerte WHERE tag >= ? ORDER BY tag DESC, id DESC").bind(ab30).all()).results;
+  const werte = { 7: {}, 30: {} };
+  for (const t of [7, 30]) for (const e of MIT_WERT) {
+    const l = kw.filter((z) => z.ereignis === e && (t === 30 || z.tag >= ab7));
+    const s = Math.round(l.reduce((a, z) => a + z.netto, 0) * 100) / 100;
+    werte[t][e] = { anzahl: l.length, summe: s, schnitt: l.length ? Math.round(s / l.length * 100) / 100 : 0 };
+  }
+  const koerbe = kw.slice(0, 300).map((z) => ({ tag: z.tag, ereignis: z.ereignis, netto: z.netto,
+    artikel: JSON.parse(z.artikel).map(([sku, menge]) => ({ sku, menge, n: KATALOG.artikel[sku]?.n || sku })) }));
+  return { summe, quellen, tage: Object.values(tage), werte, koerbe };
 }
 
 export async function aufraeumen(env) {
   // Zähler älter als zwei Jahre braucht niemand mehr
-  await env.DB.prepare("DELETE FROM statistik WHERE tag < ?").bind(tag(new Date(Date.now() - 730 * 864e5))).run();
+  const grenze = tag(new Date(Date.now() - 730 * 864e5));
+  await env.DB.prepare("DELETE FROM statistik WHERE tag < ?").bind(grenze).run();
+  await env.DB.prepare("DELETE FROM korbwerte WHERE tag < ?").bind(grenze).run();
 }

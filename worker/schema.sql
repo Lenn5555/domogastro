@@ -105,6 +105,9 @@ CREATE TABLE IF NOT EXISTS newsletter_ausgabe_gruppe (ausgabe_id INTEGER PRIMARY
 
 -- Eigene Besucherstatistik ohne Cookies (Lenn 2026-11-26): nur Tageszähler, keine IP, keine Kennung
 CREATE TABLE IF NOT EXISTS statistik (tag TEXT NOT NULL, ereignis TEXT NOT NULL, quelle TEXT NOT NULL DEFAULT '', n INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (tag, ereignis, quelle));
+-- Warenkorbwert (Lenn 2026-11-29): je Öffnen der Warenkorbseite bzw. Kassenbeginn eine Zeile, nur Tag, Netto-Wert, Artikel; keine Uhrzeit, IP oder Kennung
+CREATE TABLE IF NOT EXISTS korbwerte (id INTEGER PRIMARY KEY AUTOINCREMENT, tag TEXT NOT NULL, ereignis TEXT NOT NULL, netto REAL NOT NULL, artikel TEXT NOT NULL);
+CREATE INDEX IF NOT EXISTS korbwerte_tag ON korbwerte (tag);
 
 -- Partnerprogramm (Lenn 2026-11-27): 7,5 % auf den vermittelten Warenwert netto. Siehe src/partner.js
 -- partner.auszahlung: JSON { art: ueberweisung|paypal, inhaber, iban, paypal, steuer: privat|klein|ust, steuernr }

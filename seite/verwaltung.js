@@ -179,7 +179,7 @@
     const ziel = document.getElementById("v-stat");
     let s;
     try { s = await rufen("/verwaltung/statistik"); } catch (err) { ziel.textContent = err.message; return; }
-    const SCHRITTE = [["einstieg", "Besuche"], ["seite", "Seitenaufrufe"], ["produkt", "Produktseiten angesehen"], ["warenkorb", "In den Warenkorb gelegt"], ["kasse", "Kasse begonnen"], ["bestellung", "Bestellungen"]];
+    const SCHRITTE = [["einstieg", "Besuche"], ["seite", "Seitenaufrufe"], ["produkt", "Produktseiten angesehen"], ["warenkorb", "In den Warenkorb gelegt"], ["korbseite", "Warenkorb geöffnet"], ["kasse", "Kasse begonnen"], ["bestellung", "Bestellungen"]];
     const QUELLEN = [["ads", "Google-Anzeigen"], ["google", "Google-Suche (unbezahlt)"], ["andere", "Andere Websites"], ["direkt", "Direkt / unbekannt"]];
     const proz = (a, b) => (b ? ` <span class="klein">(${(a / b * 100).toFixed(1).replace(".", ",")} %)</span>` : "");
     const spalte = (t) => SCHRITTE.map(([k], i) => `<td>${s.summe[t][k] || 0}${i >= 2 ? proz(s.summe[t][k] || 0, s.summe[t].einstieg) : ""}</td>`);
@@ -190,6 +190,12 @@
       <table class="v-tabelle"><tr><th></th><th>7 Tage</th><th>30 Tage</th></tr>${zeilen}</table>
       <p><b>Woher kommen die Besuche?</b></p>
       <table class="v-tabelle"><tr><th></th><th>7 Tage</th><th>30 Tage</th></tr>${qz}</table>
+      <p><b>Wert der Warenkörbe</b> <span class="klein">(netto, Preise zum Zeitpunkt des Aufrufs; derselbe Korb kann mehrfach zählen, z. B. nach Neuladen)</span></p>
+      <table class="v-tabelle"><tr><th></th><th>7 Tage</th><th>30 Tage</th></tr>
+      ${[["korbseite", "Warenkorb geöffnet"], ["kasse", "Kasse begonnen"]].map(([k, n]) => `<tr><td>${n}</td>${[7, 30].map((t) => { const w = s.werte?.[t]?.[k] || { anzahl: 0, summe: 0, schnitt: 0 }; return `<td>${w.anzahl}× · zusammen ${euro(w.summe)} · Schnitt ${euro(w.schnitt)}</td>`; }).join("")}</tr>`).join("")}</table>
+      ${s.koerbe?.length ? `<details><summary>Warenkörbe einzeln (30 Tage)</summary><table class="v-tabelle"><tr><th>Tag</th><th></th><th>Wert netto</th><th>Artikel</th></tr>
+        ${s.koerbe.map((k) => `<tr><td>${new Date(k.tag + "T12:00:00").toLocaleDateString("de-DE", { weekday: "short", day: "2-digit", month: "2-digit" })}</td><td>${k.ereignis === "kasse" ? "Kasse" : "Warenkorb"}</td><td>${euro(k.netto)}</td>
+        <td>${k.artikel.map((a) => `${a.menge}× ${esc(a.n)}`).join("<br>")}</td></tr>`).join("")}</table></details>` : ""}
       ${tage ? `<details><summary>Tage einzeln</summary><table class="v-tabelle"><tr><th>Tag</th>${SCHRITTE.map(([, n]) => `<th>${n}</th>`).join("")}</tr>${tage}</table></details>` : "<p class=\"klein\">Noch keine Zahlen.</p>"}`;
   }
   // Newsletter: nur bestätigte Adressen (Double-Opt-in) mit Nachweis; CSV für einen späteren Versanddienst

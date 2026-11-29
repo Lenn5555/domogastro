@@ -21,9 +21,12 @@
   function urlq() { return new URLSearchParams(URLQ); }
 
   // Eigene Statistik ohne Cookies (Lenn 2026-11-26): nur „Ereignis + Quelle“ an unseren Server, keine Kennung, nichts im Browser gespeichert
-  function zaehlen(e, q) {
+  // Beim Öffnen des Warenkorbs und beim Kassenbeginn geht der Korbinhalt (Artikelnummer, Menge) mit, ohne Kennung
+  function zaehlen(e, q, mitKorb) {
     if (!DG.api || navigator.webdriver || /^\/verwaltung/.test(location.pathname)) return;
-    var body = JSON.stringify({ e: e, q: q || "" });
+    var daten = { e: e, q: q || "" };
+    if (mitKorb) daten.k = korb().map(function (p) { return [p.sku, p.menge]; });
+    var body = JSON.stringify(daten);
     try { if (navigator.sendBeacon && navigator.sendBeacon(DG.api + "/zaehlen", new Blob([body], { type: "text/plain" }))) return; } catch (x) {}
     try { fetch(DG.api + "/zaehlen", { method: "POST", body: body, keepalive: true, headers: { "Content-Type": "text/plain" } }).catch(function () {}); } catch (x) {}
   }
@@ -436,7 +439,8 @@
   function kasse() {
     var ziel = $("#korb-liste"); if (!ziel) return;
     var form = $("#bestellung"), sum = $("#summe");
-    if (form) { var kasseGezaehlt = false; form.addEventListener("focusin", function () { if (!kasseGezaehlt) { kasseGezaehlt = true; zaehlen("kasse"); } }); }
+    if (form) { var kasseGezaehlt = false; form.addEventListener("focusin", function () { if (!kasseGezaehlt) { kasseGezaehlt = true; zaehlen("kasse", "", true); } }); }
+    if (korb().length) zaehlen("korbseite", "", true);
     index().then(function (ix) {
       function zeichnen() {
         var r = rechnen(ix);

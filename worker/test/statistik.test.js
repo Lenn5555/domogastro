@@ -19,3 +19,25 @@ test("Statistik: nur Tageszähler je Ereignis und Quelle, Trichter für 7/30 Tag
   assert.deepEqual(v.quellen[7], { google: 1, ads: 1, direkt: 1 });
   assert.equal(v.tage.length, 1); assert.equal(v.tage[0].warenkorb, 1);
 });
+
+test("Statistik: Warenkorbwert nur bei Warenkorbseite und Kasse, Preise vom Server", async () => {
+  const env = { DB: d1() };
+  const kat = (await import("../src/katalog.json", { with: { type: "json" } })).default;
+  const [s1, s2] = Object.keys(kat.artikel).filter((s) => kat.artikel[s].p).slice(0, 2);
+  await st.zaehlen(env, "warenkorb", "", [[s1, 1]]);                       // Klick „in den Warenkorb“: kein Wert
+  await st.zaehlen(env, "korbseite", "", [[s1, 2], [s2, 1], ["erfunden", 3], [s2, 500]]);
+  await st.zaehlen(env, "kasse", "", [[s1, 1]]);
+  await st.zaehlen(env, "kasse", "", "kaputt");
+  const zeilen = env.DB.roh.prepare("SELECT * FROM korbwerte").all();
+  assert.equal(zeilen.length, 2);
+  assert.deepEqual(Object.keys(zeilen[0]).sort(), ["artikel", "ereignis", "id", "netto", "tag"]);   // keine IP, keine Uhrzeit
+  const w = st.korbWert([[s1, 2], [s2, 1]]);
+  assert.deepEqual(JSON.parse(zeilen[0].artikel), [[s1, 2], [s2, 1]]);
+  assert.equal(zeilen[0].netto, w.netto);
+  const v = await st.verwaltungStatistik(env);
+  assert.equal(v.werte[7].korbseite.anzahl, 1);
+  assert.equal(v.werte[30].kasse.anzahl, 1);
+  assert.equal(v.summe[7].kasse, 2);
+  assert.equal(v.koerbe.length, 2);
+  assert.equal(v.koerbe.find((k) => k.ereignis === "korbseite").artikel[0].n, kat.artikel[s1].n);
+});
