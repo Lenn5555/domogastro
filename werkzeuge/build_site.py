@@ -20,6 +20,8 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "site"
 CFG = json.loads((ROOT / "daten/site.json").read_text(encoding="utf-8"))
 PRODUKTE = json.loads((ROOT / "daten/produkte.json").read_text(encoding="utf-8"))["produkte"]
+# Casselin-Sortiment (Lenn 2026-11-30, aus werkzeuge/import_casselin.py). „ausverkauft“: sichtbar, aber nicht bestellbar.
+PRODUKTE += json.loads((ROOT / "daten/casselin.json").read_text(encoding="utf-8"))["produkte"]
 
 
 def _nur_mit_preis(produkte):
@@ -51,7 +53,9 @@ _GAS_STROM = re.compile(r"\bgas(?!tro)|erdgas|flüssiggas|propan|\b400\s*-?\s*v\
 def versandangaben(p, breite=None):
     m = p.get("masse_mm") or {}
     seiten = [x for x in (breite or m.get("breite"), m.get("tiefe"), m.get("hoehe")) if x]
-    if len(seiten) == 3:
+    if p.get("gewicht_kg"):
+        kg = p["gewicht_kg"]
+    elif len(seiten) == 3:
         kg = max(0.3, round(seiten[0] * seiten[1] * seiten[2] / 1e6 * 0.12, 1))
     else:
         kg = 5.0
@@ -140,7 +144,7 @@ def shopping_feed():
             for v in p["varianten"]:
                 items.append(eintrag(p, v["sku"], f'{p["name"]}, Breite {v["breite_mm"]} mm', v.get("preis_netto"), v.get("bestand"),
                                      v.get("lieferzeit_tage"), v.get("bilder") or p["bilder"], None, gruppe=p["sku"]))
-        else:
+        elif not p.get("ausverkauft"):
             items.append(eintrag(p, p["sku"], p["name"], p.get("preis_netto"), p.get("bestand"), p.get("lieferzeit_tage"), p["bilder"], p.get("gtin")))
     gesehen, eindeutig = set(), []  # manche Artikelnummern stehen in zwei Produkten: nur einmal melden
     for i in items:
@@ -171,9 +175,11 @@ SEITEN = []
 
 KAT_TEXT = {
     "Lüftung": "Wand-, Kasten- und Deckenhauben nach Maß, Filter und Luftreiniger",
-    "Kochen": "Herde, Pizzaöfen, Grillplatten und Fritteusen",
+    "Kochen": "Kochlinien, Herde, Pizzaöfen, Grillplatten, Fritteusen und Snackgeräte",
+    "Kühlen": "Kühlschränke, Saladetten, Kühlvitrinen und Tiefkühlschränke",
+    "Vorbereitung": "Aufschnittmaschinen, Teigmaschinen, Vakuumierer und Gastronorm-Behälter",
     "Warmhalten & Ausgabe": "Tellerstapler, Wärmebrücken, Bain Marie und Buffet",
-    "Spülen & Wasser": "Handwaschbecken, Armaturen, Gläser- und Flaschenfüller",
+    "Spülen & Wasser": "Geschirr- und Gläserspüler, Handwaschbecken und Armaturen",
     "Hygiene & Waschraum": "Händetrockner, Spender, Abfall und Waschraum",
     "Möbel & Transport": "Regale, Untergestelle, Wagen und Theken",
     "Bar & Getränke": "Mixer, Eiswürfelbereiter, Zitruspressen und Bar",
@@ -388,7 +394,7 @@ def karte(p):
     pr = ab_preis(p)
     return (f'<a class="p" href="{u("/produkt/" + p["slug"] + "/")}" data-unter="{e(p["unterkategorie"])}" data-name="{e(p["name"])}" data-preis="{pr or ""}">'
             f'<div class="ph">{f"<img src={chr(34)}{e(b)}{chr(34)} alt={chr(34)}{chr(34)} loading=lazy>" if b else ""}</div>'
-            f'<p class="n">{e(p["name"])}</p><span class="t">{e(p["hersteller"] or "")}{" · " + str(len(p["varianten"])) + " Breiten" if p["varianten"] else ""}</span>'
+            f'<p class="n">{e(p["name"])}</p><span class="t">{e(p["hersteller"] or "")}{" · " + str(len(p["varianten"])) + " Breiten" if p["varianten"] else ""}{" · <b class=aus>ausverkauft</b>" if p.get("ausverkauft") else ""}</span>'
             f'{preis_html(pr, bool(p["varianten"]) and len(set(preise(p))) > 1)}</a>')
 
 
@@ -407,7 +413,8 @@ def produktseite(p):
     preis = (f'<div class="preis-gross"><span class="pr" data-netto="{netto or 0:.2f}"{"" if netto else " hidden"}></span><span class="steuer" data-zusatz=", versandkostenfrei (DE)"{"" if netto else " hidden"}></span>'
              f'<span class="anfrage"{" hidden" if netto else ""}>Preis auf Anfrage</span></div><p class="klein aktion-hinweis" hidden></p>')
     kauf = (f'<div class="kauf"><label class="sr" for="menge">Menge</label><input id="menge" type="number" min="1" max="99" value="1">'
-            f'<button class="btn pri kaufen" type="button" data-sku="{e(sku)}"{"" if netto else " disabled"}>In den Warenkorb</button>'
+            + (f'<button class="btn pri kaufen" type="button" disabled>Derzeit ausverkauft</button>' if p.get("ausverkauft") else
+               f'<button class="btn pri kaufen" type="button" data-sku="{e(sku)}"{"" if netto else " disabled"}>In den Warenkorb</button>') +
             f'<a class="btn sec" href="mailto:{CFG["anfrage_email"]}?subject={e("Anfrage " + p["name"])}">Anfrage stellen</a></div>')
     bilder = p["bilder"] or [""]
     daumen = "".join(f'<button type="button" data-bild="{e(b)}" aria-pressed="{str(i == 0).lower()}" aria-label="Bild {i + 1}"><img src="{e(b)}" alt="" loading="lazy"></button>'
@@ -708,7 +715,7 @@ def main():
                 artikel[v["sku"]] = {"n": f'{p["name"]}, Breite {v["breite_mm"]} mm', "p": v["preis_netto"], "s": p["slug"], "b": b,
                                      "l": lieferzeit(v.get("lieferzeit_tage")).replace("Lieferzeit ", ""), **versandangaben(p, v.get("breite_mm"))}
         else:
-            artikel[p["sku"]] = {"n": p["name"], "p": p.get("preis_netto"), "s": p["slug"], "b": b,
+            artikel[p["sku"]] = {"n": p["name"], "p": None if p.get("ausverkauft") else p.get("preis_netto"), "s": p["slug"], "b": b,
                                  "l": lieferzeit(p.get("lieferzeit_tage")).replace("Lieferzeit ", ""), **versandangaben(p)}
         liste.append({"s": p["slug"], "n": p["name"], "k": p["kategorie"], "u": p["unterkategorie"], "h": p["hersteller"], "p": ab_preis(p),
                       "ab": len(set(preise(p))) > 1, "b": b, "skus": [v["sku"] for v in p["varianten"]] or [p["sku"]]})
@@ -718,7 +725,7 @@ def main():
         b = p["bilder"][0] if p["bilder"] else ""
         for v in (p["varianten"] or [p]):
             mm_ = v.get("masse_mm") or p.get("masse_mm") or {}
-            if not (v.get("preis_netto") and mm_.get("breite") and mm_.get("tiefe")):
+            if p.get("ausverkauft") or not (v.get("preis_netto") and mm_.get("breite") and mm_.get("tiefe")):
                 continue
             n = f'{p["name"]}, Breite {v["breite_mm"]} mm' if p["varianten"] else p["name"]
             planer.append({"i": v["sku"], "n": n, "s": p["slug"], "k": p["kategorie"], "b": b,
@@ -739,12 +746,14 @@ def main():
     def merkmalText(p):
         m = p.get("merkmale") or []
         m = m if isinstance(m, list) else [f"{k}: {v}" for k, v in m.items()]
-        return "; ".join(str(x) for x in m[:6])[:300]
+        return "; ".join(str(x) for x in m[:3])[:110]  # kürzer, seit das Casselin-Sortiment dazukam (Größe des KI-Katalogs)
     def masse(p):
         m = p.get("masse_mm") or {}
         return " × ".join(f"{k[0].upper()} {v}" for k, v in m.items() if v) + " mm" if m else ""
     berater = []
     for p in PRODUKTE:
+        if p.get("ausverkauft"):
+            continue
         if p["varianten"]:
             w = [v["preis_netto"] for v in p["varianten"]]
             preis = f'{min(w):.2f} bis {max(w):.2f} € je nach Breite (Breiten: {", ".join(str(v["breite_mm"]) for v in p["varianten"])} mm)'
