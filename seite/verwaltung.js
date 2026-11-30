@@ -93,10 +93,13 @@
     const nlGut = ng ? `<div class="v-karte"><b>Newsletter-Gutscheine (DGN-, einmal je Adresse)</b>
       <p>Vergeben: <b>${ng.vergeben}</b> · eingelöst: <b>${ng.eingeloest}</b>${ng.vergeben ? ` (${Math.round(ng.eingeloest / ng.vergeben * 100)} %)` : ""}</p>
       <p>Bestellungen mit Code: <b>${ng.alle.anzahl}</b> · Umsatz <b>${euro(ng.alle.brutto)}</b> brutto (${euro(ng.alle.netto)} netto) · gewährter Rabatt ${euro(ng.alle.rabatt)} netto</p></div>` : "";
+    const mc = Object.entries(d.mehrfach_codes || {}).map(([code, m]) => `<div class="v-karte"><b>Code ${esc(code)} (${m.prozent} %, ${esc(m.name)}, einmal je Kunde)</b>
+      <p>Eingelöst: <b>${m.alle.anzahl}</b>× · Umsatz <b>${euro(m.alle.brutto)}</b> brutto (${euro(m.alle.netto)} netto) · gewährter Rabatt ${euro(m.alle.rabatt)} netto</p>
+      <p class="klein">Davon bezahlt: ${m.bezahlt.anzahl} Bestellungen, ${euro(m.bezahlt.brutto)} brutto (${euro(m.bezahlt.netto)} netto). Stornierte Bestellungen zählen nicht mit.</p></div>`).join("");
     const nZahlung = d.bestellungen.filter(offen).length, nVersand = d.bestellungen.filter(zuVersenden).length;
     const nWiderruf = d.bestellungen.reduce((n, b) => n + (b.widerrufe || []).filter((w) => w.status !== "erstattet").length, 0);
     const todo = `<div class="v-karte"><b>Zu erledigen</b><p>${nZahlung || nVersand || nWiderruf ? `${nZahlung} Überweisung${nZahlung === 1 ? "" : "en"} abwarten · ${nVersand} Bestellung${nVersand === 1 ? "" : "en"} versenden${nWiderruf ? ` · <b>${nWiderruf} Widerruf${nWiderruf === 1 ? "" : "e"} erstatten</b>` : ""}` : "Alles erledigt."}</p></div>`;
-    box.innerHTML = `${todo}<h2 id="v-statistik">Besucher und Käufe</h2><div id="v-stat" class="v-karte">Lädt …</div><h2>Gutscheine</h2>${gut}${nlGut}<h2 id="v-partner">Partnerprogramm</h2><div id="v-partner-box" class="v-karte">Lädt …</div><h2 id="v-newsletter">Newsletter</h2><div id="v-nl" class="v-karte">Lädt …</div><h2>Neueste Bewertungen (${d.bewertungen.length})</h2>${bew}<h2 id="v-bestellungen">Bestellungen (${d.bestellungen.length})</h2>${best}
+    box.innerHTML = `${todo}<h2 id="v-statistik">Besucher und Käufe</h2><div id="v-stat" class="v-karte">Lädt …</div><h2>Gutscheine</h2>${mc}${gut}${nlGut}<h2 id="v-partner">Partnerprogramm</h2><div id="v-partner-box" class="v-karte">Lädt …</div><h2 id="v-newsletter">Newsletter</h2><div id="v-nl" class="v-karte">Lädt …</div><h2>Neueste Bewertungen (${d.bewertungen.length})</h2>${bew}<h2 id="v-bestellungen">Bestellungen (${d.bestellungen.length})</h2>${best}
       <p><button class="btn sec" id="v-ab">Abmelden</button></p>`;
     box.querySelectorAll("[data-bew]").forEach((k) => k.addEventListener("click", async () => {
       if (!confirm("Diese Bewertung endgültig löschen?")) return;

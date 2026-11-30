@@ -43,6 +43,10 @@ CREATE TABLE IF NOT EXISTS gutscheine (
   erstellt TEXT NOT NULL, eingeloest_nr TEXT NOT NULL DEFAULT '', eingeloest_am TEXT NOT NULL DEFAULT ''
 );
 CREATE INDEX IF NOT EXISTS gutscheine_bewertung ON gutscheine(bewertung_id);
+-- Mehrfach-Codes für alle (z. B. DANKE5 vom Paket-Flyer, Lenn 2026-11-30): eine Zeile je Bestellung, einmal je Kunde (E-Mail-Kern)
+CREATE TABLE IF NOT EXISTS code_einloesungen (nr TEXT PRIMARY KEY, code TEXT NOT NULL, kern TEXT NOT NULL, kunde_id INTEGER, datum TEXT NOT NULL);
+CREATE UNIQUE INDEX IF NOT EXISTS code_einloesungen_kern ON code_einloesungen(code, kern);
+CREATE INDEX IF NOT EXISTS code_einloesungen_kunde ON code_einloesungen(code, kunde_id);
 -- Bewertungen erscheinen seit 2026-11-18 sofort (keine Freigabe mehr); ältere wartende einmalig freischalten
 UPDATE bewertungen SET freigegeben = 1 WHERE freigegeben = 0;
 -- Widerrufe (Widerrufsbutton, Lenn 2026-11-19): eingegangen → zurueck (Ware da) → erstattet
