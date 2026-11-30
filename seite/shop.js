@@ -87,15 +87,15 @@
       if (isNaN(n)) return;
       var ab = e.dataset.ab ? "ab " : "";
       // Preisaktion (Black Week): bisheriger Preis durchgestrichen = niedrigster Preis der letzten 30 Tage (§ 11 PAngV)
-      var neu = e.dataset.neu ? parseFloat(e.dataset.neu) : (akt ? DGR.stueckpreis(akt, n) : n);
+      var neu = e.dataset.neu ? parseFloat(e.dataset.neu) : (akt && !e.dataset.oa ? DGR.stueckpreis(akt, n) : n);
       // Preis während der Aktion erhöht: Rabatt gilt, aber ohne Streichpreis (sonst irreführend, § 11 PAngV)
       if (akt && neu < n && e.dataset.ohne) e.textContent = ab + preisText(neu);
       else if (akt && neu < n) e.innerHTML = '<s class="vorher" title="Niedrigster Preis der letzten 30 Tage">' + esc(preisText(n)) + '</s> <span class="neu">' + esc(ab + preisText(neu)) + '</span> <span class="minus">−' + akt.prozent + ' %</span>';
       else e.textContent = ab + preisText(n);
     });
     $$(".aktion-hinweis").forEach(function (e) {
-      e.hidden = !akt;
-      if (akt) e.innerHTML = '<span class="a1">' + esc(akt.name + ": " + akt.prozent + " % auf alles, ohne Code, bis " + (akt.bis_text || new Date(akt.bis).toLocaleString("de-DE")) + ".") + '</span> <span class="a2">Nicht mit Gutscheinen kombinierbar. Durchgestrichen: niedrigster Preis der letzten 30 Tage.</span>';
+      e.hidden = !akt || !!e.dataset.oa;
+      if (akt) e.innerHTML = '<span class="a1">' + esc(akt.name + ": " + akt.prozent + " % auf alles, ohne Code, bis " + (akt.bis_text || new Date(akt.bis).toLocaleString("de-DE")) + "." + (akt.ausgenommen_text ? " " + akt.ausgenommen_text : "")) + '</span> <span class="a2">Nicht mit Gutscheinen kombinierbar. Durchgestrichen: niedrigster Preis der letzten 30 Tage.</span>';
     });
     $$(".steuer").forEach(function (e) { e.textContent = steuerText() + (landCode === "DE" ? (e.dataset.zusatz || "") : ", zzgl. Versand"); });
     $$(".seg button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.modus === modus)); });
@@ -229,7 +229,7 @@
         var breiten = p.skus && p.skus.length > 1 && /hauben/i.test(p.u) ? " · " + p.skus.length + " Breiten" : "";
         return '<a class="p" href="' + B + "/produkt/" + esc(p.s) + '/"><div class="ph"><img src="' + esc(p.b) + '" alt="" loading="lazy"></div>' +
           '<p class="n">' + esc(p.n) + '</p><span class="t">' + esc(p.h || "") + breiten + "</span>" +
-          '<div><span class="pr" data-netto="' + p.p.toFixed(2) + '"' + (p.ab ? " data-ab=1" : "") + '></span><span class="steuer"></span></div></a>';
+          '<div><span class="pr" data-netto="' + p.p.toFixed(2) + '"' + (p.ab ? " data-ab=1" : "") + (p.oa ? " data-oa=1" : "") + '></span><span class="steuer"></span></div></a>';
       }).join("");
       if (eigene.length) {
         titel.innerHTML = 'Für Sie ausgewählt <button type="button" class="verlauf-weg klein">Verlauf löschen</button>';
@@ -404,7 +404,7 @@
   function karteHtml(p) {
     return '<a class="p" href="' + B + "/produkt/" + p.s + '/"><div class="ph">' + (p.b ? '<img src="' + esc(p.b) + '" alt="" loading="lazy">' : "") +
       '</div><p class="n">' + esc(p.n) + '</p><span class="t">' + esc(p.h || "") + "</span>" +
-      (p.p ? '<div><span class="pr" data-netto="' + p.p + '"' + (p.ab ? ' data-ab="1"' : "") + '></span><span class="steuer"></span></div>' : '<span class="anfrage">Preis auf Anfrage</span>') + "</a>";
+      (p.p ? '<div><span class="pr" data-netto="' + p.p + '"' + (p.ab ? ' data-ab="1"' : "") + (p.oa ? ' data-oa="1"' : "") + '></span><span class="steuer"></span></div>' : '<span class="anfrage">Preis auf Anfrage</span>') + "</a>";
   }
   function suchseite() {
     var ziel = $("#treffer"); if (!ziel) return;
@@ -452,7 +452,7 @@
           return '<div class="posten" data-sku="' + esc(p.sku) + '">' + (p.a.b ? '<img src="' + esc(p.a.b) + '" alt="">' : "<span></span>") +
             '<div><a href="' + B + "/produkt/" + p.a.s + '/">' + esc(p.a.n) + '</a><div class="klein">Art.-Nr. ' + esc(p.sku) + " · Lieferzeit " + esc(p.a.l || "auf Anfrage") + (p.a.sp ? " · Spedition" : "") +
             '</div><div class="menge"><label class="sr" for="m-' + esc(p.sku) + '">Menge</label><input id="m-' + esc(p.sku) + '" type="number" min="1" max="99" value="' + p.menge + '"><button class="weg" type="button">Entfernen</button></div></div>' +
-            '<div><span class="pr" data-netto="' + (p.a.p * p.menge).toFixed(2) + '" data-neu="' + (DGR.stueckpreis(DG.aktion, p.a.p) * p.menge).toFixed(2) + '"' + (ohneStreich(p.sku) ? ' data-ohne="1"' : '') + '></span></div></div>';
+            '<div><span class="pr" data-netto="' + (p.a.p * p.menge).toFixed(2) + '" data-neu="' + (DGR.stueckpreis(DG.aktion, p.a.p, null, p.sku) * p.menge).toFixed(2) + '"' + (ohneStreich(p.sku) ? ' data-ohne="1"' : '') + '></span></div></div>';
         }).join("");
         var g = istGewerbe();
         var faktor = g ? 1 : 1 + r.satz / 100;

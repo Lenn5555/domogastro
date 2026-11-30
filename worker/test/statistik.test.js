@@ -41,3 +41,12 @@ test("Statistik: Warenkorbwert nur bei Warenkorbseite und Kasse, Preise vom Serv
   assert.equal(v.koerbe.length, 2);
   assert.equal(v.koerbe.find((k) => k.ereignis === "korbseite").artikel[0].n, kat.artikel[s1].n);
 });
+
+import { stueckpreis } from "../src/steuer.js";
+test("Preisaktion: ausgenommene Artikelnummern behalten den vollen Preis", () => {
+  const a = { prozent: 15, von: "2026-01-01T00:00:00Z", bis: "2026-12-31T00:00:00Z", ausgenommen: ["4870-"] };
+  const t = Date.parse("2026-06-01T00:00:00Z");
+  assert.equal(stueckpreis(a, 100, t, "4870-T9"), 100);
+  assert.equal(stueckpreis(a, 100, t, "7890-CG90S"), 85);
+  assert.equal(stueckpreis(a, 100, t), 85);
+});

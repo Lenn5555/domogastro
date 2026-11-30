@@ -32,14 +32,18 @@ export function aktionAktiv(aktion, jetzt) {
   var t = jetzt == null ? Date.now() : jetzt;
   return t >= Date.parse(aktion.von) && t <= Date.parse(aktion.bis) ? aktion : null;
 }
-export function stueckpreis(aktion, netto, jetzt) {
+// ausgenommen: Artikelnummern bzw. Anfänge davon, für die die Aktion nicht gilt (Lenn 2026-11-30: Serviceroboter 4870-)
+export function ausgenommen(aktion, sku) {
+  return !!(aktion && sku && (aktion.ausgenommen || []).some(function (x) { return String(sku).indexOf(x) === 0; }));
+}
+export function stueckpreis(aktion, netto, jetzt, sku) {
   var a = aktionAktiv(aktion, jetzt);
-  return a ? r2(netto * (100 - a.prozent) / 100) : netto;
+  return a && !ausgenommen(a, sku) ? r2(netto * (100 - a.prozent) / 100) : netto;
 }
 
 export function gesamtRechnen(cfg, landCode, pos, prozent, ustidGueltig, aktion, jetzt) {
   var land = landVon(cfg, landCode || "DE");
-  var warenwert = r2(pos.reduce(function (s, p) { return s + stueckpreis(aktion, p.a.p, jetzt) * p.menge; }, 0));
+  var warenwert = r2(pos.reduce(function (s, p) { return s + stueckpreis(aktion, p.a.p, jetzt, p.sku) * p.menge; }, 0));
   var rabatt = r2(warenwert * (prozent || 0) / 100);
   var v = versandRechnen(cfg, land, pos);
   var st = steuerArt(cfg, land, ustidGueltig);

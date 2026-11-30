@@ -25,7 +25,7 @@ export function korbWert(korb, jetzt = Date.now()) {
     const sku = String(Array.isArray(z) ? z[0] : "").slice(0, 40), menge = parseInt(Array.isArray(z) ? z[1] : 0, 10);
     const a = KATALOG.artikel[sku];
     if (!a || !a.p || !(menge >= 1 && menge <= 99)) continue;
-    netto += stueckpreis(AKTION, a.p, jetzt) * menge;
+    netto += stueckpreis(AKTION, a.p, jetzt, sku) * menge;
     artikel.push([sku, menge]);
   }
   return artikel.length ? { netto: Math.round(netto * 100) / 100, artikel } : null;

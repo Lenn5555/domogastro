@@ -172,7 +172,7 @@ def shopping_feed():
         if aktion and sku in AKTION.get("ohne_streichpreis", []):
             # Preis während der Aktion erhöht: rabattierten Preis als normalen Preis melden, kein sale_price (kein Streichpreis)
             t = [z.replace(f"<g:price>{brutto(netto)}</g:price>", f"<g:price>{brutto(r2(netto * (100 - AKTION['prozent']) / 100))}</g:price>") for z in t]
-        elif aktion:
+        elif aktion and not ohne_aktion(sku):
             neu = r2(netto * (100 - AKTION["prozent"]) / 100)
             t += [f"<g:sale_price>{brutto(neu)}</g:sale_price>",
                   f"<g:sale_price_effective_date>{AKTION['von']}/{AKTION['bis']}</g:sale_price_effective_date>"]
@@ -278,10 +278,15 @@ def masse(m):
     return " × ".join(teile)
 
 
-def preis_html(netto, ab=False, gross=False):
+def ohne_aktion(sku):
+    """Artikel ist von der Preisaktion ausgenommen (daten/aktion.json „ausgenommen“: Artikelnummern-Anfänge)."""
+    return any(str(sku).startswith(x) for x in AKTION.get("ausgenommen", []))
+
+
+def preis_html(netto, ab=False, gross=False, sku=""):
     if not netto:
         return '<span class="anfrage">Preis auf Anfrage</span>'
-    return (f'<div class="{"preis-gross" if gross else ""}"><span class="pr" data-netto="{netto:.2f}"{" data-ab=1" if ab else ""}></span>'
+    return (f'<div class="{"preis-gross" if gross else ""}"><span class="pr" data-netto="{netto:.2f}"{" data-ab=1" if ab else ""}{" data-oa=1" if ohne_aktion(sku) else ""}></span>'
             f'<span class="steuer"></span></div>')
 
 
@@ -444,7 +449,7 @@ def karte(p):
     return (f'<a class="p" href="{u("/produkt/" + p["slug"] + "/")}" data-unter="{e(p["unterkategorie"])}" data-name="{e(p["name"])}" data-preis="{pr or ""}">'
             f'<div class="ph">{f"<img src={chr(34)}{e(b)}{chr(34)} alt={chr(34)}{chr(34)} loading=lazy>" if b else ""}</div>'
             f'<p class="n">{e(p["name"])}</p><span class="t">{e(p["hersteller"] or "")}{" · " + str(len(p["varianten"])) + " Breiten" if p["varianten"] else ""}{" · <b class=aus>ausverkauft</b>" if p.get("ausverkauft") else ""}</span>'
-            f'{preis_html(pr, bool(p["varianten"]) and len(set(preise(p))) > 1)}</a>')
+            f'{preis_html(pr, bool(p["varianten"]) and len(set(preise(p))) > 1, sku=p["sku"])}</a>')
 
 
 def produktseite(p):
@@ -459,8 +464,8 @@ def produktseite(p):
         netto, m, sku, lz = start["preis_netto"], masse(start["masse_mm"]), start["sku"], lieferzeit(start.get("lieferzeit_tage"), start.get("bestand"))
     else:
         wahl, netto, m, sku, lz = "", p.get("preis_netto"), masse(p["masse_mm"]), p["sku"], lieferzeit(p.get("lieferzeit_tage"), p.get("bestand"))
-    preis = (f'<div class="preis-gross"><span class="pr" data-netto="{netto or 0:.2f}"{"" if netto else " hidden"}></span><span class="steuer" data-zusatz=", versandkostenfrei (DE)"{"" if netto else " hidden"}></span>'
-             f'<span class="anfrage"{" hidden" if netto else ""}>Preis auf Anfrage</span></div><p class="klein aktion-hinweis" hidden></p>')
+    preis = (f'<div class="preis-gross"><span class="pr" data-netto="{netto or 0:.2f}"{"" if netto else " hidden"}{" data-oa=1" if ohne_aktion(sku) else ""}></span><span class="steuer" data-zusatz=", versandkostenfrei (DE)"{"" if netto else " hidden"}></span>'
+             f'<span class="anfrage"{" hidden" if netto else ""}>Preis auf Anfrage</span></div><p class="klein aktion-hinweis"{" data-oa=1" if ohne_aktion(sku) else ""} hidden></p>')
     kauf = (f'<div class="kauf"><label class="sr" for="menge">Menge</label><input id="menge" type="number" min="1" max="99" value="1">'
             + (f'<button class="btn pri kaufen" type="button" disabled>Derzeit ausverkauft</button>' if p.get("ausverkauft") else
                f'<button class="btn pri kaufen" type="button" data-sku="{e(sku)}"{"" if netto else " disabled"}>In den Warenkorb</button>') +
@@ -767,7 +772,7 @@ def main():
             artikel[p["sku"]] = {"n": p["name"], "p": None if p.get("ausverkauft") else p.get("preis_netto"), "s": p["slug"], "b": b,
                                  "l": lieferzeit(p.get("lieferzeit_tage")).replace("Lieferzeit ", ""), **versandangaben(p)}
         liste.append({"s": p["slug"], "n": p["name"], "k": p["kategorie"], "u": p["unterkategorie"], "h": p["hersteller"], "p": ab_preis(p),
-                      "ab": len(set(preise(p))) > 1, "b": b, "skus": [v["sku"] for v in p["varianten"]] or [p["sku"]]})
+                      "ab": len(set(preise(p))) > 1, "b": b, "skus": [v["sku"] for v in p["varianten"]] or [p["sku"]], **({"oa": 1} if ohne_aktion(p["sku"]) else {})})
     # Raumplaner: nur Geräte mit Preis, Breite und Tiefe (eine Zeile je Artikelnummer)
     planer = []
     for p in PRODUKTE:

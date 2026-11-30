@@ -8,7 +8,7 @@ import { widerrufeVon } from "./widerruf.js";
 import * as partner from "./partner.js";
 import LAENDER from "../../daten/laender.json" with { type: "json" };
 import AKTION from "../../daten/aktion.json" with { type: "json" };
-import { gesamtRechnen, landVon, aktionAktiv, stueckpreis } from "./steuer.js";
+import { gesamtRechnen, landVon, aktionAktiv, stueckpreis, ausgenommen } from "./steuer.js";
 import { ustidPruefen } from "./ustid.js";
 import { mindestwertFehler, mindestwert, PRAEFIX as NL_PRAEFIX, WERBEHINWEIS_STAND } from "./newsletter.js";
 
@@ -35,7 +35,7 @@ export function rechnen(positionen, prozent = 0, land = "DE", ustidGueltig = fal
     const menge = parseInt(p.menge, 10);
     if (!a || !a.p) throw new Fehler(`Artikel ${text(p.sku, 40)} ist nicht bestellbar.`);
     if (!(menge >= 1 && menge <= 99)) throw new Fehler("Ungültige Menge.");
-    return { sku: String(p.sku), name: a.n, slug: a.s, menge, netto: stueckpreis(AKTION, a.p, jetzt), ...(akt ? { netto_vorher: a.p } : {}), a };
+    return { sku: String(p.sku), name: a.n, slug: a.s, menge, netto: stueckpreis(AKTION, a.p, jetzt, p.sku), ...(akt && !ausgenommen(akt, p.sku) ? { netto_vorher: a.p } : {}), a };
   });
   const g = gesamtRechnen(LAENDER, land, pos, prozent, ustidGueltig, AKTION, jetzt);
   if (g.gesperrt.length) throw new Fehler(`„${g.gesperrt[0].name}“ können wir nach ${g.land.n} noch nicht liefern (Elektrogerät). Bitte entfernen Sie es aus dem Warenkorb oder schreiben Sie uns an sales@ts-systec.de.`);

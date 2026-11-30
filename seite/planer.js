@@ -19,8 +19,8 @@
 
   function lies(k, std) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : std; } catch (e) { return std; } }
   function gewerbe() { return lies("dg-modus", DG.modus || "privat") === "gewerbe"; }
-  function preis(netto) {
-    var n = window.DGR ? DGR.stueckpreis(DG.aktion, netto) : netto;
+  function preis(netto, sku) {
+    var n = window.DGR ? DGR.stueckpreis(DG.aktion, netto, null, sku) : netto;
     return gewerbe() ? n : n * (1 + (DG.mwst || 0.19));
   }
   function eur(x) { return x.toLocaleString("de-DE", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €"; }
@@ -129,7 +129,7 @@
     if (!t) { ziel.innerHTML = '<p class="klein">Tippen Sie ein Gerät im Plan an, um es zu drehen, zu kopieren oder zu entfernen. Mit den Pfeiltasten schieben Sie es millimetergenau, mit R drehen Sie es.</p>'; }
     else {
       var g = teilInfo(t), s = mass(t);
-      ziel.innerHTML = "<p><b>" + esc(g.n) + "</b><br><span class=\"klein\">" + s.w + " × " + s.d + " mm" + (g.h ? " · Höhe " + g.h + " mm" : "") + (g.p ? " · " + eur(preis(g.p)) : "") + "</span></p>" +
+      ziel.innerHTML = "<p><b>" + esc(g.n) + "</b><br><span class=\"klein\">" + s.w + " × " + s.d + " mm" + (g.h ? " · Höhe " + g.h + " mm" : "") + (g.p ? " · " + eur(preis(g.p, g.i)) : "") + "</span></p>" +
         '<p class="pl-knoepfe"><button type="button" class="btn sec" data-a="drehen">↻ Drehen</button><button type="button" class="btn sec" data-a="kopie">Kopieren</button><button type="button" class="btn sec" data-a="weg">Entfernen</button>' +
         (g.s ? '<a class="btn sec" href="' + B + "/produkt/" + esc(g.s) + '/" target="_blank" rel="noopener">Zum Produkt</a>' : "") + "</p>";
     }
@@ -137,7 +137,7 @@
     var zaehl = {}, summe = 0;
     plan.t.forEach(function (x) { if (geraete[x.i]) zaehl[x.i] = (zaehl[x.i] || 0) + 1; });
     var zeilen = Object.keys(zaehl).map(function (i) {
-      var g = geraete[i], ep = preis(g.p); summe += ep * zaehl[i];
+      var g = geraete[i], ep = preis(g.p, g.i); summe += ep * zaehl[i];
       return '<div class="pl-zeile"><span>' + zaehl[i] + ' ×</span><span>' + esc(g.n) + '<br><span class="klein">Art.-Nr. ' + esc(i) + "</span></span><b>" + eur(ep * zaehl[i]) + "</b></div>";
     }).join("");
     var konflikte = plan.t.filter(function (x) { return geraete[x.i] && (draussen(x) || plan.t.some(function (o) { return kollidiert(o, x); })); }).length;
@@ -239,7 +239,7 @@
         '<button type="button" class="pl-ger sonder" data-i="frei"><span class="pl-ico">▭</span><span><b>Freifläche / Gang</b><span class="klein">1200 × 800 mm, z. B. Arbeitsgang</span></span></button>']
         .concat(t.slice(0, 80).map(function (g) {
           return '<button type="button" class="pl-ger" data-i="' + esc(g.i) + '">' + (g.b ? '<img src="' + esc(g.b) + '" alt="" loading="lazy">' : '<span class="pl-ico"></span>') +
-            "<span><b>" + esc(g.n) + '</b><span class="klein">' + g.w + " × " + g.d + " mm · " + eur(preis(g.p)) + "</span></span></button>";
+            "<span><b>" + esc(g.n) + '</b><span class="klein">' + g.w + " × " + g.d + " mm · " + eur(preis(g.p, g.i)) + "</span></span></button>";
         })).join("") + (t.length > 80 ? '<p class="klein">' + (t.length - 80) + " weitere – bitte Suche eingrenzen.</p>" : "") + (!t.length ? '<p class="klein">Nichts gefunden.</p>' : "");
     }
     such.addEventListener("input", katalog); kat.addEventListener("change", katalog); katalog();
