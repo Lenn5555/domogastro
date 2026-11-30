@@ -13,7 +13,7 @@ import os
 import re
 import shutil
 from collections import defaultdict
-from datetime import date
+from datetime import date, datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -89,6 +89,7 @@ def _nur_mit_preis(produkte):
 PRODUKTE = _nur_mit_preis(PRODUKTE)
 LAENDER = json.loads((ROOT / "daten/laender.json").read_text(encoding="utf-8"))
 NEWSLETTER = json.loads((ROOT / "daten/newsletter.json").read_text(encoding="utf-8"))  # Newsletter mit Double-Opt-in (Lenn 2026-11-24)
+STAND = datetime.now(timezone.utc).strftime("%Y%m%d%H%M")  # Bauzeit: Produktliste neu laden statt 10 Min. Browser-Cache
 AKTION = {k: v for k, v in json.loads((ROOT / "daten/aktion.json").read_text(encoding="utf-8")).items() if k != "hinweis"}  # Preisaktion (Black Week)
 
 # Auslandsversand (Lenn 2026-11-19): Gewichte gibt es noch nicht, deshalb grob aus den Außenmaßen geschätzt
@@ -324,7 +325,7 @@ def seite(titel, inhalt, pfad, beschreibung="", aktiv="", index=True):
     nav = "".join(f'<a href="{u("/" + slug(k) + "/")}"{" aria-current=page" if k == aktiv else ""}>{e(k)}</a>' for k in kategorien())
     nav += f'<a href="{u("/stellfuesse/")}"{" aria-current=page" if aktiv == BF_TITEL else ""}>{e(BF_TITEL)}</a>'
     nav += f'<a href="{u("/raumplaner/")}"{" aria-current=page" if aktiv == "Raumplaner" else ""}>Raumplaner</a>'
-    dg = {"mwst": CFG["mwst"], "modus": CFG["standard_modus"], "api": API, "mail": CFG["anfrage_email"], "basis": BASIS, "versand": LAENDER, "ads": CFG.get("google_ads_id", ""), "adsKauf": CFG.get("google_ads_kauf_label", ""), "aktion": AKTION}
+    dg = {"mwst": CFG["mwst"], "modus": CFG["standard_modus"], "api": API, "mail": CFG["anfrage_email"], "basis": BASIS, "versand": LAENDER, "ads": CFG.get("google_ads_id", ""), "adsKauf": CFG.get("google_ads_kauf_label", ""), "aktion": AKTION, "v": STAND}
     return f"""<!doctype html>
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(titel)}</title><meta name="description" content="{e((beschreibung or CFG['claim'])[:160])}">

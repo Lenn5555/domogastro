@@ -244,7 +244,7 @@
 
   var indexVersprechen = null;
   function index() {
-    if (!indexVersprechen) indexVersprechen = fetch(B + "/produkte-index.json").then(function (r) { return r.json(); });
+    if (!indexVersprechen) indexVersprechen = fetch(B + "/produkte-index.json" + (DG.v ? "?v=" + DG.v : "")).then(function (r) { return r.json(); });
     return indexVersprechen;
   }
 
