@@ -23,6 +23,52 @@ PRODUKTE = json.loads((ROOT / "daten/produkte.json").read_text(encoding="utf-8")
 # Casselin-Sortiment (Lenn 2026-11-30, aus werkzeuge/import_casselin.py). „ausverkauft“: sichtbar, aber nicht bestellbar.
 PRODUKTE += json.loads((ROOT / "daten/casselin.json").read_text(encoding="utf-8"))["produkte"]
 
+# Kategorien nachschärfen (Lenn 2026-11-30: „ob die Produkte in allen Kategorien Sinn machen“). Gilt für alle Quellen,
+# übersteht also neue Importe. Reihenfolge zählt: erste passende Regel gewinnt. (nur_in = nur wenn bisher in dieser Kategorie)
+KORREKTUR = [
+    (r"\bKorb\b.*Fri(t)?teuse|Gitterrost|Backblech", "Kochen", "Zubehör", "Kochen"),
+    (r"mixer|rührer|mischer(?!.*batterie)|blender|Teigknetmaschine", "Kochen", "Mixer & Rührmaschinen", None),
+    (r"Teigausrollmaschine|Vakuumiergerät", "Vorbereitung", "Maschinen", None),
+    (r"Fettabscheider", "Spülen & Wasser", "Fettabscheider", None),
+    (r"Mischbatterie", "Spülen & Wasser", "Armaturen & Füller", None),
+    (r"Waschbecken", "Spülen & Wasser", "Handwaschbecken", None),
+    (r"Reiniger|Klarspüler|Entkalker", "Spülen & Wasser", "Reinigungsmittel", None),
+    (r"Müllsack|Abfall Behälter", "Hygiene & Waschraum", "Abfall", None),
+    (r"Wandschrank|Hängeschrank", "Möbel & Transport", "Regale & Untergestelle", None),
+    (r"Wasserkocher|Kaffeemühle|Glühwein", "Bar & Getränke", "Kaffee & Heißgetränke", None),
+    (r"Gläser-Kühlmaschine|Eis-?Crusher|Eiswürfel|Zitruspresse", "Bar & Getränke", "Bar & Eis", None),
+    (r"Cerealien|Getreidespender", "Warmhalten & Ausgabe", "Ausgabe & Buffet", None),
+    (r"Tellerwärmer|Stapelplattform", "Warmhalten & Ausgabe", "Tellerstapler & Tellerwärmer", None),
+    (r"Pommeswärmer", "Warmhalten & Ausgabe", "Warmhalteplatten & Bain Marie", None),
+    (r"Kebab", "Kochen", "Snackgeräte", None),
+    (r"Hochtemperatur-?behälter", "Vorbereitung", "Gastronorm-Behälter", "Kochen"),
+    (r"Pumpspender|Pump-Spender|Pumpenspender|Pumpen-Spender|Saucenpumpe|Soßenerhitzer|Tetra-Pack Wärmer|Heiße Theke|Nudelspender", "Warmhalten & Ausgabe", "Ausgabe & Buffet", "Kochen"),
+    (r"Fri(t)?teuse", "Kochen", "Fritteusen", "Kochen"),
+    (r"Gasherd|Induktions(herd|platte|kochfeld)|Kochfeld", "Kochen", "Herde & Kochfelder", "Kochen"),
+    (r"Heißluftofen|Snack-Ofen", "Kochen", "Heißluft- & Snacköfen", "Kochen"),
+    (r"Pastakocher|Suppentopf", "Kochen", "Kessel, Pastakocher & Kippbratpfannen", "Kochen"),
+    (r"Kühltheke|Beistelltisch|Gekühlter Unterbau", "Kühlen", "Kühltische & Saladetten", "Kühlen"),
+    (r"Eutecti|Eutekti", "Warmhalten & Ausgabe", "Kühlbuffet (Eutektik)", "Warmhalten & Ausgabe"),
+    (r"Display|Buffetanzeige|Büffetanzeige|Auflauf|Ramekin|Ramequin|Glockenbuffet", "Warmhalten & Ausgabe", "Buffet-Displays", "Warmhalten & Ausgabe"),
+    (r"Vitrine", "Warmhalten & Ausgabe", "Warmhaltevitrinen", "Warmhalten & Ausgabe"),
+    (r"Wärmeschrank|Warmhalteschrank|Wärmeschublade|Beheiz\w* (Wand)?regal", "Warmhalten & Ausgabe", "Wärmeschränke & Wärmeregale", ("Warmhalten & Ausgabe", "Kochen")),
+]
+UMBENANNT = {("Warmhalten & Ausgabe", "Tellerstapler"): "Tellerstapler & Tellerwärmer", ("Bar & Getränke", "Mixer & Bar"): "Bar & Eis"}
+
+
+def _korrigieren(p):
+    if p.get("varianten"):
+        return
+    for muster, kat, unter, nur_in in KORREKTUR:
+        if (nur_in is None or p["kategorie"] in ((nur_in,) if isinstance(nur_in, str) else nur_in)) and re.search(muster, p["name"], re.I):
+            p["kategorie"], p["unterkategorie"] = kat, unter
+            break
+    p["unterkategorie"] = UMBENANNT.get((p["kategorie"], p["unterkategorie"]), p["unterkategorie"])
+
+
+for _p in PRODUKTE:
+    _korrigieren(_p)
+
 
 def _nur_mit_preis(produkte):
     """Artikel ohne Preis kommen nicht in den Shop (Lenn 2026-11-19). Varianten ohne Preis fallen weg,
