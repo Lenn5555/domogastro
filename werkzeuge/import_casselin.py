@@ -123,6 +123,8 @@ def main():
     wb = openpyxl.load_workbook(QUELLE, read_only=True)
     zeilen = [r for r in wb["Preise 2026"].iter_rows(min_row=7, values_only=True) if r[0] and isinstance(r[5], (int, float))]
     aus = {x.strip().upper() for x in AUSVERKAUFT.read_text().split() if x.strip()} if AUSVERKAUFT.exists() else set()
+    # Fotolink aus der Liste existiert bei casselin.com nicht (geprüft 2026-11-30): ohne Bild, bis Lenn Fotos liefert
+    ohne_bild = set((ROOT / "daten/casselin-ohne-bild.txt").read_text().split()) if (ROOT / "daten/casselin-ohne-bild.txt").exists() else set()
     doppelt = {n for n, k in Counter(r[2].strip() for r in zeilen).items() if k > 1}
     produkte, slugs = [], set()
     for sku, ean, name, gruppe, besch, uvp, foto, art, *_ in zeilen:
@@ -142,7 +144,7 @@ def main():
             "sku": sku, "gtin": str(ean) if ean else None, "name": name, "kategorie": kat, "unterkategorie": unter,
             "text": f"{name} von Casselin für die Profiküche." + (" " + "; ".join(merkmale[:3]) + "." if merkmale else ""),
             "merkmale": merkmale[:14], "masse_mm": ma, "gewicht_kg": gewicht(besch),
-            "bilder": [foto] if foto else [], "preis_netto": float(uvp), "bestand": None, "lieferzeit_tage": LIEFERZEIT,
+            "bilder": [foto] if foto and sku not in ohne_bild else [], "preis_netto": float(uvp), "bestand": None, "lieferzeit_tage": LIEFERZEIT,
             "spedition": art == "Pallet", "hersteller": "Casselin", "staffel_netto": None, "sicherheit": None, "energie": None,
             "varianten": [], "slug": s, "ausverkauft": sku.upper() in aus, "quelle": "casselin",
         })
