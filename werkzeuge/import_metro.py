@@ -55,7 +55,8 @@ REGELN = [
     ("Möbel & Transport", "Wagen", r"wagen"),
     ("Möbel & Transport", "Theken", r"Tresen|Theke"),
     ("Terrasse & Raum", "Heizstrahler", r"Heizstrahler|Heizung"),
-    ("Bar & Getränke", "Mixer & Bar", r"Mixer|Zitruspresse|Eis-?Crusher|Eiswürfel|Gläser-Kühl|Glühw|Wasserkocher|Kaffeemühle"),
+    ("Kochen", "Mixer & Rührmaschinen", r"Mixer"),  # Lenn 2026-11-30: alle Mixer zu Kochen
+    ("Bar & Getränke", "Mixer & Bar", r"Zitruspresse|Eis-?Crusher|Eiswürfel|Gläser-Kühl|Glühw|Wasserkocher|Kaffeemühle"),
     ("Küchenhelfer", "Küchenhelfer & Kleingeräte", r"."),
 ]
 

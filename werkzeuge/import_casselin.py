@@ -72,7 +72,9 @@ def einordnen(gruppe, name):
             return "Vorbereitung", "Vakuumbeutel"
         if hat(n, r"gastronorm|deckel|trennleiste"):
             return "Vorbereitung", "Gastronorm-Behälter"
-        if hat(n, r"aufschnitt|spiral|teig|blender|eiszerkleiner|vakuum|mixer"):
+        if hat(n, r"blender|mixer|rührer|mischer"):  # Lenn 2026-11-30: alle Mixer zu Kochen
+            return "Kochen", "Mixer & Rührmaschinen"
+        if hat(n, r"aufschnitt|teig|eiszerkleiner|vakuum"):
             return "Vorbereitung", "Maschinen"
         return "Vorbereitung", "Zubehör"
     # Snack & Imbiss
