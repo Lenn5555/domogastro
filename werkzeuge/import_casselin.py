@@ -18,6 +18,7 @@ ROOT = Path(__file__).resolve().parent.parent
 QUELLE = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "intern/casselin-preise-2026.xlsx"
 ZIEL = ROOT / "daten/casselin.json"
 AUSVERKAUFT = ROOT / "daten/casselin-ausverkauft.txt"
+PRAEFIX = "7890-"
 LIEFERZEIT = [5, 10]  # Annahme bis Lenn die echte Lieferzeit nennt
 
 
@@ -130,25 +131,26 @@ def main():
     doppelt = {n for n, k in Counter(r[2].strip() for r in zeilen).items() if k > 1}
     produkte, slugs = [], set()
     for sku, ean, name, gruppe, besch, uvp, foto, art, *_ in zeilen:
-        sku, name, besch = str(sku).strip(), re.sub(r"\s+", " ", name).strip(), besch or ""
+        roh, name, besch = str(sku).strip(), re.sub(r"\s+", " ", name).strip(), besch or ""
+        sku = PRAEFIX + roh  # Lenn 2026-11-30: eigene Artikelnummer 7890-<Casselin-Nr.>
         ma = masse(besch)
         if name in doppelt:  # gleich benannte Artikel unterscheidbar machen
-            zusatz = f'H {ma["hoehe"]} mm' if "Gastronorm-Behälter" in name and ma.get("hoehe") else sku
+            zusatz = f'H {ma["hoehe"]} mm' if "Gastronorm-Behälter" in name and ma.get("hoehe") else roh
             name = f"{name} ({zusatz})"
         merkmale = [re.sub(r"\s+", " ", z.lstrip("-• ").strip()) for z in besch.split("\n") if z.strip(" -•")]
         merkmale = [z.replace(" : ", ": ") for z in merkmale if not re.match(r"Abmessungen|Gewicht", z, re.I)]
         kat, unter = einordnen(gruppe, name)
         s = slug(name)
         if s in slugs:
-            s = f"{s}-{slug(sku)}"
+            s = f"{s}-{slug(roh)}"
         slugs.add(s)
         produkte.append({
             "sku": sku, "gtin": str(ean) if ean else None, "name": name, "kategorie": kat, "unterkategorie": unter,
             "text": f"{name} von Casselin für die Profiküche." + (" " + "; ".join(merkmale[:3]) + "." if merkmale else ""),
             "merkmale": merkmale[:14], "masse_mm": ma, "gewicht_kg": gewicht(besch),
-            "bilder": [foto] if foto and sku not in ohne_bild else [], "preis_netto": float(uvp), "bestand": None, "lieferzeit_tage": LIEFERZEIT,
+            "bilder": [foto] if foto and not {roh, sku} & ohne_bild else [], "preis_netto": float(uvp), "bestand": None, "lieferzeit_tage": LIEFERZEIT,
             "spedition": art == "Pallet", "hersteller": "Casselin", "staffel_netto": None, "sicherheit": None, "energie": None,
-            "varianten": [], "slug": s, "ausverkauft": sku.upper() in aus, "quelle": "casselin",
+            "varianten": [], "slug": s, "ausverkauft": bool({roh.upper(), sku.upper()} & aus), "hersteller_nr": roh, "quelle": "casselin",
         })
     ZIEL.write_text(json.dumps({"_hinweis": "Erzeugt von werkzeuge/import_casselin.py aus der Casselin-Preisliste 2026. Preise netto = UVP.",
                                 "produkte": produkte}, ensure_ascii=False, indent=1), encoding="utf-8")
