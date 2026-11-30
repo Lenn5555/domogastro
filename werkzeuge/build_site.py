@@ -22,6 +22,8 @@ CFG = json.loads((ROOT / "daten/site.json").read_text(encoding="utf-8"))
 PRODUKTE = json.loads((ROOT / "daten/produkte.json").read_text(encoding="utf-8"))["produkte"]
 # Casselin-Sortiment (Lenn 2026-11-30, aus werkzeuge/import_casselin.py). „ausverkauft“: sichtbar, aber nicht bestellbar.
 PRODUKTE += json.loads((ROOT / "daten/casselin.json").read_text(encoding="utf-8"))["produkte"]
+# Serviceroboter (Lenn 2026-11-30, von ts-systemtechnik.de übernommen)
+PRODUKTE += json.loads((ROOT / "daten/roboter.json").read_text(encoding="utf-8"))["produkte"]
 
 # Kategorien nachschärfen (Lenn 2026-11-30: „ob die Produkte in allen Kategorien Sinn machen“). Gilt für alle Quellen,
 # übersteht also neue Importe. Reihenfolge zählt: erste passende Regel gewinnt. (nur_in = nur wenn bisher in dieser Kategorie)
@@ -229,6 +231,7 @@ KAT_TEXT = {
     "Hygiene & Waschraum": "Händetrockner, Spender, Abfall und Waschraum",
     "Möbel & Transport": "Regale, Untergestelle, Wagen und Theken",
     "Bar & Getränke": "Mixer, Eiswürfelbereiter, Zitruspressen und Bar",
+    "Serviceroboter": "Servier-, Liefer- und Transportroboter für Restaurant, Hotel und Pflege",
     "Terrasse & Raum": "Heizstrahler für Terrasse und Gastraum",
     "Küchenhelfer": "Kleingeräte und Werkzeuge für die Profiküche",
 }
