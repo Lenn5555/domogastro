@@ -470,6 +470,9 @@
           '<div class="gesamt"><span>Gesamtbetrag</span><span>' + eur(r.brutto) + "</span></div>" +
           (guthaben ? "<div><span>Gutschein " + esc(guthaben.code) + "</span><b>−" + eur(r.anrechnung) + '</b></div><div class="gesamt"><span>Zu zahlen</span><span>' + eur(r.zahlbetrag) + "</span></div>" : "") +
           (hinweis ? '<p class="klein">' + hinweis + "</p>" : "") +
+          (r.anfrage.length ? '<p class="meldung fehler">' + (r.anfrage.length === 1 ? "„" + esc(r.anfrage[0].a.n) + "“ wird" : r.anfrage.length + " Artikel werden") + " per Spedition geliefert. Nach " + esc(r.land.n) +
+            ' erstellen wir dafür ein Versandangebot: <a href="mailto:' + esc(DG.mail) + "?subject=" + encodeURIComponent("Versandangebot " + r.land.n) + "&body=" +
+            encodeURIComponent(r.anfrage.map(function (p) { return p.menge + " × " + p.a.n + " (" + p.sku + ")"; }).join("\n")) + '">Angebot anfragen</a>. Artikel im Paketversand können Sie direkt bestellen.</p>' : "") +
           (r.gesperrt.length ? '<p class="meldung fehler">' + esc(r.gesperrt[0].a.n) + " können wir nach " + esc(r.land.n) + " noch nicht liefern.</p>" : "") +
           '<p class="klein">' + (de ? "Speditionsware wird bis Bordsteinkante geliefert." : "Fester Versandpreis je Bestellung. Bei sehr großen Mengen oder schweren und sperrigen Geräten können höhere Versandkosten anfallen. Dann melden wir uns vor dem Versand mit dem Mehrbetrag und einer gesonderten Zahlungsaufforderung; sind Sie nicht einverstanden, können Sie kostenlos stornieren. <a href=\"" + B + "/versand/\">Alle Versandpreise</a>") + "</p>";
         preiseSetzen();
@@ -544,8 +547,9 @@
         var art = (form.querySelector("input[name=zahlart]:checked") || {}).value;
         var sofort = info.aktiv && (art === "Kreditkarte" || art === "PayPal");
         var knopf = $("button[type=submit]", form), box = $("#sofort"), feld = $("#paypal-knoepfe");
-        knopf.hidden = sofort; box.hidden = !sofort;
-        if (!sofort) return;
+        var anfrage = rechnen(ix).anfrage.length > 0;  // Speditionsware ins Ausland: nur auf Anfrage
+        knopf.hidden = sofort && !anfrage; box.hidden = !sofort || anfrage; knopf.disabled = anfrage;
+        if (!sofort || anfrage) return;
         $(".sofort-summe", box).innerHTML = "Jetzt zu zahlen: <b>" + eur(rechnen(ix).zahlbetrag) + "</b>" + (rechnen(ix).satz ? " inkl. MwSt." : "") + (rechnen(ix).versand ? " inkl. Versand." : ", Versand kostenlos.") + "<br>Mit der Zahlung ist Ihre Bestellung verbindlich.";
         var neu = art === "Kreditkarte" ? "card" : "paypal";
         if (quelle === neu) return;

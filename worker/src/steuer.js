@@ -50,6 +50,8 @@ export function gesamtRechnen(cfg, landCode, pos, prozent, ustidGueltig, aktion,
   var netto = r2(warenwert - rabatt + v.versand);
   var mwst = r2(netto * st.satz / 100);
   var gesperrt = land && !land.elektro ? pos.filter(function (p) { return p.a.el; }) : [];
+  // Speditionsware ins Ausland nur auf Anfrage (Lenn 2026-12-01: Palettenfracht 80–177 € passt nicht in die Pauschale)
+  var anfrage = land && land.c !== "DE" ? pos.filter(function (p) { return p.a.sp; }) : [];
   return { land: land, warenwert: warenwert, rabatt: rabatt, versand: v.versand, pakete: v.pakete,
-    art: st.art, satz: st.satz, netto: netto, mwst: mwst, brutto: r2(netto + mwst), gesperrt: gesperrt };
+    art: st.art, satz: st.satz, netto: netto, mwst: mwst, brutto: r2(netto + mwst), gesperrt: gesperrt, anfrage: anfrage };
 }

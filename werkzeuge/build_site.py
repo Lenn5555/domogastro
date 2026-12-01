@@ -28,6 +28,11 @@ PRODUKTE += json.loads((ROOT / "daten/roboter.json").read_text(encoding="utf-8")
 PRODUKTE += json.loads((ROOT / "daten/ts-armaturen.json").read_text(encoding="utf-8"))["produkte"]
 # Skyrainbow-Artikel mit Lagerbestand (Lenn 2026-12-01, aus werkzeuge/import_skyrainbow.py)
 PRODUKTE += json.loads((ROOT / "daten/skyrainbow.json").read_text(encoding="utf-8"))["produkte"]
+# Artikel, die der Lieferant gerade nicht liefern kann: sichtbar, aber nicht bestellbar (Lenn 2026-12-01, daten/ausverkauft.txt)
+_AUS = {z.split("#")[0].strip() for z in (ROOT / "daten/ausverkauft.txt").read_text(encoding="utf-8").splitlines()} - {""}
+for _p in PRODUKTE:
+    if _p["sku"] in _AUS:
+        _p["ausverkauft"] = True
 
 # Kategorien nachschärfen (Lenn 2026-11-30: „ob die Produkte in allen Kategorien Sinn machen“). Gilt für alle Quellen,
 # übersteht also neue Importe. Reihenfolge zählt: erste passende Regel gewinnt. (nur_in = nur wenn bisher in dieser Kategorie)
@@ -490,7 +495,7 @@ def produktseite(p):
     tabelle = "".join(f"<tr><th>{k}</th><td>{v}</td></tr>" for k, v in daten if v)
     hinweis = ('<p class="hinweis">Gas- und Starkstromgeräte dürfen nur von einem zugelassenen Fachbetrieb angeschlossen werden.</p>' if gas_strom else "")
     if p.get("spedition"):
-        hinweis += '<p class="klein">Lieferung per Spedition bis Bordsteinkante. Die Spedition meldet sich vorab telefonisch.</p>'
+        hinweis += '<p class="klein">Lieferung per Spedition bis Bordsteinkante. Die Spedition meldet sich vorab telefonisch. Lieferung ins Ausland auf Anfrage.</p>'
     text = "".join(f"<p>{e(z)}</p>" for z in p["text"].split("\n"))
     if p.get("sicherheit"):
         text += f"<h3>Sicherheitshinweise</h3><p>{e(p['sicherheit'])}</p>"

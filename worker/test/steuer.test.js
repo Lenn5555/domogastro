@@ -26,3 +26,9 @@ test("Unternehmen mit geprüfter USt-IdNr. und Schweiz: 0 %", () => {
   assert.equal(gesamtRechnen(LAENDER, "CH", [klein], 0, false).mwst, 0);
   assert.equal(gesamtRechnen(LAENDER, "DE", [klein], 0, true).satz, 19);
 });
+test("Speditionsware ins Ausland nur auf Anfrage, in Deutschland normal bestellbar", () => {
+  assert.equal(gesamtRechnen(LAENDER, "DE", [klein, gross], 0, false).anfrage.length, 0);
+  const at = gesamtRechnen(LAENDER, "AT", [klein, gross], 0, false);
+  assert.equal(at.anfrage.length, 1); assert.equal(at.anfrage[0], gross);
+  assert.equal(gesamtRechnen(LAENDER, "CH", [klein], 0, false).anfrage.length, 0);
+});

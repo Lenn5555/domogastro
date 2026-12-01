@@ -38,6 +38,7 @@ export function rechnen(positionen, prozent = 0, land = "DE", ustidGueltig = fal
     return { sku: String(p.sku), name: a.n, slug: a.s, menge, netto: stueckpreis(AKTION, a.p, jetzt, p.sku), ...(akt && !ausgenommen(akt, p.sku) ? { netto_vorher: a.p } : {}), a };
   });
   const g = gesamtRechnen(LAENDER, land, pos, prozent, ustidGueltig, AKTION, jetzt);
+  if (g.anfrage.length) throw new Fehler(`„${g.anfrage[0].name}“ liefern wir per Spedition. Für die Lieferung nach ${g.land.n} erstellen wir Ihnen gern ein Versandangebot – schreiben Sie uns an sales@ts-systec.de. Artikel im Paketversand können Sie direkt bestellen.`);
   if (g.gesperrt.length) throw new Fehler(`„${g.gesperrt[0].name}“ können wir nach ${g.land.n} noch nicht liefern (Elektrogerät). Bitte entfernen Sie es aus dem Warenkorb oder schreiben Sie uns an sales@ts-systec.de.`);
   return {
     positionen: pos.map(({ a, ...x }) => x), warenwert: g.warenwert, rabatt: g.rabatt, versand: g.versand,

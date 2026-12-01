@@ -1,0 +1,7 @@
+# Artikel, die gerade nicht lieferbar sind (sichtbar, aber nicht bestellbar). Volle Shop-Artikelnummer je Zeile.
+# Lenn 2026-12-01: laut Skyrainbow-Lagerliste vom 01.12. ohne Bestand
+8500-AD6000
+7811-THSS1450L
+8500-THTR-15A
+8500-THTR2-15A
+8500-THTR2-15S

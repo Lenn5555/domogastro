@@ -50,3 +50,8 @@ test("Preisaktion (Black Week) gilt nur im Zeitraum und auf den Stückpreis", ()
   assert.equal(waehrend.warenwert, Math.round(stueck * 2 * 100) / 100);
   assert.equal(waehrend.steuer.aktion.prozent, AKTION.prozent);
 });
+test("Server lehnt Speditionsware ins Ausland ab (nur auf Anfrage), Deutschland geht", () => {
+  const sp = Object.keys(KATALOG.artikel).find((s) => KATALOG.artikel[s].sp && KATALOG.artikel[s].p);
+  assert.throws(() => rechnen([{ sku: sp, menge: 1 }], 0, "AT"), /Versandangebot/);
+  assert.ok(rechnen([{ sku: sp, menge: 1 }], 0, "DE").brutto > 0);
+});
