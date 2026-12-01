@@ -1,17 +1,2 @@
 # Skyrainbow-Artikel, die (noch) nicht in den Shop kommen. Eine Artikelnummer je Zeile (ohne 7880-).
-# Stand 2026-12-01: Kleinteile, bei denen der Paketversand den Ertrag übersteigt – wartet auf Lenns Entscheidung.
-THV-AD
-SCH-THSAI
-SCH-580/1180
-SCH-700
-SCH-PZ
-SCH-THS
-SCH-650/1410
-SCH-650/1410-A
-SCH-650/1410-E
-SCH-700-E
-SCH-800
-SCH-800BTI
-GD-SET2
-GD-THS9-SET2
-ROB-H
+# Stand 2026-12-01: leer (die 15 Kleinteile laufen jetzt über daten/skyrainbow-preise.txt).

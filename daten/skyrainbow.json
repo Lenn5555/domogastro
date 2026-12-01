@@ -454,6 +454,44 @@
    "quelle": "skyrainbow"
   },
   {
+   "sku": "7880-GD-SET2",
+   "gtin": "4251768809770",
+   "name": "Gummidichtung THP 2er Schubladenblock GN1/1 (1St. Dichtung) 388 x 278",
+   "kategorie": "Kühlen",
+   "unterkategorie": "Kühlzubehör & Ersatzteile",
+   "text": "Skyrainbow Gummi-Schubladendichtung für Kühltische 700 Serie THP\nAllgemein:\n• Hohlkammerdichtung\n• Steckprofil\n• Wechsel OHNE Werkzeug\n• Material: Gummi mit eingelegtem Metallstreifen\nPassend für Skyrainbow-Modelle:\n• THP2140TN\n• THP3160TN\n• THP4180TN\n• Schublade: SET2\nProduktabmessungen (BxH): 388x278mm\nVerpackungseinheit: 1 Stück\nACHTUNG: Aus hygienischen Gründen ist eine Rücknahme von gelieferten Gummidichtungen NICHT möglich!",
+   "merkmale": [
+    "Schubladendichtung umlaufend",
+    "Steckdichtung",
+    "Wechsel ohne Werkzeug"
+   ],
+   "masse_mm": {
+    "breite": 388,
+    "tiefe": 278,
+    "hoehe": null
+   },
+   "gewicht_kg": 0.3,
+   "bilder": [
+    "https://www.skyrainbowgermany.com/skyrainbow_products/productimages/GD-SET2-1.jpg"
+   ],
+   "preis_netto": 32.9,
+   "bestand": 109,
+   "lieferzeit_tage": [
+    5,
+    10
+   ],
+   "spedition": false,
+   "hersteller": "Skyrainbow",
+   "staffel_netto": null,
+   "sicherheit": null,
+   "energie": null,
+   "varianten": [],
+   "slug": "gummidichtung-thp-2er-schubladenblock-gn1-1-1st-dichtung-388-x-278",
+   "ausverkauft": false,
+   "hersteller_nr": "GD-SET2",
+   "quelle": "skyrainbow"
+  },
+  {
    "sku": "7880-GD-SET2/3-700-Satz",
    "gtin": "4251768810868",
    "name": "Gummidichtung THP 2/3 Schubladenblock (Satz 2 Dichtungen)",
@@ -843,6 +881,44 @@
    "quelle": "skyrainbow"
   },
   {
+   "sku": "7880-GD-THS9-SET2",
+   "gtin": "4251768810011",
+   "name": "Gummidichtung THS9-Serie Schublade, für Kühltische m. Unterbaukühlung 396 x 225",
+   "kategorie": "Kühlen",
+   "unterkategorie": "Kühlzubehör & Ersatzteile",
+   "text": "Skyrainbow Gummi-Schubladendichtung für Kühltische mit Unterbaukühlung THS9\nAllgemein:\n• Hohlkammerdichtung\n• Steckprofil\n• Wechsel OHNE Werkzeug\n• Material: Gummi mit eingelegtem Metallstreifen\nPassend für Skyrainbow-Modelle:\n• THS901-2D\n• THS901-4D\n• THS903-6D\n• Schublade: THS-Set2\nProduktabmessungen (BxH): 396x225mm\nVerpackungseinheit: 1 Stück\nACHTUNG: Aus hygienischen Gründen ist eine Rücknahme von gelieferten Gummidichtungen NICHT möglich!",
+   "merkmale": [
+    "Schubladendichtung umlaufend",
+    "Steckdichtung",
+    "Wechsel ohne Werkzeug"
+   ],
+   "masse_mm": {
+    "breite": 396,
+    "tiefe": 225,
+    "hoehe": null
+   },
+   "gewicht_kg": 0.3,
+   "bilder": [
+    "https://www.skyrainbowgermany.com/skyrainbow_products/productimages/GD-THS9-SET2-1.jpg"
+   ],
+   "preis_netto": 32.9,
+   "bestand": 504,
+   "lieferzeit_tage": [
+    5,
+    10
+   ],
+   "spedition": false,
+   "hersteller": "Skyrainbow",
+   "staffel_netto": null,
+   "sicherheit": null,
+   "energie": null,
+   "varianten": [],
+   "slug": "gummidichtung-ths9-serie-schublade-fuer-kuehltische-m-unterbaukuehlung-396-x-225",
+   "ausverkauft": false,
+   "hersteller_nr": "GD-THS9-SET2",
+   "quelle": "skyrainbow"
+  },
+  {
    "sku": "7880-GD-THSAI",
    "gtin": "4251768809848",
    "name": "Gummidichtung THSAI Tür",
@@ -1042,6 +1118,473 @@
    "slug": "rad-1-stueck-mit-bremse-h-150mm",
    "ausverkauft": false,
    "hersteller_nr": "RMB-H",
+   "quelle": "skyrainbow"
+  },
+  {
+   "sku": "7880-ROB-H",
+   "gtin": "4251768810080",
+   "name": "Rad (1 Stück) ohne Bremse H=150mm",
+   "kategorie": "Kühlen",
+   "unterkategorie": "Kühlzubehör & Ersatzteile",
+   "text": "Lenkrolle ohne Bremse Ø 100mm für Skyrainbow Kühlmöbel\nDer Skyrainbow-Radsatz ist passend für\n• THL\n• THSAI\n• THP\n• THPZ\n• THSH\nAllgemein:\n1 Rad ohne Bremse\nKonstruktion:\n• Befestigungsplatte 90x90mm\n• Rad 360° schwenkbar\n• Ø Rad 100mm\n• Traglast ca. 100kg\n• Gesamthöhe 150mm",
+   "merkmale": [
+    "passend für Skyrainbow Kühlmöbel",
+    "1 Rolle ohne Bremse",
+    "Ø Rad 100mm",
+    "Gesamthöhe: 150mm"
+   ],
+   "masse_mm": {
+    "breite": null,
+    "tiefe": null,
+    "hoehe": null
+   },
+   "gewicht_kg": 1.0,
+   "bilder": [
+    "https://www.skyrainbowgermany.com/skyrainbow_products/productimages/ROB-H-1.jpg",
+    "https://www.skyrainbowgermany.com/skyrainbow_products/productimages/ROB-H-2.jpg",
+    "https://www.skyrainbowgermany.com/skyrainbow_products/productimages/ROB-H-3.jpg"
+   ],
+   "preis_netto": 33.9,
+   "bestand": 16,
+   "lieferzeit_tage": [
+    5,
+    10
+   ],
+   "spedition": false,
+   "hersteller": "Skyrainbow",
+   "staffel_netto": null,
+   "sicherheit": null,
+   "energie": null,
+   "varianten": [],
+   "slug": "rad-1-stueck-ohne-bremse-h-150mm",
+   "ausverkauft": false,
+   "hersteller_nr": "ROB-H",
+   "quelle": "skyrainbow"
+  },
+  {
+   "sku": "7880-SCH-580/1180",
+   "gtin": "4251768810103",
+   "name": "Schiene U-Form (Paar) für THL400/THL580/THL1180",
+   "kategorie": "Kühlen",
+   "unterkategorie": "Kühlzubehör & Ersatzteile",
+   "text": "Satz Schienen für Skyrainbow Kühlschränke und Tiefkühlschränke THL400/580/1180\nAllgemein\n• AISI 201\n• U-Form\n• kippsicher\npassend für Skyrainbow:\n• THL400TN\n• THL400BT\n• THL580TN\n• THP580BT\n• THL1180TN\n• THP1180BT\nLieferumfang:\n• 1 Paar (1x links, 1x rechts)",
+   "merkmale": [
+    "Paar U-Form-Führungsschienen für THL400/580/1180",
+    "U-Form zur Aufnahme von Tragerosten und GN-Behältern",
+    "kippsicher"
+   ],
+   "masse_mm": {
+    "breite": 400,
+    "tiefe": 20,
+    "hoehe": 2
+   },
+   "gewicht_kg": 0.3,
+   "bilder": [
+    "https://www.skyrainbowgermany.com/skyrainbow_products/productimages/SCH-5801180-1.jpg"
+   ],
+   "preis_netto": 28.9,
+   "bestand": 17,
+   "lieferzeit_tage": [
+    5,
+    10
+   ],
+   "spedition": false,
+   "hersteller": "Skyrainbow",
+   "staffel_netto": null,
+   "sicherheit": null,
+   "energie": null,
+   "varianten": [],
+   "slug": "schiene-u-form-paar-fuer-thl400-thl580-thl1180",
+   "ausverkauft": false,
+   "hersteller_nr": "SCH-580/1180",
+   "quelle": "skyrainbow"
+  },
+  {
+   "sku": "7880-SCH-650/1410",
+   "gtin": "4251768810127",
+   "name": "Schiene U-Form (Paar) für THL650/THL1410",
+   "kategorie": "Kühlen",
+   "unterkategorie": "Kühlzubehör & Ersatzteile",
+   "text": "Satz Schienen für Skyrainbow Kühlschränke und Tiefkühlschränke THL650/1410\nAllgemein\n• AISI 201\n• U-Form\n• kippsicher\npassend für Skyrainbow:\n• THL650TN(G)\n• THP650BT(G)\n• THL1410TN(G)\n• THP1410BT(G)\nLieferumfang:\n• 1 Paar (1x links, 1x rechts)",
+   "merkmale": [
+    "Paar U-Form-Führungsschienen für THL650/1410",
+    "U-Form zur Aufnahme von Tragerosten und GN-Behältern",
+    "kippsicher"
+   ],
+   "masse_mm": {
+    "breite": 645,
+    "tiefe": 20,
+    "hoehe": 2
+   },
+   "gewicht_kg": 0.5,
+   "bilder": [
+    "https://www.skyrainbowgermany.com/skyrainbow_products/productimages/SCH-6501410-1.jpg"
+   ],
+   "preis_netto": 29.9,
+   "bestand": 20,
+   "lieferzeit_tage": [
+    5,
+    10
+   ],
+   "spedition": false,
+   "hersteller": "Skyrainbow",
+   "staffel_netto": null,
+   "sicherheit": null,
+   "energie": null,
+   "varianten": [],
+   "slug": "schiene-u-form-paar-fuer-thl650-thl1410",
+   "ausverkauft": false,
+   "hersteller_nr": "SCH-650/1410",
+   "quelle": "skyrainbow"
+  },
+  {
+   "sku": "7880-SCH-650/1410-A",
+   "gtin": "4251768810899",
+   "name": "Schiene U-Form (Paar) für THL650-A/THL1410-A",
+   "kategorie": "Kühlen",
+   "unterkategorie": "Kühlzubehör & Ersatzteile",
+   "text": "Satz Schienen für Skyrainbow Kühlschränke und Tiefkühlschränke THL650/1410-A\nAllgemein\n• AISI 201\n• U-Form\n• kippsicher\npassend für Skyrainbow:\n• THL650TN-A\n• THL650BT-A\n• THL1410TN-A\n• THL1410BT-A\n• nicht für Standard-THL !!\nLieferumfang:\n• 1 Paar (1x links, 1x rechts)",
+   "merkmale": [
+    "Paar U-Form-Führungsschienen für THL650/1410-A",
+    "U-Form zur Aufnahme von Tragerosten und GN-Behältern",
+    "kippsicher",
+    "Edelstahl: AISI 201"
+   ],
+   "masse_mm": {
+    "breite": 575,
+    "tiefe": 20,
+    "hoehe": 20
+   },
+   "gewicht_kg": 0.4,
+   "bilder": [
+    "https://www.skyrainbowgermany.com/skyrainbow_products/productimages/SCH-6501410-A-1.jpg"
+   ],
+   "preis_netto": 29.9,
+   "bestand": 1,
+   "lieferzeit_tage": [
+    5,
+    10
+   ],
+   "spedition": false,
+   "hersteller": "Skyrainbow",
+   "staffel_netto": null,
+   "sicherheit": null,
+   "energie": null,
+   "varianten": [],
+   "slug": "schiene-u-form-paar-fuer-thl650-a-thl1410-a",
+   "ausverkauft": false,
+   "hersteller_nr": "SCH-650/1410-A",
+   "quelle": "skyrainbow"
+  },
+  {
+   "sku": "7880-SCH-650/1410-E",
+   "gtin": "4251768810134",
+   "name": "Schiene E-Form (Paar) für THL650/THL1410",
+   "kategorie": "Kühlen",
+   "unterkategorie": "Kühlzubehör & Ersatzteile",
+   "text": "Skyrainbow Doppel-Führungsschiene für THL650/1410\nAllgemein:\n• Edelstahl AISI 201\n• E-Form\n• zur zeitgleichen Aufnahme von Tragerosten und GN-Behältern\n• kippsicher\npassend für folgende Skyrainbow-Modelle:\n• THL650\n• THL1410",
+   "merkmale": [
+    "Paar Doppel-Führungsschienen für THL650/1410",
+    "E-Form zur zeitgleichen Aufnahme von Tragerosten und GN-Behältern",
+    "kippsicher",
+    "Edelstahl: AISI 201"
+   ],
+   "masse_mm": {
+    "breite": 645,
+    "tiefe": 20,
+    "hoehe": 2
+   },
+   "gewicht_kg": 0.5,
+   "bilder": [
+    "https://www.skyrainbowgermany.com/skyrainbow_products/productimages/SCH-6501410-E-1.jpg",
+    "https://www.skyrainbowgermany.com/skyrainbow_products/productimages/SCH-6501410-E-2.jpg"
+   ],
+   "preis_netto": 29.9,
+   "bestand": 5,
+   "lieferzeit_tage": [
+    5,
+    10
+   ],
+   "spedition": false,
+   "hersteller": "Skyrainbow",
+   "staffel_netto": null,
+   "sicherheit": null,
+   "energie": null,
+   "varianten": [],
+   "slug": "schiene-e-form-paar-fuer-thl650-thl1410",
+   "ausverkauft": false,
+   "hersteller_nr": "SCH-650/1410-E",
+   "quelle": "skyrainbow"
+  },
+  {
+   "sku": "7880-SCH-700",
+   "gtin": "4251768810141",
+   "name": "Schiene U-Form (Paar) für Kühltisch 700 Serie - THP",
+   "kategorie": "Kühlen",
+   "unterkategorie": "Kühlzubehör & Ersatzteile",
+   "text": "Satz Schienen für Skyrainbow Kühltische und Tiefkühltische Bautiefe 700mm THP\nAllgemein\n• AISI 201\n• U-Form\n• kippsicher\n• Länge ca. 560mm\npassend für Skyrainbow:\n• THP...TN\n• THP...BT\n• THPS200\n• THPS300\nLieferumfang:\n• 1 Paar (1x links, 1x rechts)",
+   "merkmale": [
+    "Paar Schienen für Skyrainbow Kühltische und Tiefkühltische Bautiefe 700mm THP",
+    "U-Form zur Aufnahme von Tragerosten und GN-Behältern",
+    "kippsicher"
+   ],
+   "masse_mm": {
+    "breite": 647,
+    "tiefe": 22,
+    "hoehe": 7
+   },
+   "gewicht_kg": null,
+   "bilder": [
+    "https://www.skyrainbowgermany.com/skyrainbow_products/productimages/SCH-700-1.jpg"
+   ],
+   "preis_netto": 28.9,
+   "bestand": 5,
+   "lieferzeit_tage": [
+    5,
+    10
+   ],
+   "spedition": false,
+   "hersteller": "Skyrainbow",
+   "staffel_netto": null,
+   "sicherheit": null,
+   "energie": null,
+   "varianten": [],
+   "slug": "schiene-u-form-paar-fuer-kuehltisch-700-serie-thp",
+   "ausverkauft": false,
+   "hersteller_nr": "SCH-700",
+   "quelle": "skyrainbow"
+  },
+  {
+   "sku": "7880-SCH-700-E",
+   "gtin": "4251768810158",
+   "name": "Schiene E-Form (Paar) für 700 Serie Kühltisch",
+   "kategorie": "Kühlen",
+   "unterkategorie": "Kühlzubehör & Ersatzteile",
+   "text": "Skyrainbow Doppel-Führungsschiene für THL650/1410\nAllgemein:\n• Edelstahl AISI 201\n• E-Form\n• zur zeitgleichen Aufnahme von Tragerosten und GN-Behältern\n• kippsicher\npassend für folgende Skyrainbow-Modelle:\n• THP2100, THP2200\n• THP3100, THP3200\n• THP4100, THP4200",
+   "merkmale": [
+    "Paar Doppel-Führungsschienen für THP",
+    "E-Form zur zeitgleichen Aufnahme von Tragerosten und GN-Behältern",
+    "kippsicher",
+    "Edelstahl: AISI 201"
+   ],
+   "masse_mm": {
+    "breite": 645,
+    "tiefe": 20,
+    "hoehe": 2
+   },
+   "gewicht_kg": 0.5,
+   "bilder": [
+    "https://www.skyrainbowgermany.com/skyrainbow_products/productimages/SCH-700-E-1.jpg",
+    "https://www.skyrainbowgermany.com/skyrainbow_products/productimages/SCH-700-E-2.jpg"
+   ],
+   "preis_netto": 29.9,
+   "bestand": 15,
+   "lieferzeit_tage": [
+    5,
+    10
+   ],
+   "spedition": false,
+   "hersteller": "Skyrainbow",
+   "staffel_netto": null,
+   "sicherheit": null,
+   "energie": null,
+   "varianten": [],
+   "slug": "schiene-e-form-paar-fuer-700-serie-kuehltisch",
+   "ausverkauft": false,
+   "hersteller_nr": "SCH-700-E",
+   "quelle": "skyrainbow"
+  },
+  {
+   "sku": "7880-SCH-800",
+   "gtin": "4251768810165",
+   "name": "Schiene L-Form (Paar) für THL800",
+   "kategorie": "Kühlen",
+   "unterkategorie": "Kühlzubehör & Ersatzteile",
+   "text": "Satz Schienen für Skyrainbow Kühlschränke und Tiefkühlschränke THL800\nAllgemein\n• AISI 201\n• L-Form\n• zur Aufnahme von Backbleche und Roste\npassend für Skyrainbow:\n• THL800TN(G)\n• THP800BT(G)\nLieferumfang:\n• 1 Paar (1x links, 1x rechts)",
+   "merkmale": [
+    "Paar L-Form-Führungsschienen für THL800",
+    "L-Form zur Aufnahme Tragerosten und Pizzateigbehältern"
+   ],
+   "masse_mm": {
+    "breite": 795,
+    "tiefe": 30,
+    "hoehe": 3
+   },
+   "gewicht_kg": 0.4,
+   "bilder": [
+    "https://www.skyrainbowgermany.com/skyrainbow_products/productimages/SCH-800-1.jpg",
+    "https://www.skyrainbowgermany.com/skyrainbow_products/productimages/SCH-800-2.jpg",
+    "https://www.skyrainbowgermany.com/skyrainbow_products/productimages/SCH-800-3.jpg"
+   ],
+   "preis_netto": 30.9,
+   "bestand": 40,
+   "lieferzeit_tage": [
+    5,
+    10
+   ],
+   "spedition": false,
+   "hersteller": "Skyrainbow",
+   "staffel_netto": null,
+   "sicherheit": null,
+   "energie": null,
+   "varianten": [],
+   "slug": "schiene-l-form-paar-fuer-thl800",
+   "ausverkauft": false,
+   "hersteller_nr": "SCH-800",
+   "quelle": "skyrainbow"
+  },
+  {
+   "sku": "7880-SCH-800BTI",
+   "gtin": "4251768811162",
+   "name": "Schiene L-Form (Paar) für THL800BTI",
+   "kategorie": "Kühlen",
+   "unterkategorie": "Kühlzubehör & Ersatzteile",
+   "text": "Satz Schienen für Skyrainbow Speiseeistiefkühlschränke THL800BTI\nAllgemein\n• AISI 201\n• U-Form\n• zur Aufnahme von Backbleche und Roste\npassend für Skyrainbow:\n• THL800BTI\nNicht geeignet für THL800BT / THL800TN !!\nLieferumfang:\n• 1 Paar (1x links, 1x rechts)",
+   "merkmale": [
+    "Paar U-Form-Führungsschienen für THL800BIT",
+    "U-Form zur Aufnahme Tragerosten"
+   ],
+   "masse_mm": {
+    "breite": 795,
+    "tiefe": 30,
+    "hoehe": 5
+   },
+   "gewicht_kg": 0.4,
+   "bilder": [
+    "https://www.skyrainbowgermany.com/skyrainbow_products/productimages/SCH-800BTI-1.jpg",
+    "https://www.skyrainbowgermany.com/skyrainbow_products/productimages/SCH-800BTI-2.jpg"
+   ],
+   "preis_netto": 30.9,
+   "bestand": 2,
+   "lieferzeit_tage": [
+    5,
+    10
+   ],
+   "spedition": false,
+   "hersteller": "Skyrainbow",
+   "staffel_netto": null,
+   "sicherheit": null,
+   "energie": null,
+   "varianten": [],
+   "slug": "schiene-l-form-paar-fuer-thl800bti",
+   "ausverkauft": false,
+   "hersteller_nr": "SCH-800BTI",
+   "quelle": "skyrainbow"
+  },
+  {
+   "sku": "7880-SCH-PZ",
+   "gtin": "4251768810172",
+   "name": "Schiene L-Form (Paar) für Pizzakühltisch THPZ/THSH",
+   "kategorie": "Kühlen",
+   "unterkategorie": "Kühlzubehör & Ersatzteile",
+   "text": "Satz Schienen für Skyrainbow Pizzakühltische THPZ\nAllgemein\n• AISI 201\n• L-Form\n• zur Aufnahme von Tragerosten oder Pizzaballenboxen\npassend für Skyrainbow:\n• THPZ1610\n• THPZ2600\n• THPZ2610\n• THPZ3600\nLieferumfang:\n• 1 Paar (1x links, 1x rechts)",
+   "merkmale": [
+    "Paar L-Form-Führungsschienen für THPZ",
+    "L-Form zur Aufnahme von Tragerosten und Pizzateigbehältern"
+   ],
+   "masse_mm": {
+    "breite": null,
+    "tiefe": null,
+    "hoehe": null
+   },
+   "gewicht_kg": 0.5,
+   "bilder": [
+    "https://www.skyrainbowgermany.com/skyrainbow_products/productimages/SCH-PZ-1.jpg",
+    "https://www.skyrainbowgermany.com/skyrainbow_products/productimages/SCH-PZ-2.jpg",
+    "https://www.skyrainbowgermany.com/skyrainbow_products/productimages/SCH-PZ-3.jpg",
+    "https://www.skyrainbowgermany.com/skyrainbow_products/productimages/SCH-PZ-4.jpg"
+   ],
+   "preis_netto": 28.9,
+   "bestand": 1,
+   "lieferzeit_tage": [
+    5,
+    10
+   ],
+   "spedition": false,
+   "hersteller": "Skyrainbow",
+   "staffel_netto": null,
+   "sicherheit": null,
+   "energie": null,
+   "varianten": [],
+   "slug": "schiene-l-form-paar-fuer-pizzakuehltisch-thpz-thsh",
+   "ausverkauft": false,
+   "hersteller_nr": "SCH-PZ",
+   "quelle": "skyrainbow"
+  },
+  {
+   "sku": "7880-SCH-THS",
+   "gtin": "4251768810189",
+   "name": "Schiene U-Form (Paar) für Kühltische THS",
+   "kategorie": "Kühlen",
+   "unterkategorie": "Kühlzubehör & Ersatzteile",
+   "text": "Satz Schienen für Skyrainbow Kühltische mit Unterbaukühlung THS\nAllgemein\n• AISI 201\n• U-Form\n• kippsicher\npassend für Skyrainbow:\n• THS901\n• THS903SSTOP\n• THS903PZ\n• THPS200\n• THPS300\n• NICHT für Saladetten THS900(CG/VG), THS903(CG/VG), THPS900, THPS903 - siehe SCH-900\nLieferumfang:\n• 1 Paar (1x links, 1x rechts)",
+   "merkmale": [
+    "Paar U-Form-Führungsschienen für THS-Kühltische",
+    "U-Form zur Aufnahme von Tragerosten und GN-Behältern",
+    "kippsicher"
+   ],
+   "masse_mm": {
+    "breite": 550,
+    "tiefe": null,
+    "hoehe": null
+   },
+   "gewicht_kg": null,
+   "bilder": [
+    "https://www.skyrainbowgermany.com/skyrainbow_products/productimages/SCH-THS-1.jpg"
+   ],
+   "preis_netto": 28.9,
+   "bestand": 6,
+   "lieferzeit_tage": [
+    5,
+    10
+   ],
+   "spedition": false,
+   "hersteller": "Skyrainbow",
+   "staffel_netto": null,
+   "sicherheit": null,
+   "energie": null,
+   "varianten": [],
+   "slug": "schiene-u-form-paar-fuer-kuehltische-ths",
+   "ausverkauft": false,
+   "hersteller_nr": "SCH-THS",
+   "quelle": "skyrainbow"
+  },
+  {
+   "sku": "7880-SCH-THSAI",
+   "gtin": "4251768810196",
+   "name": "Schiene U-Form (Paar) für THSAI",
+   "kategorie": "Kühlen",
+   "unterkategorie": "Kühlzubehör & Ersatzteile",
+   "text": "Satz Schienen für Skyrainbow SNACK-Line Kühltische THSAI\nAllgemein\n• AISI 201\n• U-Form\n• kippsicher\npassend für Skyrainbow:\n• THSAI158\n• THSAI188\n• THSAI228\nLieferumfang:\n• 1 Paar (1x links, 1x rechts)\nSchiene für THSAI, U Form Abmessung:638x20x14mm",
+   "merkmale": [
+    "Paar U-Form-Führungsschienen für THSAI",
+    "U-Form zur Aufnahme von Tragerosten und GN-Behältern",
+    "kippsicher"
+   ],
+   "masse_mm": {
+    "breite": 638,
+    "tiefe": 20,
+    "hoehe": 14
+   },
+   "gewicht_kg": null,
+   "bilder": [
+    "https://www.skyrainbowgermany.com/skyrainbow_products/productimages/SCH-THSAI-1.jpg"
+   ],
+   "preis_netto": 25.9,
+   "bestand": 43,
+   "lieferzeit_tage": [
+    5,
+    10
+   ],
+   "spedition": false,
+   "hersteller": "Skyrainbow",
+   "staffel_netto": null,
+   "sicherheit": null,
+   "energie": null,
+   "varianten": [],
+   "slug": "schiene-u-form-paar-fuer-thsai",
+   "ausverkauft": false,
+   "hersteller_nr": "SCH-THSAI",
    "quelle": "skyrainbow"
   },
   {
@@ -14994,6 +15537,45 @@
    "slug": "kuehlaufsatzvitrine-gn-1-3-200-x-40-glasaufsatz",
    "ausverkauft": false,
    "hersteller_nr": "THV2000/380",
+   "quelle": "skyrainbow"
+  },
+  {
+   "sku": "7880-THV-AD",
+   "gtin": "4251768811230",
+   "name": "Adapter (Satz) für THV / THVD zur Kombi mit Pizzatisch THPZ",
+   "kategorie": "Kühlen",
+   "unterkategorie": "Kühlzubehör & Ersatzteile",
+   "text": "Skyrainbow Satz Adapter für Kühlaufsatzvitrinen\nDieser Zubehör-Satz dient dem sicheren Aufsatz der Kühlvitrinen auf den Pizzatischen. Die Bleche verhindern das verrutschen der Kühlaufsatzvitrinen, somit kann diese von der Granitaufkantung an den Pizzatischen nicht mehr heruntergeschoben werden. Die Skyrainbow-Kühlaufsatzvitrinen sind zum Anschrauben der Bleche bereits vorbereitet\nAllgemein:\n• 3 teiliger Satz (rechts, links und Rückseite)\n• Lieferung inkl. Befestigungsschrauben\n• zum Aufsatz und sicheren Stand der Kühlaufsatzvitrine auf der Granitkante des Pizzatisches\n• Material: Edelstahl\nPassend für Skyrainbow-Modelle THV + THVD\nVerpackungseinheit: 1 Satz (1x rechts + 1x links + 1x Rückseite inkl. 6 Schrauben)",
+   "merkmale": [
+    "Adapterplatten Satz (rechts, links und Rückseite)",
+    "zur sicheren Kombination Kühlaufsatzvitrine mit Pizzatisch",
+    "passend für THV und THVD",
+    "Edelstahl: AISI 201"
+   ],
+   "masse_mm": {
+    "breite": 40,
+    "tiefe": 60,
+    "hoehe": 30
+   },
+   "gewicht_kg": 0.3,
+   "bilder": [
+    "https://www.skyrainbowgermany.com/skyrainbow_products/productimages/THV-AD-1.jpg"
+   ],
+   "preis_netto": 23.9,
+   "bestand": 3,
+   "lieferzeit_tage": [
+    5,
+    10
+   ],
+   "spedition": false,
+   "hersteller": "Skyrainbow",
+   "staffel_netto": null,
+   "sicherheit": null,
+   "energie": null,
+   "varianten": [],
+   "slug": "adapter-satz-fuer-thv-thvd-zur-kombi-mit-pizzatisch-thpz",
+   "ausverkauft": false,
+   "hersteller_nr": "THV-AD",
    "quelle": "skyrainbow"
   },
   {

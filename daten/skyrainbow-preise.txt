@@ -1,0 +1,17 @@
+# Eigene Verkaufspreise netto für Skyrainbow-Artikel (statt Katalogpreis). Artikelnummer ohne 7880-;Preis
+# Lenn 2026-12-01: Kleinteile so eingepreist, dass nach Paketversand mindestens 2 € Ertrag bleiben.
+THV-AD;23.90
+SCH-THSAI;25.90
+SCH-580/1180;28.90
+SCH-700;28.90
+SCH-PZ;28.90
+SCH-THS;28.90
+SCH-650/1410;29.90
+SCH-650/1410-A;29.90
+SCH-650/1410-E;29.90
+SCH-700-E;29.90
+SCH-800;30.90
+SCH-800BTI;30.90
+GD-SET2;32.90
+GD-THS9-SET2;32.90
+ROB-H;33.90

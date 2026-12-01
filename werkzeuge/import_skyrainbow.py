@@ -15,6 +15,7 @@ ROOT = Path(__file__).resolve().parent.parent
 QUELLE = ROOT / "intern/skyrainbow"
 ZIEL = ROOT / "daten/skyrainbow.json"
 GESPERRT = ROOT / "daten/skyrainbow-gesperrt.txt"
+PREISE = ROOT / "daten/skyrainbow-preise.txt"  # eigene Verkaufspreise statt Katalogpreis
 PRAEFIX = "7880-"
 LIEFERZEIT = [5, 10]  # angenommen, bis Lenn die echte Lieferzeit nennt
 
@@ -102,6 +103,12 @@ def energie_aus(p):
 def main():
     lager = {r["Artikelnummer"]: int(zahl(r["Lagerbestand"]) or 0) for r in lesen("skyrainbow_stocks.csv")}
     gesperrt = {z.split("#")[0].strip() for z in GESPERRT.read_text(encoding="utf-8").splitlines()} - {""} if GESPERRT.exists() else set()
+    eigene = {}
+    if PREISE.exists():
+        for z in PREISE.read_text(encoding="utf-8").splitlines():
+            if z.strip() and not z.startswith("#"):
+                a, b = z.rsplit(";", 1)
+                eigene[a.strip()] = zahl(b)
     vorhanden = set()
     for f in ("produkte", "casselin", "roboter", "ts-armaturen"):
         for p in json.loads((ROOT / f"daten/{f}.json").read_text(encoding="utf-8"))["produkte"]:
@@ -116,7 +123,7 @@ def main():
             schon.append(roh); continue
         if roh in gesperrt:
             continue
-        preis = zahl(p["Katalogpreis"])
+        preis = eigene.get(roh) or zahl(p["Katalogpreis"])
         if not preis:
             ohne.append(roh); continue
         name = re.sub(r"\s+", " ", p["Artikelname"]).strip()
