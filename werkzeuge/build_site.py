@@ -24,6 +24,8 @@ PRODUKTE = json.loads((ROOT / "daten/produkte.json").read_text(encoding="utf-8")
 PRODUKTE += json.loads((ROOT / "daten/casselin.json").read_text(encoding="utf-8"))["produkte"]
 # Serviceroboter (Lenn 2026-11-30, von ts-systemtechnik.de übernommen)
 PRODUKTE += json.loads((ROOT / "daten/roboter.json").read_text(encoding="utf-8"))["produkte"]
+# Mischbatterien, die im Metro-Export fehlten (Lenn 2026-12-01, von ts-systemtechnik.de übernommen)
+PRODUKTE += json.loads((ROOT / "daten/ts-armaturen.json").read_text(encoding="utf-8"))["produkte"]
 
 # Kategorien nachschärfen (Lenn 2026-11-30: „ob die Produkte in allen Kategorien Sinn machen“). Gilt für alle Quellen,
 # übersteht also neue Importe. Reihenfolge zählt: erste passende Regel gewinnt. (nur_in = nur wenn bisher in dieser Kategorie)
