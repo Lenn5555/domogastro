@@ -91,6 +91,8 @@ for _p in PRODUKTE:
     # Lenn 2026-12-01: als Hersteller nur „T&S“ (Firmenname im Impressum bleibt T&S Systemtechnik GmbH)
     if (_p.get("hersteller") or "").startswith(("Oxford", "T&S Systemtechnik")):
         _p["hersteller"] = "T&S"
+    if (_p.get("hersteller") or "").startswith("AIR8"):  # Lenn 2026-12-01: nur „AIR8“
+        _p["hersteller"] = "AIR8"
     if _p["kategorie"] == "Terrasse & Raum":
         _p["hersteller"] = "Lacor"
 
