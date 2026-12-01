@@ -42,7 +42,11 @@
    "slug": "4er-set-raeder-hoehe125mm",
    "ausverkauft": false,
    "hersteller_nr": "4 Wheels",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 4
   },
   {
    "sku": "7880-4er-Fuss",
@@ -80,7 +84,11 @@
    "slug": "4er-set-fuesse-fuer-kuehlung",
    "ausverkauft": false,
    "hersteller_nr": "4er-Fuss",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-4Wheels-H",
@@ -124,7 +132,11 @@
    "slug": "4er-set-raeder-hoehe-150mm",
    "ausverkauft": false,
    "hersteller_nr": "4Wheels-H",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 4
   },
   {
    "sku": "7880-6-Wheels",
@@ -167,7 +179,11 @@
    "slug": "6er-set-raeder-hoehe-125mm",
    "ausverkauft": false,
    "hersteller_nr": "6 Wheels",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 3
   },
   {
    "sku": "7880-6er-Fuss",
@@ -205,7 +221,11 @@
    "slug": "6er-set-fuesse-fuer-kuehlung",
    "ausverkauft": false,
    "hersteller_nr": "6er-Fuss",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-6Wheels-H",
@@ -249,7 +269,11 @@
    "slug": "6er-set-raeder-hoehe-150mm",
    "ausverkauft": false,
    "hersteller_nr": "6Wheels-H",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 3
   },
   {
    "sku": "7880-AD5903",
@@ -288,7 +312,11 @@
    "slug": "muelleimer-aus-edelstahl-50l-mit-fusspedal",
    "ausverkauft": false,
    "hersteller_nr": "AD5903",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-AD5904",
@@ -327,7 +355,11 @@
    "slug": "muelleimer-aus-edelstahl-80l-mit-fusspedal",
    "ausverkauft": false,
    "hersteller_nr": "AD5904",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-AD6904",
@@ -366,7 +398,11 @@
    "slug": "muelleimer-aus-edelstahl-95l-mit-fusspedal",
    "ausverkauft": false,
    "hersteller_nr": "AD6904",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-BC11",
@@ -411,7 +447,11 @@
    "slug": "bankettwagen-beheizt-14-x-gn2-1",
    "ausverkauft": false,
    "hersteller_nr": "BC11",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-FG-THL800",
@@ -451,7 +491,11 @@
    "slug": "fleisch-wildgehaenge-set-fuer-thl800",
    "ausverkauft": false,
    "hersteller_nr": "FG-THL800",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 6
   },
   {
    "sku": "7880-GD-SET2",
@@ -489,7 +533,11 @@
    "slug": "gummidichtung-thp-2er-schubladenblock-gn1-1-1st-dichtung-388-x-278",
    "ausverkauft": false,
    "hersteller_nr": "GD-SET2",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 10
   },
   {
    "sku": "7880-GD-SET2/3-700-Satz",
@@ -528,7 +576,11 @@
    "slug": "gummidichtung-thp-2-3-schubladenblock-satz-2-dichtungen",
    "ausverkauft": false,
    "hersteller_nr": "GD-SET2/3-700-Satz",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 10
   },
   {
    "sku": "7880-GD-SET2-700-Satz",
@@ -567,7 +619,11 @@
    "slug": "gummidichtung-thp-2er-schubladenblock-gn1-1-satz-2-dichtungen",
    "ausverkauft": false,
    "hersteller_nr": "GD-SET2-700-Satz",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 10
   },
   {
    "sku": "7880-GD-SET3-700-Satz",
@@ -607,7 +663,11 @@
    "slug": "gummidichtung-thp-3er-schubladenblock-satz-3-st-dichtungen",
    "ausverkauft": false,
    "hersteller_nr": "GD-SET3-700-Satz",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 10
   },
   {
    "sku": "7880-GD-THL-A-GROSS",
@@ -646,7 +706,11 @@
    "slug": "gummidichtung-thl-modelle-mit-energie-a-volltuer-gross",
    "ausverkauft": false,
    "hersteller_nr": "GD-THL-A-GROSS",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 10
   },
   {
    "sku": "7880-GD-THL-A-Klein",
@@ -684,7 +748,11 @@
    "slug": "gummidichtung-thl-modelle-mit-energie-a-volltuer-klein",
    "ausverkauft": false,
    "hersteller_nr": "GD-THL-A-Klein",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 10
   },
   {
    "sku": "7880-GD-THLG",
@@ -723,7 +791,11 @@
    "slug": "gummidichtung-thl650-1410-schwarz-glastuer",
    "ausverkauft": false,
    "hersteller_nr": "GD-THLG",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 10
   },
   {
    "sku": "7880-GD-THLModelle",
@@ -762,7 +834,11 @@
    "slug": "gummidichtung-thl580-650-800-1180-1410-volltuer",
    "ausverkauft": false,
    "hersteller_nr": "GD-THLModelle",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 10
   },
   {
    "sku": "7880-GD-THP",
@@ -801,7 +877,11 @@
    "slug": "gummidichtung-thp-tuer-fuer-kuehltisch-700-serie",
    "ausverkauft": false,
    "hersteller_nr": "GD-THP",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 10
   },
   {
    "sku": "7880-GD-THPZ",
@@ -840,7 +920,11 @@
    "slug": "gummidichtung-thpz-thsh-tuer-fuer-pizzakuehltisch",
    "ausverkauft": false,
    "hersteller_nr": "GD-THPZ",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 10
   },
   {
    "sku": "7880-GD-THS",
@@ -878,7 +962,11 @@
    "slug": "gummidichtung-ths9-serie-thps-th903pz-tuer",
    "ausverkauft": false,
    "hersteller_nr": "GD-THS",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 10
   },
   {
    "sku": "7880-GD-THS9-SET2",
@@ -916,7 +1004,11 @@
    "slug": "gummidichtung-ths9-serie-schublade-fuer-kuehltische-m-unterbaukuehlung-396-x-225",
    "ausverkauft": false,
    "hersteller_nr": "GD-THS9-SET2",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 10
   },
   {
    "sku": "7880-GD-THSAI",
@@ -955,7 +1047,11 @@
    "slug": "gummidichtung-thsai-tuer",
    "ausverkauft": false,
    "hersteller_nr": "GD-THSAI",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 10
   },
   {
    "sku": "7880-LC278AF",
@@ -1016,7 +1112,11 @@
    "slug": "getraenkekuehlschrank-mit-display-inhalt-270-liter",
    "ausverkauft": false,
    "hersteller_nr": "LC278AF",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-LC628MAF",
@@ -1078,7 +1178,11 @@
    "slug": "getraenkekuehlschrank-mit-display-inhalt-600-liter",
    "ausverkauft": false,
    "hersteller_nr": "LC628MAF",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-RMB-H",
@@ -1118,7 +1222,11 @@
    "slug": "rad-1-stueck-mit-bremse-h-150mm",
    "ausverkauft": false,
    "hersteller_nr": "RMB-H",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-ROB-H",
@@ -1159,7 +1267,11 @@
    "slug": "rad-1-stueck-ohne-bremse-h-150mm",
    "ausverkauft": false,
    "hersteller_nr": "ROB-H",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-SCH-580/1180",
@@ -1197,7 +1309,11 @@
    "slug": "schiene-u-form-paar-fuer-thl400-thl580-thl1180",
    "ausverkauft": false,
    "hersteller_nr": "SCH-580/1180",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 14
   },
   {
    "sku": "7880-SCH-650/1410",
@@ -1235,7 +1351,11 @@
    "slug": "schiene-u-form-paar-fuer-thl650-thl1410",
    "ausverkauft": false,
    "hersteller_nr": "SCH-650/1410",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 14
   },
   {
    "sku": "7880-SCH-650/1410-A",
@@ -1274,7 +1394,11 @@
    "slug": "schiene-u-form-paar-fuer-thl650-a-thl1410-a",
    "ausverkauft": false,
    "hersteller_nr": "SCH-650/1410-A",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 10
   },
   {
    "sku": "7880-SCH-650/1410-E",
@@ -1314,7 +1438,11 @@
    "slug": "schiene-e-form-paar-fuer-thl650-thl1410",
    "ausverkauft": false,
    "hersteller_nr": "SCH-650/1410-E",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 14
   },
   {
    "sku": "7880-SCH-700",
@@ -1352,7 +1480,11 @@
    "slug": "schiene-u-form-paar-fuer-kuehltisch-700-serie-thp",
    "ausverkauft": false,
    "hersteller_nr": "SCH-700",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 14
   },
   {
    "sku": "7880-SCH-700-E",
@@ -1392,7 +1524,11 @@
    "slug": "schiene-e-form-paar-fuer-700-serie-kuehltisch",
    "ausverkauft": false,
    "hersteller_nr": "SCH-700-E",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 14
   },
   {
    "sku": "7880-SCH-800",
@@ -1431,7 +1567,11 @@
    "slug": "schiene-l-form-paar-fuer-thl800",
    "ausverkauft": false,
    "hersteller_nr": "SCH-800",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 14
   },
   {
    "sku": "7880-SCH-800BTI",
@@ -1469,7 +1609,11 @@
    "slug": "schiene-l-form-paar-fuer-thl800bti",
    "ausverkauft": false,
    "hersteller_nr": "SCH-800BTI",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 14
   },
   {
    "sku": "7880-SCH-PZ",
@@ -1509,7 +1653,11 @@
    "slug": "schiene-l-form-paar-fuer-pizzakuehltisch-thpz-thsh",
    "ausverkauft": false,
    "hersteller_nr": "SCH-PZ",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 14
   },
   {
    "sku": "7880-SCH-THS",
@@ -1547,7 +1695,11 @@
    "slug": "schiene-u-form-paar-fuer-kuehltische-ths",
    "ausverkauft": false,
    "hersteller_nr": "SCH-THS",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 14
   },
   {
    "sku": "7880-SCH-THSAI",
@@ -1585,7 +1737,11 @@
    "slug": "schiene-u-form-paar-fuer-thsai",
    "ausverkauft": false,
    "hersteller_nr": "SCH-THSAI",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 14
   },
   {
    "sku": "7880-THAB1R084",
@@ -1624,7 +1780,11 @@
    "slug": "aufsatzboard-1-etage-80x35x40",
    "ausverkauft": false,
    "hersteller_nr": "THAB1R084",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 2
   },
   {
    "sku": "7880-THAB1R104",
@@ -1663,7 +1823,11 @@
    "slug": "aufsatzboard-1-etage-100x35x40",
    "ausverkauft": false,
    "hersteller_nr": "THAB1R104",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 2
   },
   {
    "sku": "7880-THAB1R124",
@@ -1702,7 +1866,11 @@
    "slug": "aufsatzboard-1-etage-120x35x40",
    "ausverkauft": false,
    "hersteller_nr": "THAB1R124",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 2
   },
   {
    "sku": "7880-THAB1R144",
@@ -1741,7 +1909,11 @@
    "slug": "aufsatzboard-1-etage-140x35x40",
    "ausverkauft": false,
    "hersteller_nr": "THAB1R144",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 10
   },
   {
    "sku": "7880-THAB1R154",
@@ -1780,7 +1952,11 @@
    "slug": "aufsatzboard-1-etage-150x35x40",
    "ausverkauft": false,
    "hersteller_nr": "THAB1R154",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 10
   },
   {
    "sku": "7880-THAB1R164",
@@ -1819,7 +1995,11 @@
    "slug": "aufsatzboard-1-etage-160x35x40",
    "ausverkauft": false,
    "hersteller_nr": "THAB1R164",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 10
   },
   {
    "sku": "7880-THAB1R184",
@@ -1858,7 +2038,11 @@
    "slug": "aufsatzboard-1-etage-180x35x40",
    "ausverkauft": false,
    "hersteller_nr": "THAB1R184",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 10
   },
   {
    "sku": "7880-THAB1R204",
@@ -1897,7 +2081,11 @@
    "slug": "aufsatzboard-1-etage-200x35x40",
    "ausverkauft": false,
    "hersteller_nr": "THAB1R204",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 10
   },
   {
    "sku": "7880-THAB2R087",
@@ -1936,7 +2124,11 @@
    "slug": "aufsatzboard-2-etagen-80x35x70",
    "ausverkauft": false,
    "hersteller_nr": "THAB2R087",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 2
   },
   {
    "sku": "7880-THAB2R107",
@@ -1975,7 +2167,11 @@
    "slug": "aufsatzboard-2-etagen-100x35x70",
    "ausverkauft": false,
    "hersteller_nr": "THAB2R107",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 2
   },
   {
    "sku": "7880-THAB2R127",
@@ -2014,7 +2210,11 @@
    "slug": "aufsatzboard-2-etagen-120x35x70",
    "ausverkauft": false,
    "hersteller_nr": "THAB2R127",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 2
   },
   {
    "sku": "7880-THAB2R147",
@@ -2053,7 +2253,11 @@
    "slug": "aufsatzboard-2-etagen-140x35x70",
    "ausverkauft": false,
    "hersteller_nr": "THAB2R147",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 10
   },
   {
    "sku": "7880-THAB2R157",
@@ -2092,7 +2296,11 @@
    "slug": "aufsatzboard-2-etagen-150x35x70",
    "ausverkauft": false,
    "hersteller_nr": "THAB2R157",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 10
   },
   {
    "sku": "7880-THAB2R167",
@@ -2131,7 +2339,11 @@
    "slug": "aufsatzboard-2-etagen-160x35x70",
    "ausverkauft": false,
    "hersteller_nr": "THAB2R167",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 10
   },
   {
    "sku": "7880-THASR106",
@@ -2173,7 +2385,11 @@
    "slug": "arbeitsschrank-aus-edelstahl-100-x-60",
    "ausverkauft": false,
    "hersteller_nr": "THASR106",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THASR107",
@@ -2215,7 +2431,11 @@
    "slug": "arbeitsschrank-aus-edelstahl-100-x-70",
    "ausverkauft": false,
    "hersteller_nr": "THASR107",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THASR107A",
@@ -2257,7 +2477,11 @@
    "slug": "arbeitsschrank-aus-edelstahl-mit-aufkantung-100-x-70",
    "ausverkauft": false,
    "hersteller_nr": "THASR107A",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THASR126",
@@ -2299,7 +2523,11 @@
    "slug": "arbeitsschrank-aus-edelstahl-120-x-60",
    "ausverkauft": false,
    "hersteller_nr": "THASR126",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THASR127",
@@ -2341,7 +2569,11 @@
    "slug": "arbeitsschrank-aus-edelstahl-120-x-70",
    "ausverkauft": false,
    "hersteller_nr": "THASR127",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THASR127A",
@@ -2383,7 +2615,11 @@
    "slug": "arbeitsschrank-aus-edelstahl-mit-aufkantung-120-x-70",
    "ausverkauft": false,
    "hersteller_nr": "THASR127A",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THASR146",
@@ -2425,7 +2661,11 @@
    "slug": "arbeitsschrank-aus-edelstahl-140-x-60",
    "ausverkauft": false,
    "hersteller_nr": "THASR146",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THASR147",
@@ -2467,7 +2707,11 @@
    "slug": "arbeitsschrank-aus-edelstahl-140-x-70",
    "ausverkauft": false,
    "hersteller_nr": "THASR147",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THASR156",
@@ -2509,7 +2753,11 @@
    "slug": "arbeitsschrank-aus-edelstahl-150-x-60",
    "ausverkauft": false,
    "hersteller_nr": "THASR156",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THASR156A",
@@ -2551,7 +2799,11 @@
    "slug": "arbeitsschrank-aus-edelstahl-mit-aufkantung-150-x-60",
    "ausverkauft": false,
    "hersteller_nr": "THASR156A",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THASR157",
@@ -2593,7 +2845,11 @@
    "slug": "arbeitsschrank-aus-edelstahl-150-x-70",
    "ausverkauft": false,
    "hersteller_nr": "THASR157",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THASR157A",
@@ -2635,7 +2891,11 @@
    "slug": "arbeitsschrank-aus-edelstahl-mit-aufkantung-150-x-70",
    "ausverkauft": false,
    "hersteller_nr": "THASR157A",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THASR166",
@@ -2677,7 +2937,11 @@
    "slug": "arbeitsschrank-aus-edelstahl-160-x-60",
    "ausverkauft": false,
    "hersteller_nr": "THASR166",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THASR166A",
@@ -2719,7 +2983,11 @@
    "slug": "arbeitsschrank-aus-edelstahl-mit-aufkantung-160-x-60",
    "ausverkauft": false,
    "hersteller_nr": "THASR166A",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THASR167",
@@ -2761,7 +3029,11 @@
    "slug": "arbeitsschrank-aus-edelstahl-160-x-70",
    "ausverkauft": false,
    "hersteller_nr": "THASR167",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THASR167A",
@@ -2803,7 +3075,11 @@
    "slug": "arbeitsschrank-aus-edelstahl-mit-aufkantung-160-x-70",
    "ausverkauft": false,
    "hersteller_nr": "THASR167A",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THASR167L3",
@@ -2847,7 +3123,11 @@
    "slug": "arbeitsschrank-mit-schiebetueren-und-schubladenblock-links-1600-x-700",
    "ausverkauft": false,
    "hersteller_nr": "THASR167L3",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THASR167L3A",
@@ -2892,7 +3172,11 @@
    "slug": "arbeitsschrank-mit-schiebetueren-und-schubladenblock-links-mit-aufkantung-1600-x",
    "ausverkauft": false,
    "hersteller_nr": "THASR167L3A",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THASR167R3",
@@ -2936,7 +3220,11 @@
    "slug": "arbeitsschrank-mit-schiebetueren-und-schubladenblock-rechts-1600-x-700",
    "ausverkauft": false,
    "hersteller_nr": "THASR167R3",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THASR186",
@@ -2978,7 +3266,11 @@
    "slug": "arbeitsschrank-aus-edelstahl-180-x-60",
    "ausverkauft": false,
    "hersteller_nr": "THASR186",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THASR186A",
@@ -3020,7 +3312,11 @@
    "slug": "arbeitsschrank-aus-edelstahl-mit-aufkantung-180-x-60",
    "ausverkauft": false,
    "hersteller_nr": "THASR186A",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THASR187",
@@ -3062,7 +3358,11 @@
    "slug": "arbeitsschrank-aus-edelstahl-180-x-70",
    "ausverkauft": false,
    "hersteller_nr": "THASR187",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THASR187A",
@@ -3104,7 +3404,11 @@
    "slug": "arbeitsschrank-aus-edelstahl-mit-aufkantung-180-x-70",
    "ausverkauft": false,
    "hersteller_nr": "THASR187A",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THASR206",
@@ -3146,7 +3450,11 @@
    "slug": "arbeitsschrank-aus-edelstahl-200-x-60",
    "ausverkauft": false,
    "hersteller_nr": "THASR206",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THASR206A",
@@ -3188,7 +3496,11 @@
    "slug": "arbeitsschrank-aus-edelstahl-mit-aufkantung-200-x-60",
    "ausverkauft": false,
    "hersteller_nr": "THASR206A",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THASR207",
@@ -3230,7 +3542,11 @@
    "slug": "arbeitsschrank-aus-edelstahl-200-x-70",
    "ausverkauft": false,
    "hersteller_nr": "THASR207",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THASR207L3",
@@ -3274,7 +3590,11 @@
    "slug": "arbeitsschrank-mit-schiebetueren-und-schubladenblock-links-2000-x-700",
    "ausverkauft": false,
    "hersteller_nr": "THASR207L3",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THASR207R3",
@@ -3318,7 +3638,11 @@
    "slug": "arbeitsschrank-mit-schiebetueren-und-schubladenblock-rechts-2000-x-700",
    "ausverkauft": false,
    "hersteller_nr": "THASR207R3",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THASR207R3A",
@@ -3363,7 +3687,11 @@
    "slug": "arbeitsschrank-mit-schiebetueren-und-schubladenblock-rechts-mit-aufkantung-2000-",
    "ausverkauft": false,
    "hersteller_nr": "THASR207R3A",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THASR66",
@@ -3406,7 +3734,11 @@
    "slug": "arbeitsschrank-aus-edelstahl-60-x-60",
    "ausverkauft": false,
    "hersteller_nr": "THASR66",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 2
   },
   {
    "sku": "7880-THASR66A",
@@ -3448,7 +3780,11 @@
    "slug": "arbeitsschrank-aus-edelstahl-mit-aufkantung-60-x-60",
    "ausverkauft": false,
    "hersteller_nr": "THASR66A",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 2
   },
   {
    "sku": "7880-THASR67",
@@ -3491,7 +3827,11 @@
    "slug": "arbeitsschrank-aus-edelstahl-60-x-70",
    "ausverkauft": false,
    "hersteller_nr": "THASR67",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 2
   },
   {
    "sku": "7880-THASR86",
@@ -3533,7 +3873,11 @@
    "slug": "arbeitsschrank-aus-edelstahl-80-x-60",
    "ausverkauft": false,
    "hersteller_nr": "THASR86",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 2
   },
   {
    "sku": "7880-THASR86A",
@@ -3575,7 +3919,11 @@
    "slug": "arbeitsschrank-aus-edelstahl-mit-aufkantung-80-x-60",
    "ausverkauft": false,
    "hersteller_nr": "THASR86A",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 2
   },
   {
    "sku": "7880-THASR87A",
@@ -3617,7 +3965,11 @@
    "slug": "arbeitsschrank-aus-edelstahl-mit-aufkantung-80-x-70",
    "ausverkauft": false,
    "hersteller_nr": "THASR87A",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 2
   },
   {
    "sku": "7880-THATS106A",
@@ -3663,7 +4015,11 @@
    "slug": "arbeitstisch-aus-edelstahl-mit-aufkantung-100-x-60",
    "ausverkauft": false,
    "hersteller_nr": "THATS106A",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THATS107",
@@ -3709,7 +4065,11 @@
    "slug": "arbeitstisch-aus-edelstahl-100-x-70",
    "ausverkauft": false,
    "hersteller_nr": "THATS107",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THATS107A",
@@ -3755,7 +4115,11 @@
    "slug": "arbeitstisch-aus-edelstahl-mit-aufkantung-100-x-70",
    "ausverkauft": false,
    "hersteller_nr": "THATS107A",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THATS126",
@@ -3801,7 +4165,11 @@
    "slug": "arbeitstisch-aus-edelstahl-120-x-60",
    "ausverkauft": false,
    "hersteller_nr": "THATS126",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 35.0
+   },
+   "stueck_je_sendung": 8
   },
   {
    "sku": "7880-THATS126A",
@@ -3848,7 +4216,11 @@
    "slug": "arbeitstisch-aus-edelstahl-mit-aufkantung-120-x-60",
    "ausverkauft": false,
    "hersteller_nr": "THATS126A",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 8
   },
   {
    "sku": "7880-THATS127",
@@ -3894,7 +4266,11 @@
    "slug": "arbeitstisch-aus-edelstahl-120-x-70",
    "ausverkauft": false,
    "hersteller_nr": "THATS127",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 8
   },
   {
    "sku": "7880-THATS127A",
@@ -3940,7 +4316,11 @@
    "slug": "arbeitstisch-aus-edelstahl-mit-aufkantung-120-x-70",
    "ausverkauft": false,
    "hersteller_nr": "THATS127A",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 8
   },
   {
    "sku": "7880-THATS146",
@@ -3986,7 +4366,11 @@
    "slug": "arbeitstisch-aus-edelstahl-140-x-60",
    "ausverkauft": false,
    "hersteller_nr": "THATS146",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 8
   },
   {
    "sku": "7880-THATS146A",
@@ -4032,7 +4416,11 @@
    "slug": "arbeitstisch-aus-edelstahl-mit-aufkantung-140-x-60",
    "ausverkauft": false,
    "hersteller_nr": "THATS146A",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 8
   },
   {
    "sku": "7880-THATS147A",
@@ -4078,7 +4466,11 @@
    "slug": "arbeitstisch-aus-edelstahl-mit-aufkantung-140-x-70",
    "ausverkauft": false,
    "hersteller_nr": "THATS147A",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 8
   },
   {
    "sku": "7880-THATS156",
@@ -4124,7 +4516,11 @@
    "slug": "arbeitstisch-aus-edelstahl-150-x-60",
    "ausverkauft": false,
    "hersteller_nr": "THATS156",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 8
   },
   {
    "sku": "7880-THATS156A",
@@ -4170,7 +4566,11 @@
    "slug": "arbeitstisch-aus-edelstahl-mit-aufkantung-150-x-60",
    "ausverkauft": false,
    "hersteller_nr": "THATS156A",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 8
   },
   {
    "sku": "7880-THATS157",
@@ -4216,7 +4616,11 @@
    "slug": "arbeitstisch-aus-edelstahl-150-x-70",
    "ausverkauft": false,
    "hersteller_nr": "THATS157",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 8
   },
   {
    "sku": "7880-THATS157A",
@@ -4262,7 +4666,11 @@
    "slug": "arbeitstisch-aus-edelstahl-mit-aufkantung-150-x-70",
    "ausverkauft": false,
    "hersteller_nr": "THATS157A",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 8
   },
   {
    "sku": "7880-THATS166",
@@ -4308,7 +4716,11 @@
    "slug": "arbeitstisch-aus-edelstahl-160-x-60",
    "ausverkauft": false,
    "hersteller_nr": "THATS166",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 8
   },
   {
    "sku": "7880-THATS166A",
@@ -4354,7 +4766,11 @@
    "slug": "arbeitstisch-aus-edelstahl-mit-aufkantung-160-x-60",
    "ausverkauft": false,
    "hersteller_nr": "THATS166A",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 8
   },
   {
    "sku": "7880-THATS167",
@@ -4400,7 +4816,11 @@
    "slug": "arbeitstisch-aus-edelstahl-160-x-70",
    "ausverkauft": false,
    "hersteller_nr": "THATS167",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 8
   },
   {
    "sku": "7880-THATS167A",
@@ -4446,7 +4866,11 @@
    "slug": "arbeitstisch-aus-edelstahl-mit-aufkantung-160-x-70",
    "ausverkauft": false,
    "hersteller_nr": "THATS167A",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 8
   },
   {
    "sku": "7880-THATS186A",
@@ -4492,7 +4916,11 @@
    "slug": "arbeitstisch-aus-edelstahl-mit-aufkantung-180-x-60",
    "ausverkauft": false,
    "hersteller_nr": "THATS186A",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 8
   },
   {
    "sku": "7880-THATS187",
@@ -4538,7 +4966,11 @@
    "slug": "arbeitstisch-aus-edelstahl-180-x-70",
    "ausverkauft": false,
    "hersteller_nr": "THATS187",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 8
   },
   {
    "sku": "7880-THATS187A",
@@ -4584,7 +5016,11 @@
    "slug": "arbeitstisch-aus-edelstahl-mit-aufkantung-180-x-70",
    "ausverkauft": false,
    "hersteller_nr": "THATS187A",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 8
   },
   {
    "sku": "7880-THATS206",
@@ -4630,7 +5066,11 @@
    "slug": "arbeitstisch-aus-edelstahl-200-x-60",
    "ausverkauft": false,
    "hersteller_nr": "THATS206",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 8
   },
   {
    "sku": "7880-THATS206A",
@@ -4676,7 +5116,11 @@
    "slug": "arbeitstisch-aus-edelstahl-mit-aufkantung-200-x-60",
    "ausverkauft": false,
    "hersteller_nr": "THATS206A",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 8
   },
   {
    "sku": "7880-THATS207",
@@ -4722,7 +5166,11 @@
    "slug": "arbeitstisch-aus-edelstahl-200-x-70",
    "ausverkauft": false,
    "hersteller_nr": "THATS207",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 8
   },
   {
    "sku": "7880-THATS207A",
@@ -4768,7 +5216,11 @@
    "slug": "arbeitstisch-aus-edelstahl-mit-aufkantung-200-x-70",
    "ausverkauft": false,
    "hersteller_nr": "THATS207A",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 8
   },
   {
    "sku": "7880-THATS-4WHEELS",
@@ -4804,7 +5256,11 @@
    "slug": "4er-set-raeder-fuer-arbeitstische-thats-hoehe120mm",
    "ausverkauft": false,
    "hersteller_nr": "THATS-4WHEELS",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 4
   },
   {
    "sku": "7880-THATS66",
@@ -4850,7 +5306,11 @@
    "slug": "arbeitstisch-aus-edelstahl-60-x-60",
    "ausverkauft": false,
    "hersteller_nr": "THATS66",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 8
   },
   {
    "sku": "7880-THATS66A",
@@ -4896,7 +5356,11 @@
    "slug": "arbeitstisch-aus-edelstahl-mit-aufkantung-60-x-60",
    "ausverkauft": false,
    "hersteller_nr": "THATS66A",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 8
   },
   {
    "sku": "7880-THATS67",
@@ -4942,7 +5406,11 @@
    "slug": "arbeitstisch-aus-edelstahl-60-x-70",
    "ausverkauft": false,
    "hersteller_nr": "THATS67",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 8
   },
   {
    "sku": "7880-THATS67A",
@@ -4988,7 +5456,11 @@
    "slug": "arbeitstisch-aus-edelstahl-mit-aufkantung-60-x-70",
    "ausverkauft": false,
    "hersteller_nr": "THATS67A",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 8
   },
   {
    "sku": "7880-THATS76",
@@ -5034,7 +5506,11 @@
    "slug": "arbeitstisch-aus-edelstahl-70-x-60",
    "ausverkauft": false,
    "hersteller_nr": "THATS76",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 8
   },
   {
    "sku": "7880-THATS76A",
@@ -5080,7 +5556,11 @@
    "slug": "arbeitstisch-aus-edelstahl-mit-aufkantung-70-x-60",
    "ausverkauft": false,
    "hersteller_nr": "THATS76A",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 8
   },
   {
    "sku": "7880-THATS77",
@@ -5126,7 +5606,11 @@
    "slug": "arbeitstisch-aus-edelstahl-70-x-70",
    "ausverkauft": false,
    "hersteller_nr": "THATS77",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 8
   },
   {
    "sku": "7880-THATS77A",
@@ -5172,7 +5656,11 @@
    "slug": "arbeitstisch-aus-edelstahl-mit-aufkantung-70-x-70",
    "ausverkauft": false,
    "hersteller_nr": "THATS77A",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 8
   },
   {
    "sku": "7880-THATS86",
@@ -5218,7 +5706,11 @@
    "slug": "arbeitstisch-aus-edelstahl-80-x-60",
    "ausverkauft": false,
    "hersteller_nr": "THATS86",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THATS86A",
@@ -5264,7 +5756,11 @@
    "slug": "arbeitstisch-aus-edelstahl-mit-aufkantung-80-x-60",
    "ausverkauft": false,
    "hersteller_nr": "THATS86A",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 8
   },
   {
    "sku": "7880-THATS87",
@@ -5310,7 +5806,11 @@
    "slug": "arbeitstisch-aus-edelstahl-80-x-70",
    "ausverkauft": false,
    "hersteller_nr": "THATS87",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 8
   },
   {
    "sku": "7880-THATS87A",
@@ -5356,7 +5856,11 @@
    "slug": "arbeitstisch-aus-edelstahl-mit-aufkantung-80-x-70",
    "ausverkauft": false,
    "hersteller_nr": "THATS87A",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 8
   },
   {
    "sku": "7880-THBM128-FG",
@@ -5397,7 +5901,11 @@
    "slug": "glasaufsatz-hoch-klarglas-gerade-kpl-fuer-thbm128",
    "ausverkauft": false,
    "hersteller_nr": "THBM128-FG",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THBM128GR_FG",
@@ -5447,7 +5955,11 @@
    "slug": "snack-line-bain-marie-theke-3x-gn1-1-granit-rosa-grau-123x82x85-5-glasaufbau-kla",
    "ausverkauft": false,
    "hersteller_nr": "THBM128GR_FG",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THBM128GROG",
@@ -5491,7 +6003,11 @@
    "slug": "snack-line-bain-marie-theke-3x-gn1-1-granit-rosa-grau-123x82x85-5",
    "ausverkauft": false,
    "hersteller_nr": "THBM128GROG",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THBM158GSOG",
@@ -5540,7 +6056,11 @@
    "slug": "snack-line-bain-marie-theke-4x-gn1-1-granit-star-galaxy-schwarz-153x82x85-5",
    "ausverkauft": false,
    "hersteller_nr": "THBM158GSOG",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THBM88-FG",
@@ -5582,7 +6102,11 @@
    "slug": "glasaufsatz-hoch-klarglas-gerade-kpl-fuer-thbm88",
    "ausverkauft": false,
    "hersteller_nr": "THBM88-FG",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THBM88GR_FG",
@@ -5632,7 +6156,11 @@
    "slug": "snack-line-bain-marie-theke-2x-gn1-1-granit-rosa-grau-88x82x85-5-glasaufbau-klar",
    "ausverkauft": false,
    "hersteller_nr": "THBM88GR_FG",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THBM88GR_KG",
@@ -5681,7 +6209,11 @@
    "slug": "snack-line-bain-marie-theke-2x-gn1-1-granit-rosa-grau-88x82x85-5-glasaufbau-klar",
    "ausverkauft": false,
    "hersteller_nr": "THBM88GR_KG",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THBM88GR_KGS",
@@ -5731,7 +6263,11 @@
    "slug": "snack-line-bain-marie-theke-2x-gn1-1-granit-rosa-grau-88x82x85-5-glasaufbau-klar",
    "ausverkauft": false,
    "hersteller_nr": "THBM88GR_KGS",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THBM88GROG",
@@ -5778,7 +6314,11 @@
    "slug": "snack-line-bain-marie-theke-2x-gn1-1-granit-rosa-grau-88x82x85-5",
    "ausverkauft": false,
    "hersteller_nr": "THBM88GROG",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THBM88GS_FG",
@@ -5825,7 +6365,11 @@
    "slug": "snack-line-bain-marie-theke-2x-gn1-1-granit-star-galaxy-schwarz-88x82x85-5-glasa",
    "ausverkauft": false,
    "hersteller_nr": "THBM88GS_FG",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THBM88GS_KG",
@@ -5872,7 +6416,11 @@
    "slug": "snack-line-bain-marie-theke-2x-gn1-1-granit-star-galaxy-schwarz-88x82x85-5-glasa",
    "ausverkauft": false,
    "hersteller_nr": "THBM88GS_KG",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THBM88GS_KGS",
@@ -5920,7 +6468,11 @@
    "slug": "snack-line-bain-marie-theke-2x-gn1-1-granit-star-galaxy-schwarz-88x82x85-5-glasa",
    "ausverkauft": false,
    "hersteller_nr": "THBM88GS_KGS",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THBM88GSOG",
@@ -5967,7 +6519,11 @@
    "slug": "snack-line-bain-marie-theke-2x-gn1-1-granit-star-galaxy-schwarz-88x82x85-5",
    "ausverkauft": false,
    "hersteller_nr": "THBM88GSOG",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THBM88-KG",
@@ -6008,7 +6564,11 @@
    "slug": "glasaufsatz-kurz-klarglas-gerade-kpl-fuer-thbm88",
    "ausverkauft": false,
    "hersteller_nr": "THBM88-KG",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THBM88-KGS",
@@ -6050,7 +6610,11 @@
    "slug": "glasaufsatz-kurz-schwarzer-rand-gerade-kpl-fuer-thbm88",
    "ausverkauft": false,
    "hersteller_nr": "THBM88-KGS",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THC404030",
@@ -6095,7 +6659,11 @@
    "slug": "spuelbecken-edelstahl-aisi304-zum-einschweissen-40x40x30cm",
    "ausverkauft": false,
    "hersteller_nr": "THC404030",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 5
   },
   {
    "sku": "7880-THC405030L",
@@ -6141,7 +6709,11 @@
    "slug": "spuelbecken-edelstahl-aisi304-zum-einschweissen-40x50x30cm-links",
    "ausverkauft": false,
    "hersteller_nr": "THC405030L",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 5
   },
   {
    "sku": "7880-THC405030R",
@@ -6187,7 +6759,11 @@
    "slug": "spuelbecken-edelstahl-aisi304-zum-einschweissen-40x50x30cm-rechts",
    "ausverkauft": false,
    "hersteller_nr": "THC405030R",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 5
   },
   {
    "sku": "7880-THC505030",
@@ -6232,7 +6808,11 @@
    "slug": "spuelbecken-edelstahl-aisi304-zum-einschweissen-50x50x30cm",
    "ausverkauft": false,
    "hersteller_nr": "THC505030",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 5
   },
   {
    "sku": "7880-THEHR74",
@@ -6274,7 +6854,11 @@
    "slug": "wandhaengeschrank-aus-edelstahl-eckmodul-fuer-schraenke-bautiefe-400-700-x-700",
    "ausverkauft": false,
    "hersteller_nr": "THEHR74",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THESR106",
@@ -6317,7 +6901,11 @@
    "slug": "arbeitsschrank-aus-edelstahl-eckmodul-600er-bautiefe",
    "ausverkauft": false,
    "hersteller_nr": "THESR106",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 2
   },
   {
    "sku": "7880-THESR106A",
@@ -6360,7 +6948,11 @@
    "slug": "arbeitsschrank-aus-edelstahl-mit-aufkantung-eckmodul-600er-bautiefe",
    "ausverkauft": false,
    "hersteller_nr": "THESR106A",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 2
   },
   {
    "sku": "7880-THESR107",
@@ -6403,7 +6995,11 @@
    "slug": "arbeitsschrank-aus-edelstahl-eckmodul-700er-bautiefe",
    "ausverkauft": false,
    "hersteller_nr": "THESR107",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 2
   },
   {
    "sku": "7880-THESR107A",
@@ -6446,7 +7042,11 @@
    "slug": "arbeitsschrank-aus-edelstahl-mit-aufkantung-eckmodul-700er-bautiefe",
    "ausverkauft": false,
    "hersteller_nr": "THESR107A",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 2
   },
   {
    "sku": "7880-TH-HWR43G",
@@ -6486,7 +7086,11 @@
    "slug": "handwaschbecken-mit-kniebedienung",
    "ausverkauft": false,
    "hersteller_nr": "TH-HWR43G",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-TH-HWR56K",
@@ -6532,7 +7136,11 @@
    "slug": "handwasch-ausgussbeckenkombination-50x60",
    "ausverkauft": false,
    "hersteller_nr": "TH-HWR56K",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-TH-HWR57K",
@@ -6578,7 +7186,11 @@
    "slug": "handwasch-ausgussbeckenkombination-50x70",
    "ausverkauft": false,
    "hersteller_nr": "TH-HWR57K",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THKT48GR",
@@ -6622,7 +7234,11 @@
    "slug": "kassentisch-aus-edelstahl-granit-rosa-grau-mit-holzverkleidung-40-x-82",
    "ausverkauft": false,
    "hersteller_nr": "THKT48GR",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THKT48GS",
@@ -6666,7 +7282,11 @@
    "slug": "kassentisch-aus-edelstahl-granit-star-galaxy-schwarz-mit-holzverkleidung-40-x-82",
    "ausverkauft": false,
    "hersteller_nr": "THKT48GS",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THKT68GS",
@@ -6709,7 +7329,11 @@
    "slug": "kassentisch-aus-edelstahl-granit-star-galaxy-schwarz-mit-holzverkleidung-60-x-82",
    "ausverkauft": false,
    "hersteller_nr": "THKT68GS",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THKT88GR",
@@ -6753,7 +7377,11 @@
    "slug": "kassentisch-aus-edelstahl-granit-rosa-grau-mit-holzverkleidung-80-x-82",
    "ausverkauft": false,
    "hersteller_nr": "THKT88GR",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THKT88GS",
@@ -6796,7 +7424,11 @@
    "slug": "kassentisch-aus-edelstahl-granit-star-galaxy-schwarz-mit-holzverkleidung-80-x-82",
    "ausverkauft": false,
    "hersteller_nr": "THKT88GS",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THL1180BT",
@@ -6858,7 +7490,11 @@
    "slug": "edelstahltiefkuehlschrank-inhalt-1145-liter",
    "ausverkauft": false,
    "hersteller_nr": "THL1180BT",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THL1180TN",
@@ -6920,7 +7556,11 @@
    "slug": "edelstahlkuehlschrank-inhalt-1145-liter",
    "ausverkauft": false,
    "hersteller_nr": "THL1180TN",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THL1410BT",
@@ -6982,7 +7622,11 @@
    "slug": "edelstahltiefkuehlschrank-inhalt-1333-liter-gn2-1",
    "ausverkauft": false,
    "hersteller_nr": "THL1410BT",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THL1410TN",
@@ -7044,7 +7688,11 @@
    "slug": "edelstahlkuehlschrankmonoblock-inhalt-1333-liter-gn2-1",
    "ausverkauft": false,
    "hersteller_nr": "THL1410TN",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THL1410TN-A",
@@ -7106,7 +7754,11 @@
    "slug": "edelstahlkuehlschrank-inhalt-1333-liter-gn2-1-energie-effizienz-a",
    "ausverkauft": false,
    "hersteller_nr": "THL1410TN-A",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THL580BT",
@@ -7169,7 +7821,11 @@
    "slug": "edelstahltiefkuehlschrank-inhalt-525-liter",
    "ausverkauft": false,
    "hersteller_nr": "THL580BT",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THL580TN",
@@ -7232,7 +7888,11 @@
    "slug": "edelstahlkuehlschrank-inhalt-525-liter",
    "ausverkauft": false,
    "hersteller_nr": "THL580TN",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THL650BT",
@@ -7296,7 +7956,11 @@
    "slug": "edelstahltiefkuehlschrank-inhalt-610-liter-gn2-1",
    "ausverkauft": false,
    "hersteller_nr": "THL650BT",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THL650BT-A",
@@ -7356,7 +8020,11 @@
    "slug": "edelstahltiefkuehlschrank-inhalt-610-liter-gn2-1-energie-effizienz-a",
    "ausverkauft": false,
    "hersteller_nr": "THL650BT-A",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THL650TN",
@@ -7420,7 +8088,11 @@
    "slug": "edelstahlkuehlschrank-umluft-inhalt-610-liter-gn2-1",
    "ausverkauft": false,
    "hersteller_nr": "THL650TN",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THL650TN+2D",
@@ -7483,7 +8155,11 @@
    "slug": "edelstahlkuehlschrank-inhalt-610-liter-gn2-1-mit-1-halbtuer-2-schubladen",
    "ausverkauft": false,
    "hersteller_nr": "THL650TN+2D",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 20.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THL650TN-A",
@@ -7543,7 +8219,11 @@
    "slug": "edelstahlkuehlschrank-inhalt-610-liter-gn2-1-energie-effizienz-a",
    "ausverkauft": false,
    "hersteller_nr": "THL650TN-A",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THL800BT",
@@ -7604,7 +8284,11 @@
    "slug": "edelstahltiefkuehlschrank-inhalt-733-liter-backnorm-10paar-schienen-ohne-tragero",
    "ausverkauft": false,
    "hersteller_nr": "THL800BT",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THL800TN",
@@ -7666,7 +8350,11 @@
    "slug": "edelstahlkuehlschrank-inhalt-733-liter-backnorm-10paar-schienen-ohne-trageroste",
    "ausverkauft": false,
    "hersteller_nr": "THL800TN",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THMER47",
@@ -7705,7 +8393,11 @@
    "slug": "schubladen-fuer-arbeitstisch-700-muelleimer",
    "ausverkauft": false,
    "hersteller_nr": "THMER47",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 2
   },
   {
    "sku": "7880-THP2100BT",
@@ -7766,7 +8458,11 @@
    "slug": "tiefkuehltisch-2-tueren-umluft-136x70",
    "ausverkauft": false,
    "hersteller_nr": "THP2100BT",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THP2200TN",
@@ -7827,7 +8523,11 @@
    "slug": "kuehltisch-2-tueren-mit-aufkantung-umluft-136x70",
    "ausverkauft": false,
    "hersteller_nr": "THP2200TN",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THP3100BT",
@@ -7889,7 +8589,11 @@
    "slug": "tiefkuehltisch-3-tueren-umluft-180x70",
    "ausverkauft": false,
    "hersteller_nr": "THP3100BT",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THP3100TN",
@@ -7951,7 +8655,11 @@
    "slug": "kuehltisch-3-tueren-umluft-180x70",
    "ausverkauft": false,
    "hersteller_nr": "THP3100TN",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THP3100TN+6D",
@@ -8011,7 +8719,11 @@
    "slug": "kuehltisch-mit-6-schubladen-umluft-180x70",
    "ausverkauft": false,
    "hersteller_nr": "THP3100TN+6D",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THP3200TN",
@@ -8072,7 +8784,11 @@
    "slug": "kuehltisch-3-tueren-mit-aufkantung-umluft-180x70",
    "ausverkauft": false,
    "hersteller_nr": "THP3200TN",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THP3200TN+6D",
@@ -8132,7 +8848,11 @@
    "slug": "kuehltisch-mti-6-schubladen-mit-aufkantung-umluft-180x70",
    "ausverkauft": false,
    "hersteller_nr": "THP3200TN+6D",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THP4100TN",
@@ -8193,7 +8913,11 @@
    "slug": "kuehltisch-4-tueren-umluft-223x70",
    "ausverkauft": false,
    "hersteller_nr": "THP4100TN",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THP4100TN+8D",
@@ -8253,7 +8977,11 @@
    "slug": "kuehltisch-mit-8-schubladen-umluft-223x70",
    "ausverkauft": false,
    "hersteller_nr": "THP4100TN+8D",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THP4200TN+8D",
@@ -8313,7 +9041,11 @@
    "slug": "kuehltisch-mit-8-schubladen-mit-aufkantung-umluft-223x70",
    "ausverkauft": false,
    "hersteller_nr": "THP4200TN+8D",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THPS200",
@@ -8366,7 +9098,11 @@
    "slug": "saladette-zubereitungstisch-2-tueren-unterbaukuehlung-90x70",
    "ausverkauft": false,
    "hersteller_nr": "THPS200",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THPS900",
@@ -8419,7 +9155,11 @@
    "slug": "pizzasaladette-2-tueren-aufsatz-edelstahl-90-x-70",
    "ausverkauft": false,
    "hersteller_nr": "THPS900",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THPS900G",
@@ -8472,7 +9212,11 @@
    "slug": "pizzasaladette-2-tueren-eckiger-glasaufsatz-90-x-70",
    "ausverkauft": false,
    "hersteller_nr": "THPS900G",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THPS903",
@@ -8525,7 +9269,11 @@
    "slug": "pizzasaladette-3-tueren-aufsatz-edelstahl-137-x-70",
    "ausverkauft": false,
    "hersteller_nr": "THPS903",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THPS903G",
@@ -8576,7 +9324,11 @@
    "slug": "pizzasaladette-3-tueren-eckiger-glasaufsatz-137-x-70",
    "ausverkauft": false,
    "hersteller_nr": "THPS903G",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THP-SET2/3-700",
@@ -8619,7 +9371,11 @@
    "slug": "2er-schubladenblock-1-3-2-3-fuer-kuehltisch-700-serie-thp",
    "ausverkauft": false,
    "hersteller_nr": "THP-SET2/3-700",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THP-SET2-700",
@@ -8663,7 +9419,11 @@
    "slug": "2er-schubladenblock-1-2-1-2-fuer-kuehltisch-700-serie-thp",
    "ausverkauft": false,
    "hersteller_nr": "THP-SET2-700",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THP-SET2-700-ER",
@@ -8705,7 +9465,11 @@
    "slug": "erhoehung-fuer-2er-schubladenblock-1-2-1-2-fuer-kuehltisch-700-serie-thp",
    "ausverkauft": false,
    "hersteller_nr": "THP-SET2-700-ER",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 5
   },
   {
    "sku": "7880-THP-SET3-700",
@@ -8748,7 +9512,11 @@
    "slug": "3er-schubladenblock-1-3-1-3-1-3-fuer-kuehltisch-700-serie-thp",
    "ausverkauft": false,
    "hersteller_nr": "THP-SET3-700",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THPZ2600_THV1500/330",
@@ -8812,7 +9580,11 @@
    "slug": "pizza-kuehltisch-granit-rosa-grau-2-tueren-151-x-80-kuehlaufsatz-gn1-4-mit-glas",
    "ausverkauft": false,
    "hersteller_nr": "THPZ2600_THV1500/330",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THPZ2600_THV1500/380",
@@ -8876,7 +9648,11 @@
    "slug": "pizza-kuehltisch-granit-rosa-grau-2-tueren-151-x-80-kuehlaufsatz-gn1-3-mit-glas",
    "ausverkauft": false,
    "hersteller_nr": "THPZ2600_THV1500/380",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THPZ2600+3D_OK",
@@ -8937,7 +9713,11 @@
    "slug": "pizza-kuehltisch-pro-granit-grau-rosa-2-tueren-3-schubladen-162-x-80-ohne-kuehla",
    "ausverkauft": false,
    "hersteller_nr": "THPZ2600+3D_OK",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THPZ2600+3D_THV1600/330",
@@ -9000,7 +9780,11 @@
    "slug": "pizza-kuehltisch-pro-granit-grau-rosa-2-tueren-3-schubladen-162-x-80-kuehlaufsat",
    "ausverkauft": false,
    "hersteller_nr": "THPZ2600+3D_THV1600/330",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THPZ2600+3D_THV1600/380",
@@ -9063,7 +9847,11 @@
    "slug": "pizza-kuehltisch-pro-granit-grau-rosa-2-tueren-3-schubladen-162-x-80-kuehlaufsat",
    "ausverkauft": false,
    "hersteller_nr": "THPZ2600+3D_THV1600/380",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THPZ2600+3D_THVD1600/380",
@@ -9126,7 +9914,11 @@
    "slug": "pizza-kuehltisch-pro-granit-grau-rosa-2-tueren-3-schubladen-162-x-80-kuehlaufsat",
    "ausverkauft": false,
    "hersteller_nr": "THPZ2600+3D_THVD1600/380",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THPZ2600S_THV1500/330",
@@ -9189,7 +9981,11 @@
    "slug": "pizza-kuehltisch-granit-star-galaxy-schwarz-2-tueren-151-x-80-kuehlaufsatz-gn1-4",
    "ausverkauft": false,
    "hersteller_nr": "THPZ2600S_THV1500/330",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THPZ2600S_THV1500/380",
@@ -9253,7 +10049,11 @@
    "slug": "pizza-kuehltisch-granit-star-galaxy-schwarz-2-tueren-151-x-80-kuehlaufsatz-gn1-3",
    "ausverkauft": false,
    "hersteller_nr": "THPZ2600S_THV1500/380",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THPZ2600TN",
@@ -9313,7 +10113,11 @@
    "slug": "pizza-kuehltisch-granit-rosa-grau-2-tueren-151-x-80",
    "ausverkauft": false,
    "hersteller_nr": "THPZ2600TN",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THPZ2600TN+3D",
@@ -9373,7 +10177,11 @@
    "slug": "pizza-kuehltisch-pro-granit-rosa-grau-2-tueren-3-schubladen-162-x-80",
    "ausverkauft": false,
    "hersteller_nr": "THPZ2600TN+3D",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THPZ2600TNGS",
@@ -9434,7 +10242,11 @@
    "slug": "pizza-kuehltisch-granit-schwarz-2-tueren-151-x-80",
    "ausverkauft": false,
    "hersteller_nr": "THPZ2600TNGS",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THPZ3600_THV2000/330",
@@ -9498,7 +10310,11 @@
    "slug": "pizza-kuehltisch-granit-rosa-grau-3-tueren-203-x-80-kuehlaufsatz-gn1-4-mit-glas",
    "ausverkauft": false,
    "hersteller_nr": "THPZ3600_THV2000/330",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THPZ3600_THV2000/380",
@@ -9562,7 +10378,11 @@
    "slug": "pizza-kuehltisch-granit-rosa-grau-3-tueren-203-x-80-kuehlaufsatz-gn1-3-mit-glas",
    "ausverkauft": false,
    "hersteller_nr": "THPZ3600_THV2000/380",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THPZ3600TN",
@@ -9623,7 +10443,11 @@
    "slug": "pizza-kuehltisch-granit-rosa-grau-3-tueren-203-x-80",
    "ausverkauft": false,
    "hersteller_nr": "THPZ3600TN",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THPZ3600TN+3D",
@@ -9684,7 +10508,11 @@
    "slug": "pizza-kuehltisch-pro-granit-rosa-grau-3-tueren-3-schubladen-213x80",
    "ausverkauft": false,
    "hersteller_nr": "THPZ3600TN+3D",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THPZ903_THV1400/330",
@@ -9745,7 +10573,11 @@
    "slug": "pizzatisch-3-tueren-mit-unterbaukuehlung-140-x-70-kuehlaufsatz-gn1-4-mit-glas",
    "ausverkauft": false,
    "hersteller_nr": "THPZ903_THV1400/330",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THPZ903_THV1400/380",
@@ -9806,7 +10638,11 @@
    "slug": "pizzatisch-3-tueren-mit-unterbaukuehlung-140-x-70-kuehlaufsatz-gn1-3-mit-glas",
    "ausverkauft": false,
    "hersteller_nr": "THPZ903_THV1400/380",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THS2R105",
@@ -9846,7 +10682,11 @@
    "slug": "servierwagen-2-ebenen-100x50x94",
    "ausverkauft": false,
    "hersteller_nr": "THS2R105",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THS2R106",
@@ -9886,7 +10726,11 @@
    "slug": "servierwagen-2-ebenen-100x60x94",
    "ausverkauft": false,
    "hersteller_nr": "THS2R106",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THS2R126",
@@ -9926,7 +10770,11 @@
    "slug": "servierwagen-2-ebenen-120x60x94",
    "ausverkauft": false,
    "hersteller_nr": "THS2R126",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THS2R85",
@@ -9966,7 +10814,11 @@
    "slug": "servierwagen-2-ebenen-80x50x94",
    "ausverkauft": false,
    "hersteller_nr": "THS2R85",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THS3R105",
@@ -10006,7 +10858,11 @@
    "slug": "servierwagen-3-ebenen-100x50x94",
    "ausverkauft": false,
    "hersteller_nr": "THS3R105",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THS3R106",
@@ -10046,7 +10902,11 @@
    "slug": "servierwagen-3-ebenen-100x60x94",
    "ausverkauft": false,
    "hersteller_nr": "THS3R106",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THS3R126",
@@ -10086,7 +10946,11 @@
    "slug": "servierwagen-3-ebenen-120x60x94",
    "ausverkauft": false,
    "hersteller_nr": "THS3R126",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THS90_VG",
@@ -10137,7 +11001,11 @@
    "slug": "saladette-2-tueren-90-x-70-gerader-glasaufbau-klarglas",
    "ausverkauft": false,
    "hersteller_nr": "THS90_VG",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THS900",
@@ -10188,7 +11056,11 @@
    "slug": "saladette-2-tueren-90-x-70-mit-schiebedeckel",
    "ausverkauft": false,
    "hersteller_nr": "THS900",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THS901",
@@ -10245,7 +11117,11 @@
    "slug": "kuehltisch-2-tueren-unterbaukuehlung-90x70",
    "ausverkauft": false,
    "hersteller_nr": "THS901",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THS901+2D",
@@ -10301,7 +11177,11 @@
    "slug": "kuehltisch-1-tuer-2-schubladen-unterbaukuehlung-90x70",
    "ausverkauft": false,
    "hersteller_nr": "THS901+2D",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THS901+4D",
@@ -10357,7 +11237,11 @@
    "slug": "kuehltisch-mit-4-schubladen-unterbaukuehlung-90x70",
    "ausverkauft": false,
    "hersteller_nr": "THS901+4D",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THS903",
@@ -10407,7 +11291,11 @@
    "slug": "saladette-3-tueren-inhalt-260-l-137-x-70-mit-schiebedeckel",
    "ausverkauft": false,
    "hersteller_nr": "THS903",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THS903+6D",
@@ -10463,7 +11351,11 @@
    "slug": "kuehltisch-mit-6-schubladen-unterbaukuehlung-137x70",
    "ausverkauft": false,
    "hersteller_nr": "THS903+6D",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THS903PZ",
@@ -10521,7 +11413,11 @@
    "slug": "pizzatisch-3-tueren-mit-unterbaukuehlung-140-x-70",
    "ausverkauft": false,
    "hersteller_nr": "THS903PZ",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THS903-SSTOP",
@@ -10578,7 +11474,11 @@
    "slug": "kuehltisch-3-tueren-unterbaukuehlung-137x70",
    "ausverkauft": false,
    "hersteller_nr": "THS903-SSTOP",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THS903-VGS",
@@ -10619,7 +11519,11 @@
    "slug": "glasaufsatz-gerade-schwarzer-rand-fuer-ths903og",
    "ausverkauft": false,
    "hersteller_nr": "THS903-VGS",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THS92_VG",
@@ -10669,7 +11573,11 @@
    "slug": "saladette-2-tueren-105-x-70-gerader-glasaufbau-klarglas",
    "ausverkauft": false,
    "hersteller_nr": "THS92_VG",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THS93_VG",
@@ -10720,7 +11628,11 @@
    "slug": "saladette-3-tueren-137-x-70-gerader-glasaufbau-klarglas",
    "ausverkauft": false,
    "hersteller_nr": "THS93_VG",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THS93_VGS",
@@ -10772,7 +11684,11 @@
    "slug": "saladette-3-tueren-137-x-70-gerader-glasaufbau-klarglas-mit-schwarzem-rand",
    "ausverkauft": false,
    "hersteller_nr": "THS93_VGS",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THSAI158-FG",
@@ -10812,7 +11728,11 @@
    "slug": "glasaufsatz-hoch-klarglas-gerade-kpl-fuer-thsai158",
    "ausverkauft": false,
    "hersteller_nr": "THSAI158-FG",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THSAI158-GBG",
@@ -10848,7 +11768,11 @@
    "slug": "glasaufsatz-gebogen-kpl-fuer-thsai158",
    "ausverkauft": false,
    "hersteller_nr": "THSAI158-GBG",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THSAI158GR_FG",
@@ -10903,7 +11827,11 @@
    "slug": "snack-line-kalte-theke-4x-gn1-1-granit-rosa-grau-153x82x85-5-klarglas-mit-zwisch",
    "ausverkauft": false,
    "hersteller_nr": "THSAI158GR_FG",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THSAI158GR_KGS",
@@ -10958,7 +11886,11 @@
    "slug": "snack-line-kalte-theke-4x-gn1-1-granit-rosa-grau-153x82x85-5-klarglas-schwarzer-",
    "ausverkauft": false,
    "hersteller_nr": "THSAI158GR_KGS",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THSAI158GROG",
@@ -11011,7 +11943,11 @@
    "slug": "snack-line-kalte-theke-4x-gn1-1-granit-rosa-grau-ohne-glas-153x82x85-5",
    "ausverkauft": false,
    "hersteller_nr": "THSAI158GROG",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THSAI158GS_FG",
@@ -11066,7 +12002,11 @@
    "slug": "snack-line-kalte-theke-4x-gn1-1-granit-star-galaxy-schwarz-153x82x85-5-glasaufba",
    "ausverkauft": false,
    "hersteller_nr": "THSAI158GS_FG",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THSAI158GS_KGS",
@@ -11121,7 +12061,11 @@
    "slug": "snack-line-kalte-theke-4x-gn1-1-granit-star-galaxy-schwarz-153x82x85-5-glasaufba",
    "ausverkauft": false,
    "hersteller_nr": "THSAI158GS_KGS",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THSAI158GSOG",
@@ -11174,7 +12118,11 @@
    "slug": "snack-line-kalte-theke-4x-gn1-1-granit-star-galaxy-schwarz-ohne-glasaufbau-153x8",
    "ausverkauft": false,
    "hersteller_nr": "THSAI158GSOG",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THSAI158-KGS",
@@ -11213,7 +12161,11 @@
    "slug": "glasaufsatz-kurz-schwarzer-rand-gerade-kpl-fuer-thsa158",
    "ausverkauft": false,
    "hersteller_nr": "THSAI158-KGS",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THSAI188-FG",
@@ -11253,7 +12205,11 @@
    "slug": "glasaufsatz-hoch-klarglas-gerade-kpl-fuer-thsai188",
    "ausverkauft": false,
    "hersteller_nr": "THSAI188-FG",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THSAI188GR_FG",
@@ -11309,7 +12265,11 @@
    "slug": "snack-line-kalte-theke-5x-gn1-1-granit-rosa-grau-188x82x85-5-glasaufbau-klarglas",
    "ausverkauft": false,
    "hersteller_nr": "THSAI188GR_FG",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THSAI188GR_KG",
@@ -11364,7 +12324,11 @@
    "slug": "snack-line-kalte-theke-5x-gn1-1-granit-rosa-grau-188x82x85-5-glasaufbau-klarglas",
    "ausverkauft": false,
    "hersteller_nr": "THSAI188GR_KG",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THSAI188GR_KGS",
@@ -11419,7 +12383,11 @@
    "slug": "snack-line-kalte-theke-5x-gn1-1-granit-rosa-grau-188x82x85-5-glasaufbau-klarglas",
    "ausverkauft": false,
    "hersteller_nr": "THSAI188GR_KGS",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THSAI188GROG",
@@ -11472,7 +12440,11 @@
    "slug": "snack-line-kalte-theke-5x-gn1-1-granit-rosa-grau-ohne-glas-188x82x85-5",
    "ausverkauft": false,
    "hersteller_nr": "THSAI188GROG",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THSAI188GS_FG",
@@ -11527,7 +12499,11 @@
    "slug": "snack-line-kalte-theke-5x-gn1-1-granit-star-galaxy-schwarz-188x82x85-5-glasaufba",
    "ausverkauft": false,
    "hersteller_nr": "THSAI188GS_FG",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THSAI188GS_KG",
@@ -11582,7 +12558,11 @@
    "slug": "snack-line-kalte-theke-5x-gn1-1-granit-star-galaxy-schwarz-188x82x85-5-glasaufba",
    "ausverkauft": false,
    "hersteller_nr": "THSAI188GS_KG",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THSAI188GS_KGS",
@@ -11637,7 +12617,11 @@
    "slug": "snack-line-kalte-theke-5x-gn1-1-granit-star-galaxy-schwarz-188x82x85-5-glasaufba",
    "ausverkauft": false,
    "hersteller_nr": "THSAI188GS_KGS",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THSAI188GSOG",
@@ -11690,7 +12674,11 @@
    "slug": "snack-line-kalte-theke-5x-gn1-1-granit-star-galaxy-schwarz-ohne-glasaufbau-188x8",
    "ausverkauft": false,
    "hersteller_nr": "THSAI188GSOG",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THSAI188-KG",
@@ -11730,7 +12718,11 @@
    "slug": "glasaufsatz-kurz-klarglas-gerade-kpl-fuer-thsai188",
    "ausverkauft": false,
    "hersteller_nr": "THSAI188-KG",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THSAI188-KGS",
@@ -11769,7 +12761,11 @@
    "slug": "glasaufsatz-kurz-schwarzer-rand-gerade-kpl-fuer-thsa188",
    "ausverkauft": false,
    "hersteller_nr": "THSAI188-KGS",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THSAI228GR_KG",
@@ -11824,7 +12820,11 @@
    "slug": "snack-line-kalte-theke-6x-gn1-1-granit-rosa-grau-223x82x85-5-glasaufbau-klarglas",
    "ausverkauft": false,
    "hersteller_nr": "THSAI228GR_KG",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THSAI228GR_KGS",
@@ -11879,7 +12879,11 @@
    "slug": "snack-line-kalte-theke-6x-gn1-1-granit-rosa-grau-223x82x85-5-glasaufbau-klarglas",
    "ausverkauft": false,
    "hersteller_nr": "THSAI228GR_KGS",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THSAI228GROG",
@@ -11932,7 +12936,11 @@
    "slug": "snack-line-kalte-theke-6x-gn1-1-granit-rosa-grau-ohne-glas-223x82x85-5",
    "ausverkauft": false,
    "hersteller_nr": "THSAI228GROG",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THSAI228-KG",
@@ -11972,7 +12980,11 @@
    "slug": "glasaufsatz-kurz-klarglas-gerade-kpl-fuer-thsai228",
    "ausverkauft": false,
    "hersteller_nr": "THSAI228-KG",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THSAI228-KGS",
@@ -12011,7 +13023,11 @@
    "slug": "glasaufsatz-kurz-schwarzer-rand-gerade-kpl-fuer-thsa228",
    "ausverkauft": false,
    "hersteller_nr": "THSAI228-KGS",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THSH2000/800",
@@ -12062,7 +13078,11 @@
    "slug": "zubereitungstisch-2-tueren-151-x-80",
    "ausverkauft": false,
    "hersteller_nr": "THSH2000/800",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THSH3000/800",
@@ -12113,7 +13133,11 @@
    "slug": "zubereitungstisch-3-tueren-202-x-80",
    "ausverkauft": false,
    "hersteller_nr": "THSH3000/800",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THSS3R56",
@@ -12154,7 +13178,11 @@
    "slug": "arbeitsschrank-aus-edelstahl-50-x-60",
    "ausverkauft": false,
    "hersteller_nr": "THSS3R56",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THSS3R56A",
@@ -12195,7 +13223,11 @@
    "slug": "arbeitsschrank-aus-edelstahl-mit-aufkantung-50-x-60",
    "ausverkauft": false,
    "hersteller_nr": "THSS3R56A",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THSS3R57",
@@ -12236,7 +13268,11 @@
    "slug": "arbeitsschrank-aus-edelstahl-50-x-70",
    "ausverkauft": false,
    "hersteller_nr": "THSS3R57",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THSS3R57A",
@@ -12277,7 +13313,11 @@
    "slug": "arbeitsschrank-aus-edelstahl-mit-aufkantung-50-x-70",
    "ausverkauft": false,
    "hersteller_nr": "THSS3R57A",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THS-SET2-ER",
@@ -12319,7 +13359,11 @@
    "slug": "erhoehung-fuer-2er-schubladenblock-1-2-1-2-fuer-kuehltisch-ths",
    "ausverkauft": false,
    "hersteller_nr": "THS-SET2-ER",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 4
   },
   {
    "sku": "7880-THST1R46",
@@ -12358,7 +13402,11 @@
    "slug": "schubladen-fuer-arbeitstisch-600-1er-block",
    "ausverkauft": false,
    "hersteller_nr": "THST1R46",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 2
   },
   {
    "sku": "7880-THST1R47",
@@ -12397,7 +13445,11 @@
    "slug": "schubladen-fuer-arbeitstisch-700-1er-block",
    "ausverkauft": false,
    "hersteller_nr": "THST1R47",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 2
   },
   {
    "sku": "7880-THST2R46",
@@ -12436,7 +13488,11 @@
    "slug": "schubladen-fuer-arbeitstisch-600-2er-block",
    "ausverkauft": false,
    "hersteller_nr": "THST2R46",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THST2R47",
@@ -12475,7 +13531,11 @@
    "slug": "schubladen-fuer-arbeitstisch-700-2er-block",
    "ausverkauft": false,
    "hersteller_nr": "THST2R47",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THST3R46",
@@ -12514,7 +13574,11 @@
    "slug": "schubladen-fuer-arbeitstisch-600-3er-block",
    "ausverkauft": false,
    "hersteller_nr": "THST3R46",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THST3R47",
@@ -12553,7 +13617,11 @@
    "slug": "schubladen-fuer-arbeitstisch-700-3er-block",
    "ausverkauft": false,
    "hersteller_nr": "THST3R47",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THSTR106BL1",
@@ -12606,7 +13674,11 @@
    "slug": "spueltisch-aus-edelstahl-ein-becken-links-100-x-60",
    "ausverkauft": false,
    "hersteller_nr": "THSTR106BL1",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 4
   },
   {
    "sku": "7880-THSTR106BM2",
@@ -12657,7 +13729,11 @@
    "slug": "spueltisch-aus-edelstahl-zwei-becken-mitte-100-x-60",
    "ausverkauft": false,
    "hersteller_nr": "THSTR106BM2",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 4
   },
   {
    "sku": "7880-THSTR106BR1",
@@ -12708,7 +13784,11 @@
    "slug": "spueltisch-aus-edelstahl-ein-becken-rechts-100-x-60",
    "ausverkauft": false,
    "hersteller_nr": "THSTR106BR1",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 4
   },
   {
    "sku": "7880-THSTR107BL1",
@@ -12759,7 +13839,11 @@
    "slug": "spueltisch-aus-edelstahl-ein-becken-links-100-x-70",
    "ausverkauft": false,
    "hersteller_nr": "THSTR107BL1",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 4
   },
   {
    "sku": "7880-THSTR107BM1",
@@ -12810,7 +13894,11 @@
    "slug": "spueltisch-aus-edelstahl-ein-becken-mitte-100-x-70",
    "ausverkauft": false,
    "hersteller_nr": "THSTR107BM1",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 4
   },
   {
    "sku": "7880-THSTR107BM2",
@@ -12861,7 +13949,11 @@
    "slug": "spueltisch-aus-edelstahl-zwei-becken-mitte-100-x-70",
    "ausverkauft": false,
    "hersteller_nr": "THSTR107BM2",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 4
   },
   {
    "sku": "7880-THSTR107BR1",
@@ -12912,7 +14004,11 @@
    "slug": "spueltisch-aus-edelstahl-ein-becken-rechts-100-x-70",
    "ausverkauft": false,
    "hersteller_nr": "THSTR107BR1",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 4
   },
   {
    "sku": "7880-THSTR126BL1",
@@ -12964,7 +14060,11 @@
    "slug": "spueltisch-aus-edelstahl-ein-becken-links-120-x-60",
    "ausverkauft": false,
    "hersteller_nr": "THSTR126BL1",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 4
   },
   {
    "sku": "7880-THSTR126BR1",
@@ -13015,7 +14115,11 @@
    "slug": "spueltisch-aus-edelstahl-ein-becken-rechts-120-x-60",
    "ausverkauft": false,
    "hersteller_nr": "THSTR126BR1",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 4
   },
   {
    "sku": "7880-THSTR126SBL1",
@@ -13066,7 +14170,11 @@
    "slug": "spuelcenter-aus-edelstahl-ein-becken-links-120-x-60",
    "ausverkauft": false,
    "hersteller_nr": "THSTR126SBL1",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 4
   },
   {
    "sku": "7880-THSTR126SBR1",
@@ -13117,7 +14225,11 @@
    "slug": "spuelcenter-aus-edelstahl-ein-becken-rechts-120-x-60",
    "ausverkauft": false,
    "hersteller_nr": "THSTR126SBR1",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 4
   },
   {
    "sku": "7880-THSTR127BL1",
@@ -13169,7 +14281,11 @@
    "slug": "spueltisch-aus-edelstahl-ein-becken-links-120-x-70",
    "ausverkauft": false,
    "hersteller_nr": "THSTR127BL1",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 4
   },
   {
    "sku": "7880-THSTR127BM1",
@@ -13220,7 +14336,11 @@
    "slug": "spueltisch-aus-edelstahl-ein-becken-mitte-120-x-70",
    "ausverkauft": false,
    "hersteller_nr": "THSTR127BM1",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 4
   },
   {
    "sku": "7880-THSTR127BM2",
@@ -13271,7 +14391,11 @@
    "slug": "spueltisch-aus-edelstahl-zwei-becken-mitte-120-x-70",
    "ausverkauft": false,
    "hersteller_nr": "THSTR127BM2",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 4
   },
   {
    "sku": "7880-THSTR127SBL1",
@@ -13322,7 +14446,11 @@
    "slug": "spuelcenter-aus-edelstahl-ein-becken-links-120-x-70",
    "ausverkauft": false,
    "hersteller_nr": "THSTR127SBL1",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 4
   },
   {
    "sku": "7880-THSTR127SBR1",
@@ -13373,7 +14501,11 @@
    "slug": "spuelcenter-aus-edelstahl-ein-becken-rechts-120-x-70",
    "ausverkauft": false,
    "hersteller_nr": "THSTR127SBR1",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 4
   },
   {
    "sku": "7880-THSTR146BL2",
@@ -13424,7 +14556,11 @@
    "slug": "spueltisch-aus-edelstahl-zwei-becken-links-140-x-60",
    "ausverkauft": false,
    "hersteller_nr": "THSTR146BL2",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 4
   },
   {
    "sku": "7880-THSTR146BR2",
@@ -13475,7 +14611,11 @@
    "slug": "spueltisch-aus-edelstahl-zwei-becken-rechts-140-x-60",
    "ausverkauft": false,
    "hersteller_nr": "THSTR146BR2",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 4
   },
   {
    "sku": "7880-THSTR146SBL1",
@@ -13526,7 +14666,11 @@
    "slug": "spuelcenter-aus-edelstahl-ein-becken-links-140-x-60",
    "ausverkauft": false,
    "hersteller_nr": "THSTR146SBL1",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 4
   },
   {
    "sku": "7880-THSTR146SBR1",
@@ -13577,7 +14721,11 @@
    "slug": "spuelcenter-aus-edelstahl-ein-becken-rechts-140-x-60",
    "ausverkauft": false,
    "hersteller_nr": "THSTR146SBR1",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 4
   },
   {
    "sku": "7880-THSTR147BL1",
@@ -13629,7 +14777,11 @@
    "slug": "spueltisch-aus-edelstahl-ein-becken-links-140-x-70",
    "ausverkauft": false,
    "hersteller_nr": "THSTR147BL1",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 4
   },
   {
    "sku": "7880-THSTR147BL2",
@@ -13680,7 +14832,11 @@
    "slug": "spueltisch-aus-edelstahl-zwei-becken-links-140-x-70",
    "ausverkauft": false,
    "hersteller_nr": "THSTR147BL2",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 4
   },
   {
    "sku": "7880-THSTR147BM2",
@@ -13731,7 +14887,11 @@
    "slug": "spueltisch-aus-edelstahl-zwei-becken-mitte-140-x-70",
    "ausverkauft": false,
    "hersteller_nr": "THSTR147BM2",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 4
   },
   {
    "sku": "7880-THSTR147BR1",
@@ -13783,7 +14943,11 @@
    "slug": "spueltisch-aus-edelstahl-ein-becken-rechts-140-x-70",
    "ausverkauft": false,
    "hersteller_nr": "THSTR147BR1",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 4
   },
   {
    "sku": "7880-THSTR147BR2",
@@ -13834,7 +14998,11 @@
    "slug": "spueltisch-aus-edelstahl-zwei-becken-rechts-140-x-70",
    "ausverkauft": false,
    "hersteller_nr": "THSTR147BR2",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 4
   },
   {
    "sku": "7880-THSTR147SBL1",
@@ -13885,7 +15053,11 @@
    "slug": "spuelcenter-aus-edelstahl-ein-becken-links-140-x-70",
    "ausverkauft": false,
    "hersteller_nr": "THSTR147SBL1",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 4
   },
   {
    "sku": "7880-THSTR147SBR1",
@@ -13936,7 +15108,11 @@
    "slug": "spuelcenter-aus-edelstahl-ein-becken-rechts-140-x-70",
    "ausverkauft": false,
    "hersteller_nr": "THSTR147SBR1",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 4
   },
   {
    "sku": "7880-THSTR166BL2",
@@ -13988,7 +15164,11 @@
    "slug": "spueltisch-aus-edelstahl-zwei-becken-links-160-x-60",
    "ausverkauft": false,
    "hersteller_nr": "THSTR166BL2",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 4
   },
   {
    "sku": "7880-THSTR166BR2",
@@ -14039,7 +15219,11 @@
    "slug": "spueltisch-aus-edelstahl-zwei-becken-rechts-160-x-60",
    "ausverkauft": false,
    "hersteller_nr": "THSTR166BR2",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 4
   },
   {
    "sku": "7880-THSTR166SBL2",
@@ -14090,7 +15274,11 @@
    "slug": "spuelcenter-aus-edelstahl-zwei-becken-links-160-x-60",
    "ausverkauft": false,
    "hersteller_nr": "THSTR166SBL2",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 4
   },
   {
    "sku": "7880-THSTR166SBR2",
@@ -14141,7 +15329,11 @@
    "slug": "spuelcenter-aus-edelstahl-zwei-becken-rechts-160-x-60",
    "ausverkauft": false,
    "hersteller_nr": "THSTR166SBR2",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 4
   },
   {
    "sku": "7880-THSTR167BL2",
@@ -14192,7 +15384,11 @@
    "slug": "spueltisch-aus-edelstahl-zwei-becken-links-160-x-70",
    "ausverkauft": false,
    "hersteller_nr": "THSTR167BL2",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 4
   },
   {
    "sku": "7880-THSTR167BR2",
@@ -14243,7 +15439,11 @@
    "slug": "spueltisch-aus-edelstahl-zwei-becken-rechts-160-x-70",
    "ausverkauft": false,
    "hersteller_nr": "THSTR167BR2",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 4
   },
   {
    "sku": "7880-THSTR167SBL2",
@@ -14294,7 +15494,11 @@
    "slug": "spuelcenter-aus-edelstahl-zwei-becken-links-160-x-70",
    "ausverkauft": false,
    "hersteller_nr": "THSTR167SBL2",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 4
   },
   {
    "sku": "7880-THSTR167SBR2",
@@ -14345,7 +15549,11 @@
    "slug": "spuelcenter-aus-edelstahl-zwei-becken-rechts-160-x-70",
    "ausverkauft": false,
    "hersteller_nr": "THSTR167SBR2",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 4
   },
   {
    "sku": "7880-THSTR186BL2",
@@ -14396,7 +15604,11 @@
    "slug": "spueltisch-aus-edelstahl-zwei-becken-links-180-x-60",
    "ausverkauft": false,
    "hersteller_nr": "THSTR186BL2",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 4
   },
   {
    "sku": "7880-THSTR186BR2",
@@ -14447,7 +15659,11 @@
    "slug": "spueltisch-aus-edelstahl-zwei-becken-rechts-180-x-60",
    "ausverkauft": false,
    "hersteller_nr": "THSTR186BR2",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 4
   },
   {
    "sku": "7880-THSTR186SBL2",
@@ -14498,7 +15714,11 @@
    "slug": "spuelcenter-aus-edelstahl-zwei-becken-links-180-x-60",
    "ausverkauft": false,
    "hersteller_nr": "THSTR186SBL2",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 4
   },
   {
    "sku": "7880-THSTR186SBR2",
@@ -14549,7 +15769,11 @@
    "slug": "spuelcenter-aus-edelstahl-zwei-becken-rechts-180-x-60",
    "ausverkauft": false,
    "hersteller_nr": "THSTR186SBR2",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 4
   },
   {
    "sku": "7880-THSTR187BL2",
@@ -14600,7 +15824,11 @@
    "slug": "spueltisch-aus-edelstahl-zwei-becken-links-180-x-70",
    "ausverkauft": false,
    "hersteller_nr": "THSTR187BL2",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 4
   },
   {
    "sku": "7880-THSTR187BR2",
@@ -14651,7 +15879,11 @@
    "slug": "spueltisch-aus-edelstahl-zwei-becken-rechts-180-x-70",
    "ausverkauft": false,
    "hersteller_nr": "THSTR187BR2",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 4
   },
   {
    "sku": "7880-THSTR206BM2",
@@ -14703,7 +15935,11 @@
    "slug": "spueltisch-aus-edelstahl-zwei-becken-mitte-200-x-60",
    "ausverkauft": false,
    "hersteller_nr": "THSTR206BM2",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 4
   },
   {
    "sku": "7880-THSTR66BM1",
@@ -14754,7 +15990,11 @@
    "slug": "spueltisch-aus-edelstahl-ein-becken-mitte-60-x-60",
    "ausverkauft": false,
    "hersteller_nr": "THSTR66BM1",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 4
   },
   {
    "sku": "7880-THSTR67BM1",
@@ -14805,7 +16045,11 @@
    "slug": "spueltisch-aus-edelstahl-ein-becken-mitte-60-x-70",
    "ausverkauft": false,
    "hersteller_nr": "THSTR67BM1",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 4
   },
   {
    "sku": "7880-THSTR76BM1",
@@ -14856,7 +16100,11 @@
    "slug": "spueltisch-aus-edelstahl-ein-becken-mitte-70-x-60",
    "ausverkauft": false,
    "hersteller_nr": "THSTR76BM1",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 4
   },
   {
    "sku": "7880-THSTR77BM1",
@@ -14907,7 +16155,11 @@
    "slug": "spueltisch-aus-edelstahl-ein-becken-mitte-70-x-70",
    "ausverkauft": false,
    "hersteller_nr": "THSTR77BM1",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 4
   },
   {
    "sku": "7880-THSTR86BM1",
@@ -14958,7 +16210,11 @@
    "slug": "spueltisch-aus-edelstahl-ein-becken-mitte-80-x-60",
    "ausverkauft": false,
    "hersteller_nr": "THSTR86BM1",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 4
   },
   {
    "sku": "7880-THSTR87BM1",
@@ -15009,7 +16265,11 @@
    "slug": "spueltisch-aus-edelstahl-ein-becken-mitte-80-x-70",
    "ausverkauft": false,
    "hersteller_nr": "THSTR87BM1",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 4
   },
   {
    "sku": "7880-THV1200/330",
@@ -15057,7 +16317,11 @@
    "slug": "kuehlaufsatzvitrine-gn-1-4-120-x-34-glasaufsatz",
    "ausverkauft": false,
    "hersteller_nr": "THV1200/330",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THV1200/380",
@@ -15105,7 +16369,11 @@
    "slug": "kuehlaufsatzvitrine-gn-1-3-120-x-40-glasaufsatz",
    "ausverkauft": false,
    "hersteller_nr": "THV1200/380",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THV1400/330",
@@ -15153,7 +16421,11 @@
    "slug": "kuehlaufsatzvitrine-gn-1-4-140-x-34-glasaufsatz",
    "ausverkauft": false,
    "hersteller_nr": "THV1400/330",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THV1400/380",
@@ -15201,7 +16473,11 @@
    "slug": "kuehlaufsatzvitrine-gn-1-3-140-x-40-glasaufsatz",
    "ausverkauft": false,
    "hersteller_nr": "THV1400/380",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THV1500/330",
@@ -15249,7 +16525,11 @@
    "slug": "kuehlaufsatzvitrine-gn-1-4-150-x-34-glasaufsatz",
    "ausverkauft": false,
    "hersteller_nr": "THV1500/330",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THV1500/380",
@@ -15297,7 +16577,11 @@
    "slug": "kuehlaufsatzvitrine-gn-1-3-150-x-40-glasaufsatz",
    "ausverkauft": false,
    "hersteller_nr": "THV1500/380",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THV1600/330",
@@ -15345,7 +16629,11 @@
    "slug": "kuehlaufsatzvitrine-gn-1-4-160-x-34-glasaufsatz",
    "ausverkauft": false,
    "hersteller_nr": "THV1600/330",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THV1600/380",
@@ -15393,7 +16681,11 @@
    "slug": "kuehlaufsatzvitrine-gn-1-3-160-x-40-glasaufsatz",
    "ausverkauft": false,
    "hersteller_nr": "THV1600/380",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THV1800/330",
@@ -15441,7 +16733,11 @@
    "slug": "kuehlaufsatzvitrine-gn-1-4-180-x-34-glasaufsatz",
    "ausverkauft": false,
    "hersteller_nr": "THV1800/330",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THV2000/330",
@@ -15489,7 +16785,11 @@
    "slug": "kuehlaufsatzvitrine-gn-1-4-200-x-34-glasaufsatz",
    "ausverkauft": false,
    "hersteller_nr": "THV2000/330",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THV2000/380",
@@ -15537,7 +16837,11 @@
    "slug": "kuehlaufsatzvitrine-gn-1-3-200-x-40-glasaufsatz",
    "ausverkauft": false,
    "hersteller_nr": "THV2000/380",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THV-AD",
@@ -15576,7 +16880,11 @@
    "slug": "adapter-satz-fuer-thv-thvd-zur-kombi-mit-pizzatisch-thpz",
    "ausverkauft": false,
    "hersteller_nr": "THV-AD",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THVD1200/330",
@@ -15625,7 +16933,11 @@
    "slug": "kuehlaufsatzvitrine-gn-1-4-120-x-34-edelstahldeckel",
    "ausverkauft": false,
    "hersteller_nr": "THVD1200/330",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THVD1400/330",
@@ -15674,7 +16986,11 @@
    "slug": "kuehlaufsatzvitrine-gn-1-4-140-x-34-edelstahldeckel",
    "ausverkauft": false,
    "hersteller_nr": "THVD1400/330",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THVD1400/380",
@@ -15723,7 +17039,11 @@
    "slug": "kuehlaufsatzvitrine-gn-1-3-140-x-40-edelstahldeckel",
    "ausverkauft": false,
    "hersteller_nr": "THVD1400/380",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THVD1500/330",
@@ -15772,7 +17092,11 @@
    "slug": "kuehlaufsatzvitrine-gn-1-4-150-x-34-edelstahldeckel",
    "ausverkauft": false,
    "hersteller_nr": "THVD1500/330",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THVD1500/380",
@@ -15821,7 +17145,11 @@
    "slug": "kuehlaufsatzvitrine-gn-1-3-150-x-40-edelstahldeckel",
    "ausverkauft": false,
    "hersteller_nr": "THVD1500/380",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THVD1600/380",
@@ -15870,7 +17198,11 @@
    "slug": "kuehlaufsatzvitrine-gn-1-3-160-x-40-edelstahldeckel",
    "ausverkauft": false,
    "hersteller_nr": "THVD1600/380",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THVD1800/330",
@@ -15919,7 +17251,11 @@
    "slug": "kuehlaufsatzvitrine-gn-1-4-180-x-34-edelstahldeckel",
    "ausverkauft": false,
    "hersteller_nr": "THVD1800/330",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THVD1800/380",
@@ -15967,7 +17303,11 @@
    "slug": "kuehlaufsatzvitrine-gn-1-3-180-x-40-edelstahldeckel",
    "ausverkauft": false,
    "hersteller_nr": "THVD1800/380",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THVD2000/330",
@@ -16015,7 +17355,11 @@
    "slug": "kuehlaufsatzvitrine-gn-1-4-200-x-34-edelstahldeckel",
    "ausverkauft": false,
    "hersteller_nr": "THVD2000/330",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THWBS1R103S",
@@ -16059,7 +17403,11 @@
    "slug": "wandbord-edelstahl-verstaerkt-1-boden-100x30",
    "ausverkauft": false,
    "hersteller_nr": "THWBS1R103S",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 2
   },
   {
    "sku": "7880-THWBS1R104S",
@@ -16103,7 +17451,11 @@
    "slug": "wandbord-edelstahl-verstaerkt-1-boden-100x40",
    "ausverkauft": false,
    "hersteller_nr": "THWBS1R104S",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 2
   },
   {
    "sku": "7880-THWBS1R123S",
@@ -16147,7 +17499,11 @@
    "slug": "wandbord-edelstahl-verstaerkt-1-boden-120x30",
    "ausverkauft": false,
    "hersteller_nr": "THWBS1R123S",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 2
   },
   {
    "sku": "7880-THWBS1R124S",
@@ -16190,7 +17546,11 @@
    "slug": "wandbord-edelstahl-verstaerkt-1-boden-120x40",
    "ausverkauft": false,
    "hersteller_nr": "THWBS1R124S",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 2
   },
   {
    "sku": "7880-THWBS1R143S",
@@ -16234,7 +17594,11 @@
    "slug": "wandbord-edelstahl-verstaerkt-1-boden-140x30",
    "ausverkauft": false,
    "hersteller_nr": "THWBS1R143S",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 2
   },
   {
    "sku": "7880-THWBS1R144S",
@@ -16278,7 +17642,11 @@
    "slug": "wandbord-edelstahl-verstaerkt-1-boden-140x40",
    "ausverkauft": false,
    "hersteller_nr": "THWBS1R144S",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 2
   },
   {
    "sku": "7880-THWBS1R153S",
@@ -16322,7 +17690,11 @@
    "slug": "wandbord-edelstahl-verstaerkt-1-boden-150x30",
    "ausverkauft": false,
    "hersteller_nr": "THWBS1R153S",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THWBS1R154S",
@@ -16366,7 +17738,11 @@
    "slug": "wandbord-edelstahl-verstaerkt-1-boden-150x40",
    "ausverkauft": false,
    "hersteller_nr": "THWBS1R154S",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THWBS1R163S",
@@ -16410,7 +17786,11 @@
    "slug": "wandbord-edelstahl-verstaerkt-1-boden-160x30",
    "ausverkauft": false,
    "hersteller_nr": "THWBS1R163S",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THWBS1R164S",
@@ -16454,7 +17834,11 @@
    "slug": "wandbord-edelstahl-verstaerkt-1-boden-160x40",
    "ausverkauft": false,
    "hersteller_nr": "THWBS1R164S",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THWBS1R183S",
@@ -16498,7 +17882,11 @@
    "slug": "wandbord-edelstahl-verstaerkt-1-boden-180x30",
    "ausverkauft": false,
    "hersteller_nr": "THWBS1R183S",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THWBS1R184S",
@@ -16542,7 +17930,11 @@
    "slug": "wandbord-edelstahl-verstaerkt-1-boden-180x40",
    "ausverkauft": false,
    "hersteller_nr": "THWBS1R184S",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THWBS1R204S",
@@ -16586,7 +17978,11 @@
    "slug": "wandbord-edelstahl-verstaerkt-1-boden-200x40",
    "ausverkauft": false,
    "hersteller_nr": "THWBS1R204S",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THWBS1R63S",
@@ -16630,7 +18026,11 @@
    "slug": "wandbord-edelstahl-verstaerkt-1-boden-60x30",
    "ausverkauft": false,
    "hersteller_nr": "THWBS1R63S",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 2
   },
   {
    "sku": "7880-THWBS1R64S",
@@ -16674,7 +18074,11 @@
    "slug": "wandbord-edelstahl-verstaerkt-1-boden-60x40",
    "ausverkauft": false,
    "hersteller_nr": "THWBS1R64S",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 2
   },
   {
    "sku": "7880-THWBS1R65",
@@ -16714,7 +18118,11 @@
    "slug": "wandbord-edelstahl-geraetebord-extra-stabil-1-boden-60x50",
    "ausverkauft": false,
    "hersteller_nr": "THWBS1R65",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 3
   },
   {
    "sku": "7880-THWBS1R83S",
@@ -16758,7 +18166,11 @@
    "slug": "wandbord-edelstahl-verstaerkt-1-boden-80x30",
    "ausverkauft": false,
    "hersteller_nr": "THWBS1R83S",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 2
   },
   {
    "sku": "7880-THWBS1R84S",
@@ -16802,7 +18214,11 @@
    "slug": "wandbord-edelstahl-verstaerkt-1-boden-80x40",
    "ausverkauft": false,
    "hersteller_nr": "THWBS1R84S",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 2
   },
   {
    "sku": "7880-THWBS2R103S",
@@ -16845,7 +18261,11 @@
    "slug": "wandbord-edelstahl-verstaerkt-2-boeden-100x30",
    "ausverkauft": false,
    "hersteller_nr": "THWBS2R103S",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 2
   },
   {
    "sku": "7880-THWBS2R104S",
@@ -16888,7 +18308,11 @@
    "slug": "wandbord-edelstahl-verstaerkt-2-boeden-100x40",
    "ausverkauft": false,
    "hersteller_nr": "THWBS2R104S",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 2
   },
   {
    "sku": "7880-THWBS2R123S",
@@ -16931,7 +18355,11 @@
    "slug": "wandbord-edelstahl-verstaerkt-2-boeden-120x30",
    "ausverkauft": false,
    "hersteller_nr": "THWBS2R123S",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 2
   },
   {
    "sku": "7880-THWBS2R124S",
@@ -16974,7 +18402,11 @@
    "slug": "wandbord-edelstahl-verstaerkt-2-boeden-120x40",
    "ausverkauft": false,
    "hersteller_nr": "THWBS2R124S",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 2
   },
   {
    "sku": "7880-THWBS2R143S",
@@ -17017,7 +18449,11 @@
    "slug": "wandbord-edelstahl-verstaerkt-2-boeden-140x30",
    "ausverkauft": false,
    "hersteller_nr": "THWBS2R143S",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 2
   },
   {
    "sku": "7880-THWBS2R153S",
@@ -17060,7 +18496,11 @@
    "slug": "wandbord-edelstahl-verstaerkt-2-boeden-150x30",
    "ausverkauft": false,
    "hersteller_nr": "THWBS2R153S",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THWBS2R154S",
@@ -17103,7 +18543,11 @@
    "slug": "wandbord-edelstahl-verstaerkt-2-boeden-150x40",
    "ausverkauft": false,
    "hersteller_nr": "THWBS2R154S",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THWBS2R163S",
@@ -17146,7 +18590,11 @@
    "slug": "wandbord-edelstahl-verstaerkt-2-boeden-160x30",
    "ausverkauft": false,
    "hersteller_nr": "THWBS2R163S",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THWBS2R183S",
@@ -17189,7 +18637,11 @@
    "slug": "wandbord-edelstahl-verstaerkt-2-boeden-180x30",
    "ausverkauft": false,
    "hersteller_nr": "THWBS2R183S",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THWBS2R63S",
@@ -17232,7 +18684,11 @@
    "slug": "wandbord-edelstahl-verstaerkt-2-boeden-60x30",
    "ausverkauft": false,
    "hersteller_nr": "THWBS2R63S",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 2
   },
   {
    "sku": "7880-THWBS2R64S",
@@ -17275,7 +18731,11 @@
    "slug": "wandbord-edelstahl-verstaerkt-2-boeden-60x40",
    "ausverkauft": false,
    "hersteller_nr": "THWBS2R64S",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 2
   },
   {
    "sku": "7880-THWBS2R83S",
@@ -17318,7 +18778,11 @@
    "slug": "wandbord-edelstahl-verstaerkt-2-boeden-80x30",
    "ausverkauft": false,
    "hersteller_nr": "THWBS2R83S",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 2
   },
   {
    "sku": "7880-THWBS2R84S",
@@ -17361,7 +18825,11 @@
    "slug": "wandbord-edelstahl-verstaerkt-2-boeden-80x40",
    "ausverkauft": false,
    "hersteller_nr": "THWBS2R84S",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 2
   },
   {
    "sku": "7880-THWBS3R103S",
@@ -17404,7 +18872,11 @@
    "slug": "wandbord-edelstahl-verstaerkt-3-boeden-set-100x30",
    "ausverkauft": false,
    "hersteller_nr": "THWBS3R103S",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THWBS3R104S",
@@ -17447,7 +18919,11 @@
    "slug": "wandbord-edelstahl-verstaerkt-3-boeden-set-100x40",
    "ausverkauft": false,
    "hersteller_nr": "THWBS3R104S",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THWBS3R123S",
@@ -17490,7 +18966,11 @@
    "slug": "wandbord-edelstahl-verstaerkt-3-boeden-set-120x30",
    "ausverkauft": false,
    "hersteller_nr": "THWBS3R123S",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THWBS3R124S",
@@ -17533,7 +19013,11 @@
    "slug": "wandbord-edelstahl-verstaerkt-3-boeden-set-120x40",
    "ausverkauft": false,
    "hersteller_nr": "THWBS3R124S",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THWBS3R143S",
@@ -17576,7 +19060,11 @@
    "slug": "wandbord-edelstahl-verstaerkt-3-boeden-set-140x30",
    "ausverkauft": false,
    "hersteller_nr": "THWBS3R143S",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THWBS3R153S",
@@ -17619,7 +19107,11 @@
    "slug": "wandbord-edelstahl-verstaerkt-3-boeden-set-150x30",
    "ausverkauft": false,
    "hersteller_nr": "THWBS3R153S",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THWBS3R154S",
@@ -17662,7 +19154,11 @@
    "slug": "wandbord-edelstahl-verstaerkt-3-boeden-set-150x40",
    "ausverkauft": false,
    "hersteller_nr": "THWBS3R154S",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THWBS3R163S",
@@ -17705,7 +19201,11 @@
    "slug": "wandbord-edelstahl-verstaerkt-3-boeden-set-160x30",
    "ausverkauft": false,
    "hersteller_nr": "THWBS3R163S",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THWBS3R183S",
@@ -17748,7 +19248,11 @@
    "slug": "wandbord-edelstahl-verstaerkt-3-boeden-set-180x30",
    "ausverkauft": false,
    "hersteller_nr": "THWBS3R183S",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THWBS3R63S",
@@ -17791,7 +19295,11 @@
    "slug": "wandbord-edelstahl-verstaerkt-3-boeden-set-60x30",
    "ausverkauft": false,
    "hersteller_nr": "THWBS3R63S",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THWBS3R64S",
@@ -17834,7 +19342,11 @@
    "slug": "wandbord-edelstahl-verstaerkt-3-boeden-set-60x40",
    "ausverkauft": false,
    "hersteller_nr": "THWBS3R64S",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THWBS3R83S",
@@ -17877,7 +19389,11 @@
    "slug": "wandbord-edelstahl-verstaerkt-3-boeden-set-80x30",
    "ausverkauft": false,
    "hersteller_nr": "THWBS3R83S",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THWBS3R84S",
@@ -17920,7 +19436,11 @@
    "slug": "wandbord-edelstahl-verstaerkt-3-boeden-set-80x40",
    "ausverkauft": false,
    "hersteller_nr": "THWBS3R84S",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THWOR104",
@@ -17961,7 +19481,11 @@
    "slug": "wandhaengeschrank-aus-edelstahl-100-x-40-ohne-tuer",
    "ausverkauft": false,
    "hersteller_nr": "THWOR104",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THWOR124",
@@ -18002,7 +19526,11 @@
    "slug": "wandhaengeschrank-aus-edelstahl-120-x-40-ohne-tuer",
    "ausverkauft": false,
    "hersteller_nr": "THWOR124",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THWOR144",
@@ -18043,7 +19571,11 @@
    "slug": "wandhaengeschrank-aus-edelstahl-140-x-40-ohne-tuer",
    "ausverkauft": false,
    "hersteller_nr": "THWOR144",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THWOR154",
@@ -18084,7 +19616,11 @@
    "slug": "wandhaengeschrank-aus-edelstahl-150-x-40-ohne-tuer",
    "ausverkauft": false,
    "hersteller_nr": "THWOR154",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THWOR184",
@@ -18125,7 +19661,11 @@
    "slug": "wandhaengeschrank-aus-edelstahl-180-x-40-ohne-tuer",
    "ausverkauft": false,
    "hersteller_nr": "THWOR184",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THWOR204",
@@ -18166,7 +19706,11 @@
    "slug": "wandhaengeschrank-aus-edelstahl-200-x-40-ohne-tuer",
    "ausverkauft": false,
    "hersteller_nr": "THWOR204",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THWOR64",
@@ -18207,7 +19751,11 @@
    "slug": "wandhaengeschrank-aus-edelstahl-60-x-40-ohne-tuer",
    "ausverkauft": false,
    "hersteller_nr": "THWOR64",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THWOR84",
@@ -18248,7 +19796,11 @@
    "slug": "wandhaengeschrank-aus-edelstahl-80-x-40-ohne-tuer",
    "ausverkauft": false,
    "hersteller_nr": "THWOR84",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THWSR104",
@@ -18291,7 +19843,11 @@
    "slug": "wandhaengeschrank-aus-edelstahl-100-x-40-mit-tuer",
    "ausverkauft": false,
    "hersteller_nr": "THWSR104",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THWSR124",
@@ -18334,7 +19890,11 @@
    "slug": "wandhaengeschrank-aus-edelstahl-120-x-40-mit-tuer",
    "ausverkauft": false,
    "hersteller_nr": "THWSR124",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THWSR184",
@@ -18377,7 +19937,11 @@
    "slug": "wandhaengeschrank-aus-edelstahl-180-x-40-mit-tuer",
    "ausverkauft": false,
    "hersteller_nr": "THWSR184",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THWSR204",
@@ -18420,7 +19984,11 @@
    "slug": "wandhaengeschrank-aus-edelstahl-200-x-40-mit-tuer",
    "ausverkauft": false,
    "hersteller_nr": "THWSR204",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-THWSR64",
@@ -18463,7 +20031,11 @@
    "slug": "wandhaengeschrank-60-x-40-mit-tuer",
    "ausverkauft": false,
    "hersteller_nr": "THWSR64",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 2
   },
   {
    "sku": "7880-THWSR84",
@@ -18506,7 +20078,11 @@
    "slug": "wandhaengeschrank-80-x-40-mit-tuer",
    "ausverkauft": false,
    "hersteller_nr": "THWSR84",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 2
   },
   {
    "sku": "7880-TR-400",
@@ -18545,7 +20121,11 @@
    "slug": "tragerost-fuer-thl400-530-x-550-x-42",
    "ausverkauft": false,
    "hersteller_nr": "TR-400",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-TR-580/1180",
@@ -18583,7 +20163,11 @@
    "slug": "tragerost-fuer-thl580-thl1180-535-x-550-x-42",
    "ausverkauft": false,
    "hersteller_nr": "TR-580/1180",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-TR-650/1410",
@@ -18622,7 +20206,11 @@
    "slug": "tragerost-fuer-thl650-thl1410-530-x-650-gn2-1",
    "ausverkauft": false,
    "hersteller_nr": "TR-650/1410",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-TR-700",
@@ -18661,7 +20249,11 @@
    "slug": "tragroste-fuer-kuehltisch-700-serie-thp",
    "ausverkauft": false,
    "hersteller_nr": "TR-700",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-TR-800",
@@ -18700,7 +20292,11 @@
    "slug": "tragerost-fuer-thl800",
    "ausverkauft": false,
    "hersteller_nr": "TR-800",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-TR-LC278",
@@ -18734,7 +20330,11 @@
    "slug": "tragerost-fuer-lc278af-und-lc318",
    "ausverkauft": false,
    "hersteller_nr": "TR-LC278",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-TR-LC628-L",
@@ -18768,7 +20368,11 @@
    "slug": "tragerost-links-fuer-lc628",
    "ausverkauft": false,
    "hersteller_nr": "TR-LC628-L",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-TR-LC628-R",
@@ -18802,7 +20406,11 @@
    "slug": "tragerost-rechts-fuer-lc628",
    "ausverkauft": false,
    "hersteller_nr": "TR-LC628-R",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-TR-LC828-L",
@@ -18836,7 +20444,11 @@
    "slug": "tragerost-links-fuer-lc828",
    "ausverkauft": false,
    "hersteller_nr": "TR-LC828-L",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-TR-LC828-R",
@@ -18870,7 +20482,11 @@
    "slug": "tragerost-rechts-fuer-lc828",
    "ausverkauft": false,
    "hersteller_nr": "TR-LC828-R",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-TR-PZ",
@@ -18909,7 +20525,11 @@
    "slug": "tragerost-fuer-pizzakuehltisch-thpz-thsh",
    "ausverkauft": false,
    "hersteller_nr": "TR-PZ",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-TSU05P",
@@ -18957,7 +20577,11 @@
    "slug": "kuehlaggregat-huckepack-5-c-5-c-normalkuehlung-max-9-8m",
    "ausverkauft": false,
    "hersteller_nr": "TSU05P",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-TSU075P",
@@ -19005,7 +20629,11 @@
    "slug": "kuehlaggregat-huckepack-5-c-5-c-normalkuehlung-max-14m",
    "ausverkauft": false,
    "hersteller_nr": "TSU075P",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   },
   {
    "sku": "7880-TSU1P",
@@ -19053,7 +20681,11 @@
    "slug": "kuehlaggregat-huckepack-5-c-5-c-normalkuehlung-max-19-6m",
    "ausverkauft": false,
    "hersteller_nr": "TSU1P",
-   "quelle": "skyrainbow"
+   "quelle": "skyrainbow",
+   "versand_zuschlag": {
+    "AT": 30.0
+   },
+   "stueck_je_sendung": 1
   }
  ]
 }

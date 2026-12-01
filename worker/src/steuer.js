@@ -10,10 +10,16 @@ export function landVon(cfg, c) {
 
 // Versand: Deutschland kostenlos. Ausland: ein fester Preis je Bestellung und Zone, unabhängig von Gewicht und Menge (Lenn 2026-11-20)
 // (Lenn 2026-11-19: keine Speditionspauschale; höhere tatsächliche Kosten fordern wir vor dem Versand gesondert an).
+// Zuschlag: einzelne Artikel (Skyrainbow) kosten in manche Länder mehr Fracht, a.zu = { Land: Betrag je Sendung }, a.ve = Stück je Sendung
 export function versandRechnen(cfg, land, pos) {
-  if (!land || !land.zone) return { versand: 0, pakete: 0 };
+  if (!land) return { versand: 0, pakete: 0, zuschlag: 0 };
+  var zuschlag = r2((pos || []).reduce(function (s, p) {
+    var z = p.a.zu && p.a.zu[land.c];
+    return z ? s + z * Math.ceil(p.menge / (p.a.ve || 1)) : s;
+  }, 0));
+  if (!land.zone) return { versand: zuschlag, pakete: 0, zuschlag: zuschlag };
   var z = cfg.zonen[land.zone];
-  return { versand: r2(z.paket), pakete: 1 };
+  return { versand: r2(z.paket + zuschlag), pakete: 1, zuschlag: zuschlag };
 }
 
 // Steuerart: DE (19 %), OSS (Satz des Lieferlands an Privat), IG (steuerfreie innergemeinschaftliche Lieferung an Unternehmen
@@ -51,7 +57,7 @@ export function gesamtRechnen(cfg, landCode, pos, prozent, ustidGueltig, aktion,
   var mwst = r2(netto * st.satz / 100);
   var gesperrt = land && !land.elektro ? pos.filter(function (p) { return p.a.el; }) : [];
   // Speditionsware ins Ausland nur auf Anfrage (Lenn 2026-12-01: Palettenfracht 80–177 € passt nicht in die Pauschale)
-  var anfrage = land && land.c !== "DE" ? pos.filter(function (p) { return p.a.sp; }) : [];
+  var anfrage = land && land.c !== "DE" && !land.spedition ? pos.filter(function (p) { return p.a.sp; }) : [];
   return { land: land, warenwert: warenwert, rabatt: rabatt, versand: v.versand, pakete: v.pakete,
-    art: st.art, satz: st.satz, netto: netto, mwst: mwst, brutto: r2(netto + mwst), gesperrt: gesperrt, anfrage: anfrage };
+    art: st.art, satz: st.satz, netto: netto, mwst: mwst, brutto: r2(netto + mwst), gesperrt: gesperrt, anfrage: anfrage, zuschlag: v.zuschlag };
 }

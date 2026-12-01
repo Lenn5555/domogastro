@@ -1,0 +1,2 @@
+# Artikel, die ganz aus dem Shop genommen sind (volle Artikelnummer). Zeile löschen = wieder im Shop.
+9800-08280  # Luftreiniger Air8 280 Nano (Lenn 2026-12-01)

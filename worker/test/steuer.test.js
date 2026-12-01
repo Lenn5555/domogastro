@@ -28,11 +28,17 @@ test("Unternehmen mit geprüfter USt-IdNr. und Schweiz: 0 %", () => {
 });
 test("Speditionsware ins Ausland nur auf Anfrage, in Deutschland normal bestellbar", () => {
   assert.equal(gesamtRechnen(LAENDER, "DE", [klein, gross], 0, false).anfrage.length, 0);
-  const at = gesamtRechnen(LAENDER, "AT", [klein, gross], 0, false);
-  assert.equal(at.anfrage.length, 1); assert.equal(at.anfrage[0], gross);
+  const fr = gesamtRechnen(LAENDER, "FR", [klein, gross], 0, false);
+  assert.equal(fr.anfrage.length, 1); assert.equal(fr.anfrage[0], gross);
+  assert.equal(gesamtRechnen(LAENDER, "AT", [klein, gross], 0, false).anfrage.length, 0);  // Österreich wie Deutschland
   assert.equal(gesamtRechnen(LAENDER, "CH", [klein], 0, false).anfrage.length, 0);
 });
 test("Österreich versandkostenfrei (Lenn 2026-12-01)", () => {
   assert.equal(gesamtRechnen(LAENDER, "AT", [klein], 0, false).versand, 0);
   assert.equal(gesamtRechnen(LAENDER, "FR", [klein], 0, false).versand, 27.9);
+});
+test("Skyrainbow-Frachtzuschlag nach Österreich je Sendung, nicht in Deutschland", () => {
+  const sky = { a: { p: 100, g: 4, sp: false, el: false, zu: { AT: 30 }, ve: 4 }, menge: 5 };
+  assert.equal(gesamtRechnen(LAENDER, "AT", [klein, sky], 0, false).versand, 60);
+  assert.equal(gesamtRechnen(LAENDER, "DE", [klein, sky], 0, false).versand, 0);
 });

@@ -28,6 +28,9 @@ PRODUKTE += json.loads((ROOT / "daten/roboter.json").read_text(encoding="utf-8")
 PRODUKTE += json.loads((ROOT / "daten/ts-armaturen.json").read_text(encoding="utf-8"))["produkte"]
 # Skyrainbow-Artikel mit Lagerbestand (Lenn 2026-12-01, aus werkzeuge/import_skyrainbow.py)
 PRODUKTE += json.loads((ROOT / "daten/skyrainbow.json").read_text(encoding="utf-8"))["produkte"]
+# Artikel, die ganz aus dem Shop sollen (Lenn 2026-12-01, daten/entfernt.txt; Daten bleiben, Zeile löschen holt sie zurück)
+_WEG = {z.split("#")[0].strip() for z in (ROOT / "daten/entfernt.txt").read_text(encoding="utf-8").splitlines()} - {""}
+PRODUKTE = [_p for _p in PRODUKTE if _p["sku"] not in _WEG]
 # Artikel, die der Lieferant gerade nicht liefern kann: sichtbar, aber nicht bestellbar (Lenn 2026-12-01, daten/ausverkauft.txt)
 _AUS = {z.split("#")[0].strip() for z in (ROOT / "daten/ausverkauft.txt").read_text(encoding="utf-8").splitlines()} - {""}
 for _p in PRODUKTE:
@@ -136,7 +139,11 @@ def versandangaben(p, breite=None):
     lang = max(seiten) if seiten else 0
     sp = bool(p.get("spedition")) or kg > 31.5 or lang > 1200
     text = " ".join(p.get("merkmale") or []) + " " + p["name"] + " " + (p.get("text") or "")
-    return {"g": kg, "sp": sp, "el": bool(_ELEKTRO.search(text))}
+    r = {"g": kg, "sp": sp, "el": bool(_ELEKTRO.search(text))}
+    if any((p.get("versand_zuschlag") or {}).values()):  # Versandzuschlag je Land und Sendung (Skyrainbow nach AT)
+        r["zu"] = {k: v for k, v in p["versand_zuschlag"].items() if v}
+        r["ve"] = p.get("stueck_je_sendung") or 1
+    return r
 
 
 def laender_tabelle():
@@ -512,8 +519,11 @@ def produktseite(p):
         daten.append(("Staffelpreise netto", ", ".join(f'ab {n} Stk. {v:.2f} €'.replace(".", ",") for n, v in sorted(p["staffel_netto"].items()))))
     tabelle = "".join(f"<tr><th>{k}</th><td>{v}</td></tr>" for k, v in daten if v)
     hinweis = ('<p class="hinweis">Gas- und Starkstromgeräte dürfen nur von einem zugelassenen Fachbetrieb angeschlossen werden.</p>' if gas_strom else "")
+    if (p.get("versand_zuschlag") or {}).get("AT"):
+        zu = f'{p["versand_zuschlag"]["AT"]:.2f}'.replace(".", ",")
+        hinweis += f'<p class="klein">Versand nach Österreich: Frachtzuschlag {zu} € netto je Sendung.</p>'
     if p.get("spedition"):
-        hinweis += '<p class="klein">Lieferung per Spedition bis Bordsteinkante. Die Spedition meldet sich vorab telefonisch. Lieferung ins Ausland auf Anfrage.</p>'
+        hinweis += '<p class="klein">Lieferung per Spedition bis Bordsteinkante. Die Spedition meldet sich vorab telefonisch. Lieferung nach Deutschland und Österreich, in andere Länder auf Anfrage.</p>'
     text = "".join(f"<p>{e(z)}</p>" for z in p["text"].split("\n"))
     if p.get("sicherheit"):
         text += f"<h3>Sicherheitshinweise</h3><p>{e(p['sicherheit'])}</p>"
@@ -822,7 +832,7 @@ def main():
     # Katalog für den Shop-Server: Preise prüft der Server selbst, nie der Browser
     worker = ROOT / "worker/src"
     kat_von = {x["s"]: x["k"] for x in liste}  # Kategorie je Produkt: Bestandskunden-Werbung nur zu ähnlichen Produkten (§ 7 Abs. 3 UWG)
-    katalog = {"artikel": {sku: {"n": a["n"], "p": a["p"], "s": a["s"], "g": a["g"], "sp": a["sp"], "el": a["el"], "k": kat_von.get(a["s"], "")} for sku, a in artikel.items()},
+    katalog = {"artikel": {sku: {"n": a["n"], "p": a["p"], "s": a["s"], "g": a["g"], "sp": a["sp"], "el": a["el"], **({"zu": a["zu"], "ve": a["ve"]} if a.get("zu") else {}), "k": kat_von.get(a["s"], "")} for sku, a in artikel.items()},
                "produkte": {x["s"]: x["skus"] for x in liste}}
     (worker / "katalog.json").write_text(json.dumps(katalog, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     # Katalog für den KI-Berater: nur öffentliche Angaben (Name, Kategorie, Hersteller, Merkmale, Maße, Netto-Preis)
