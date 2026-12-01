@@ -30,11 +30,12 @@ PRODUKTE += json.loads((ROOT / "daten/ts-armaturen.json").read_text(encoding="ut
 # Kategorien nachschärfen (Lenn 2026-11-30: „ob die Produkte in allen Kategorien Sinn machen“). Gilt für alle Quellen,
 # übersteht also neue Importe. Reihenfolge zählt: erste passende Regel gewinnt. (nur_in = nur wenn bisher in dieser Kategorie)
 KORREKTUR = [
+    # Armaturen zuerst: „…Mischbatterie mit Zweihebelmischer“ darf nicht in die Mixer-Regel fallen (Lenn 2026-12-01)
+    (r"Mischbatterie|Spülbrause|Geschirrbrause|Ofenbrause", "Spülen & Wasser", "Armaturen & Füller", None),
     (r"\bKorb\b.*Fri(t)?teuse|Gitterrost|Backblech", "Kochen", "Zubehör", "Kochen"),
     (r"mixer|rührer|mischer(?!.*batterie)|blender|Teigknetmaschine", "Kochen", "Mixer & Rührmaschinen", None),
     (r"Teigausrollmaschine|Vakuumiergerät", "Vorbereitung", "Maschinen", None),
     (r"Fettabscheider", "Spülen & Wasser", "Fettabscheider", None),
-    (r"Mischbatterie", "Spülen & Wasser", "Armaturen & Füller", None),
     (r"Waschbecken", "Spülen & Wasser", "Handwaschbecken", None),
     (r"Reiniger|Klarspüler|Entkalker", "Spülen & Wasser", "Reinigungsmittel", None),
     (r"Müllsack|Abfall Behälter", "Hygiene & Waschraum", "Abfall", None),
