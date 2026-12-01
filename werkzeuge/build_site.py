@@ -148,6 +148,9 @@ def laender_tabelle():
         z = LAENDER["zonen"][l["zone"]]
         f = 1 + l["mwst"] / 100 if LAENDER["oss"] else 1.19
         f = 1 if not l["eu"] else f
+        if not z["paket"]:
+            zeilen.append(f"<tr><td>{e(l['n'])}</td><td>kostenlos</td><td>kostenlos</td></tr>")
+            continue
         zeilen.append(f"<tr><td>{e(l['n'])}</td><td>{geld(z['paket'])}</td><td>{geld(round(z['paket'] * f, 2))}</td></tr>")
     return ("<div style='overflow-x:auto'><table class='tabelle'><thead><tr><th>Lieferland</th><th>je Bestellung, netto</th><th>Privat inkl. MwSt.</th></tr></thead><tbody>"
             + "".join(zeilen) + "</tbody></table></div>")

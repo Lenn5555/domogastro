@@ -10,14 +10,14 @@ test("Deutschland: versandkostenfrei, 19 %", () => {
   const r = gesamtRechnen(LAENDER, "DE", [klein], 0, false);
   assert.deepEqual([r.versand, r.satz, r.brutto], [0, 19, 119]);
 });
-test("Österreich privat: Paketpreis; mit OSS 20 %, ohne OSS deutsche 19 %", () => {
-  const r = gesamtRechnen({ ...LAENDER, oss: true }, "AT", [klein], 0, false);
-  assert.equal(r.versand, 19.9); assert.equal(r.art, "OSS"); assert.equal(r.brutto, Math.round(119.9 * 1.2 * 100) / 100);
-  const d = gesamtRechnen({ ...LAENDER, oss: false }, "AT", [klein], 0, false);
+test("Niederlande privat: Paketpreis; mit OSS 21 %, ohne OSS deutsche 19 %", () => {
+  const r = gesamtRechnen({ ...LAENDER, oss: true }, "NL", [klein], 0, false);
+  assert.equal(r.versand, 19.9); assert.equal(r.art, "OSS"); assert.equal(r.brutto, Math.round(119.9 * 1.21 * 100) / 100);
+  const d = gesamtRechnen({ ...LAENDER, oss: false }, "NL", [klein], 0, false);
   assert.equal(d.satz, 19); assert.equal(d.brutto, Math.round(119.9 * 1.19 * 100) / 100);
 });
 test("feste Versandkosten je Bestellung, egal wie schwer oder wie viele", () => {
-  assert.equal(gesamtRechnen(LAENDER, "AT", [{ ...klein, menge: 6 }], 0, false).versand, 19.9);
+  assert.equal(gesamtRechnen(LAENDER, "NL", [{ ...klein, menge: 6 }], 0, false).versand, 19.9);
   const s = gesamtRechnen(LAENDER, "FR", [klein, { ...gross, menge: 3 }], 0, false);
   assert.equal(s.versand, 27.9);
 });
@@ -31,4 +31,8 @@ test("Speditionsware ins Ausland nur auf Anfrage, in Deutschland normal bestellb
   const at = gesamtRechnen(LAENDER, "AT", [klein, gross], 0, false);
   assert.equal(at.anfrage.length, 1); assert.equal(at.anfrage[0], gross);
   assert.equal(gesamtRechnen(LAENDER, "CH", [klein], 0, false).anfrage.length, 0);
+});
+test("Österreich versandkostenfrei (Lenn 2026-12-01)", () => {
+  assert.equal(gesamtRechnen(LAENDER, "AT", [klein], 0, false).versand, 0);
+  assert.equal(gesamtRechnen(LAENDER, "FR", [klein], 0, false).versand, 27.9);
 });
