@@ -82,6 +82,18 @@ for _p in PRODUKTE:
     _korrigieren(_p)
 
 
+# Lenn 2026-12-01: Lieferzeit „9–10 Werktage“ → „3–10 Werktage“; Hersteller: Oxford → T&S, alles in „Terrasse & Raum“ ist Lacor
+LIEFERZEIT_NEU = {(9, 10): [3, 10]}
+for _p in PRODUKTE:
+    for _x in [_p] + list(_p.get("varianten") or []):
+        if tuple(_x.get("lieferzeit_tage") or ()) in LIEFERZEIT_NEU:
+            _x["lieferzeit_tage"] = LIEFERZEIT_NEU[tuple(_x["lieferzeit_tage"])]
+    if (_p.get("hersteller") or "").startswith("Oxford"):
+        _p["hersteller"] = "T&S Systemtechnik GmbH"
+    if _p["kategorie"] == "Terrasse & Raum":
+        _p["hersteller"] = "Lacor"
+
+
 def _nur_mit_preis(produkte):
     """Artikel ohne Preis kommen nicht in den Shop (Lenn 2026-11-19). Varianten ohne Preis fallen weg,
     Produkte ohne bepreiste Variante ganz. Die Daten bleiben in produkte.json, sobald ein Preis da ist, erscheinen sie wieder."""
