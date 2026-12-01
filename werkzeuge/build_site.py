@@ -88,8 +88,9 @@ for _p in PRODUKTE:
     for _x in [_p] + list(_p.get("varianten") or []):
         if tuple(_x.get("lieferzeit_tage") or ()) in LIEFERZEIT_NEU:
             _x["lieferzeit_tage"] = LIEFERZEIT_NEU[tuple(_x["lieferzeit_tage"])]
-    if (_p.get("hersteller") or "").startswith("Oxford"):
-        _p["hersteller"] = "T&S Systemtechnik GmbH"
+    # Lenn 2026-12-01: als Hersteller nur „T&S“ (Firmenname im Impressum bleibt T&S Systemtechnik GmbH)
+    if (_p.get("hersteller") or "").startswith(("Oxford", "T&S Systemtechnik")):
+        _p["hersteller"] = "T&S"
     if _p["kategorie"] == "Terrasse & Raum":
         _p["hersteller"] = "Lacor"
 
