@@ -138,3 +138,33 @@ test("Bestandskunden (§ 7 Abs. 3): nur mit Hinweis, nur passende Kategorie, Wid
   assert.equal((await nl.verwaltungListe(env)).bestandskunden.aktiv, 1);
   assert.equal(env.DB.roh.prepare("SELECT COUNT(*) AS n FROM gutscheine").get().n, 0);
 });
+
+test("Newsletter mit Design: HTML mit Abmeldelink, Textfassung, Bestandskunden-Hinweis", async () => {
+  const { env, post } = umgebung();
+  const html = '<!doctype html><html><body><h1>Advent</h1><p>Hallo <a href="https://domogastro.de/kochen/">Kochen</a></p><p>Sie erhalten diese E-Mail, weil Sie sich für unseren Newsletter angemeldet haben. <a href="{{ABMELDEN}}">Abmelden</a></p></body></html>';
+  await assert.rejects(nl.testSenden(env, { betreff: "Test", html: "<p>ohne Platzhalter, aber lang genug</p>" }), /ABMELDEN/);
+  await nl.testSenden(env, { betreff: "Advent", html });
+  const m = post.at(-1);
+  assert.match(m.html, /newsletter\/\?abmelden=0{32}/);
+  assert.doesNotMatch(m.html, /\{\{ABMELDEN\}\}/);
+  assert.match(m.text, /Kochen \(https:\/\/domogastro.de\/kochen\/\)/);
+  assert.equal(m.attachments.length, 0);  // kein Logo-Anhang bei eigenem HTML
+  await nl.testSenden(env, { betreff: "Advent", html, gruppe: "bestandskunden" });
+  const b = post.at(-1);
+  assert.match(b.html, /eingekauft haben.*widersprechen/);
+  assert.doesNotMatch(b.html, /für unseren Newsletter angemeldet/);
+  assert.match(b.text, /widersprechen/);
+});
+
+test("Newsletter mit Design: Versand nutzt das gespeicherte HTML mit persönlichem Abmeldelink", async () => {
+  const { env, post } = umgebung();
+  await nl.anmelden(env, { email: "a@x.de", einwilligung: true });
+  await nl.bestaetigen(env, { token: link(post[0], "bestaetigen") });
+  post.length = 0;
+  await nl.versandStarten(env, { betreff: "Advent", html: '<html><body><p>Frohe Weihnachten von Domo Gastro!</p><a href="{{ABMELDEN}}">ab</a></body></html>', sicher: true });
+  await nl.versandWeiter(env, { pause: 0 });
+  const s = env.DB.roh.prepare("SELECT abmelde_schluessel AS s FROM newsletter WHERE email = 'a@x.de'").get().s;
+  assert.equal(post.length, 1);
+  assert.ok(post[0].html.includes(`abmelden=${s}`));
+  assert.match(post[0].text, /Frohe Weihnachten/);
+});

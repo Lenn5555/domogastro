@@ -224,11 +224,39 @@ async function heuteGesendet(env) {
     .bind(jetzt().slice(0, 10)).first()).n;
 }
 
+// Newsletter mit Design (Lenn 2026-12-01): optional fertiges E-Mail-HTML. Platzhalter {{ABMELDEN}} = persönlicher Abmeldelink (Pflicht).
+// Die Textfassung (multipart) ist der eingegebene Text oder, wenn leer, der aus dem HTML gelöste Text.
+const MAX_HTML = 200000;
+export function htmlAlsText(html) {
+  return html.replace(/<(style|head|script)[\s\S]*?<\/\1>/gi, "").replace(/<a\s[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/gi, (_, h, t) => { const x = t.replace(/<[^>]+>/g, "").trim(); return x ? `${x} (${h})` : ""; })
+    .replace(/<br\s*\/?>/gi, "\n").replace(/<\/(p|div|tr|h[1-6]|li|table)>/gi, "\n").replace(/<[^>]+>/g, "")
+    .replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&rarr;/g, "→").replace(/&euro;/g, "€").replace(/&ndash;/g, "–").replace(/&mdash;/g, "—")
+    .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n))).replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16)))
+    .replace(/[ \t]+/g, " ").replace(/ *\n */g, "\n").replace(/\n{3,}/g, "\n\n").trim();
+}
 function ausgabePruefen(d) {
-  const betreff = text(d?.betreff, 150), inhalt = String(d?.text ?? "").replace(/\r\n/g, "\n").replace(/[\u0000-\u0008\u000B-\u001F\u007F]/g, "").trim().slice(0, 15000);
+  const betreff = text(d?.betreff, 150);
+  const html = String(d?.html ?? "").trim();
+  if (html.length > MAX_HTML) throw new Fehler("Das HTML ist zu groß (höchstens 200 KB). Bilder bitte als Link einbinden, nicht eingebettet.");
+  if (html && !html.includes("{{ABMELDEN}}")) throw new Fehler("Im HTML fehlt der Platzhalter {{ABMELDEN}} für den persönlichen Abmeldelink.");
+  let inhalt = String(d?.text ?? "").replace(/\r\n/g, "\n").replace(/[\u0000-\u0008\u000B-\u001F\u007F]/g, "").trim().slice(0, 15000);
+  if (html && inhalt.length < 20) inhalt = htmlAlsText(html.replace(/\{\{ABMELDEN\}\}/g, "")).replace(/[\u0000-\u0008\u000B-\u001F\u007F]/g, "").slice(0, 15000);
   if (betreff.length < 3) throw new Fehler("Bitte einen Betreff eingeben.");
   if (inhalt.length < 20) throw new Fehler("Bitte den Text des Newsletters eingeben.");
-  return { betreff, inhalt };
+  return { betreff, inhalt, html };
+}
+const escHtml = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const NL_SATZ = /Sie erhalten diese E-Mail, weil Sie sich für unseren Newsletter angemeldet haben\.?/;
+// Gestaltete Fassung: Abmeldelink einsetzen; für Bestandskunden den Anmelde-Satz durch den Widerspruchshinweis (§ 7 Abs. 3 Nr. 4 UWG) ersetzen
+export function newsletterHtml(env, html, s, gruppe = "newsletter") {
+  let h = html.replace(/\{\{ABMELDEN\}\}/g, escHtml(abmeldeLink(env, s)));
+  if (gruppe === "bestandskunden") {
+    const link = abmeldeLink(env, s);
+    const hinweis = `Sie erhalten diese E-Mail, weil Sie bei Domo Gastro (T&amp;S Systemtechnik GmbH) eingekauft haben, mit Angeboten zu ähnlichen Produkten. Sie können der Verwendung Ihrer E-Mail-Adresse für Werbung jederzeit widersprechen, ohne dass Ihnen andere als die Übermittlungskosten nach den Basistarifen entstehen: mit einem Klick unter <a href="${escHtml(link)}" style="color:inherit">${escHtml(link)}</a> oder per E-Mail an ${escHtml(env.BESTELL_EMAIL)}.`;
+    h = NL_SATZ.test(h) ? h.replace(NL_SATZ, hinweis)
+      : h.replace(/<\/body>/i, `<p style="font:12px/1.5 Arial,sans-serif;color:#5A6B80;max-width:600px;margin:12px auto;padding:0 12px">${hinweis}</p></body>`);
+  }
+  return h;
 }
 export const newsletterMail = (env, inhalt, s, gruppe = "newsletter") => gruppe === "bestandskunden"
   ? `${inhalt}\n\n—\nSie erhalten diese E-Mail, weil Sie bei Domo Gastro (T&S Systemtechnik GmbH) eingekauft haben, mit Angeboten zu ähnlichen Produkten. Sie können der Verwendung Ihrer E-Mail-Adresse für Werbung jederzeit widersprechen, ohne dass Ihnen andere als die Übermittlungskosten nach den Basistarifen entstehen: mit einem Klick unter ${abmeldeLink(env, s)} oder per E-Mail an ${env.BESTELL_EMAIL}.`
@@ -236,10 +264,10 @@ export const newsletterMail = (env, inhalt, s, gruppe = "newsletter") => gruppe 
 const GRUPPEN = ["newsletter", "bestandskunden"];
 
 export async function testSenden(env, d) {
-  const { betreff, inhalt } = ausgabePruefen(d);
+  const { betreff, inhalt, html } = ausgabePruefen(d);
   const s = "0".repeat(32);  // Testlink, meldet niemanden ab
   const gruppe = GRUPPEN.includes(d?.gruppe) ? d.gruppe : "newsletter";
-  const ok = await senden(env, env.BESTELL_EMAIL, `[TEST${gruppe === "bestandskunden" ? ", Bestandskunden" : ""}] ${betreff}`, newsletterMail(env, inhalt, s, gruppe), { kopf: kopf(env, s) });
+  const ok = await senden(env, env.BESTELL_EMAIL, `[TEST${gruppe === "bestandskunden" ? ", Bestandskunden" : ""}] ${betreff}`, newsletterMail(env, inhalt, s, gruppe), { kopf: kopf(env, s), ...(html ? { html: newsletterHtml(env, html, s, gruppe) } : {}) });
   if (!ok) throw new Fehler("Die Testmail konnte nicht verschickt werden (Resend).", 502);
   return { ok: true, an: env.BESTELL_EMAIL };
 }
@@ -248,13 +276,14 @@ export async function testSenden(env, d) {
 // (Werbung nur für ähnliche Produkte!), ohne Gesperrte und ohne Newsletter-Abonnenten (die bekommen den Newsletter ohnehin).
 export async function versandStarten(env, d) {
   if (d?.sicher !== true) throw new Fehler("Bitte den Versand bestätigen.");
-  const { betreff, inhalt } = ausgabePruefen(d);
+  const { betreff, inhalt, html } = ausgabePruefen(d);
   const gruppe = GRUPPEN.includes(d.gruppe) ? d.gruppe : "newsletter";
   const kategorien = Array.isArray(d.kategorien) ? d.kategorien.map((x) => text(x, 80)).filter(Boolean) : [];
   if (gruppe === "bestandskunden" && !kategorien.length) throw new Fehler("Bitte die Kategorie(n) wählen, zu denen der Newsletter Angebote macht. Bestandskunden dürfen nur Angebote zu ähnlichen Produkten bekommen.");
   if (await env.DB.prepare("SELECT id FROM newsletter_ausgaben WHERE status = 'laeuft'").first()) throw new Fehler("Es läuft schon ein Newsletter-Versand. Bitte warten oder ihn abbrechen.", 409);
   const id = (await env.DB.prepare("INSERT INTO newsletter_ausgaben (betreff, text, status, gestartet) VALUES (?, ?, 'laeuft', ?)").bind(betreff, inhalt, jetzt()).run()).meta.last_row_id;
   await env.DB.prepare("INSERT INTO newsletter_ausgabe_gruppe (ausgabe_id, gruppe, kategorien) VALUES (?, ?, ?)").bind(id, gruppe, JSON.stringify(kategorien)).run();
+  if (html) await env.DB.prepare("INSERT INTO newsletter_ausgabe_html (ausgabe_id, html) VALUES (?, ?)").bind(id, html).run();
   let n = 0;
   if (gruppe === "newsletter") {
     n = (await env.DB.prepare("INSERT INTO newsletter_versand (ausgabe_id, email) SELECT ?, email FROM newsletter WHERE status = 'bestaetigt'").bind(id).run()).meta.changes;
@@ -289,6 +318,7 @@ export async function versandWeiter(env, { proLauf = 25, pause = 150 } = {}) {
   let gesendet = 0;
   if (frei > 0) {
     const gruppe = (await env.DB.prepare("SELECT gruppe FROM newsletter_ausgabe_gruppe WHERE ausgabe_id = ?").bind(a.id).first())?.gruppe || "newsletter";
+    const html = (await env.DB.prepare("SELECT html FROM newsletter_ausgabe_html WHERE ausgabe_id = ?").bind(a.id).first())?.html || "";
     const sql = gruppe === "bestandskunden"
       ? `SELECT v.email, CASE WHEN b.gesperrt = '' THEN 'bestaetigt' ELSE 'gesperrt' END AS status, b.schluessel AS abmelde_schluessel
            FROM newsletter_versand v LEFT JOIN bestandskunden b ON b.email = v.email WHERE v.ausgabe_id = ? AND v.gesendet = '' LIMIT ?`
@@ -301,7 +331,7 @@ export async function versandWeiter(env, { proLauf = 25, pause = 150 } = {}) {
       if (x.status !== "bestaetigt") { await markieren("uebersprungen"); continue; }
       let status = 0;
       const ok = await senden(env, x.email, a.betreff, newsletterMail(env, a.text, x.abmelde_schluessel, gruppe),
-        { kopf: kopf(env, x.abmelde_schluessel), abruf: (u, o) => fetch(u, o).then((res) => { status = res.status; return res; }) });
+        { kopf: kopf(env, x.abmelde_schluessel), ...(html ? { html: newsletterHtml(env, html, x.abmelde_schluessel, gruppe) } : {}), abruf: (u, o) => fetch(u, o).then((res) => { status = res.status; return res; }) });
       if (!ok && (status === 0 || status === 429 || status >= 500)) break;
       await markieren(ok ? "ok" : "fehler");
       gesendet++;

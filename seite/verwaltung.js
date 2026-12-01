@@ -241,7 +241,9 @@
         <div id="v-nl-kat" class="klein" hidden><p>Kategorien, zu denen dieser Newsletter Angebote macht. Er geht nur an Kunden, die in einer davon gekauft haben (Abonnenten ausgenommen, die bekommen den normalen Newsletter):</p>
         ${Object.keys(bk.kategorien).length ? Object.entries(bk.kategorien).map(([k, z]) => `<label class="check"><input type="checkbox" name="kat" value="${esc(k)}"> ${esc(k)} (${z})</label>`).join("") : "<p>Noch keine Bestandskunden.</p>"}</div></fieldset>
         <label>Betreff <input type="text" name="betreff" maxlength="150" required></label>
-        <label>Text (Links einfach als https://… einfügen) <textarea name="text" rows="14" required></textarea></label>
+        <label>Text (Links einfach als https://… einfügen). Bei gestaltetem Newsletter: Textfassung für Mailprogramme ohne HTML, darf leer bleiben (wird dann aus dem HTML erzeugt). <textarea name="text" rows="10"></textarea></label>
+        <label>Gestalteter Newsletter (HTML, optional): einfügen oder Datei wählen. Muss {{ABMELDEN}} für den Abmeldelink enthalten. <textarea name="html" rows="4" spellcheck="false" placeholder="<!doctype html>…"></textarea></label>
+        <p><input type="file" id="v-nl-datei" accept=".html,.htm,text/html"> <span class="klein" id="v-nl-html-info"></span></p>
         <p><button class="btn sec" type="button" id="v-nl-test">Testmail senden</button> <button class="btn pri" type="button" id="v-nl-los">Jetzt verschicken</button></p>
         <p class="klein" id="v-nl-meldung" role="status"></p></form>
         <h3 style="font-size:15px;margin:14px 0 6px">Bisherige Newsletter</h3>${ausg}</div>`);
@@ -254,11 +256,21 @@
       document.body.appendChild(l); l.click(); l.remove(); setTimeout(() => URL.revokeObjectURL(url), 1000);
     });
     const form = document.getElementById("v-nl-form"), meld = document.getElementById("v-nl-meldung");
-    try { const e = JSON.parse(localStorage.getItem("dg-nl-entwurf") || "null"); if (e) { form.betreff.value = e.betreff || ""; form.text.value = e.text || ""; } } catch {}
-    form.addEventListener("input", () => { try { localStorage.setItem("dg-nl-entwurf", JSON.stringify({ betreff: form.betreff.value, text: form.text.value })); } catch {} });
+    const htmlInfo = () => { const h = form.html.value.trim(); document.getElementById("v-nl-html-info").textContent = h ? `HTML geladen (${Math.round(h.length / 1024)} KB)${h.includes("{{ABMELDEN}}") ? "" : " – {{ABMELDEN}} fehlt!"}` : ""; };
+    const merken = () => { try { localStorage.setItem("dg-nl-entwurf", JSON.stringify({ betreff: form.betreff.value, text: form.text.value, html: form.html.value })); } catch {} };
+    try { const e = JSON.parse(localStorage.getItem("dg-nl-entwurf") || "null"); if (e) { form.betreff.value = e.betreff || ""; form.text.value = e.text || ""; form.html.value = e.html || ""; } } catch {}
+    htmlInfo();
+    form.addEventListener("input", () => { merken(); htmlInfo(); });
+    document.getElementById("v-nl-datei").addEventListener("change", async (ev) => {
+      const f = ev.target.files[0]; if (!f) return;
+      form.html.value = await f.text();
+      const t = form.html.value.match(/<title>([^<]*)<\/title>/i);
+      if (t && !form.betreff.value) form.betreff.value = t[1].trim();
+      merken(); htmlInfo();
+    });
     const gruppe = () => form.querySelector("input[name=gruppe]:checked").value;
     form.querySelectorAll("input[name=gruppe]").forEach((r) => r.addEventListener("change", () => { document.getElementById("v-nl-kat").hidden = gruppe() !== "bestandskunden"; }));
-    const daten = () => ({ betreff: form.betreff.value.trim(), text: form.text.value, gruppe: gruppe(),
+    const daten = () => ({ betreff: form.betreff.value.trim(), text: form.text.value, html: form.html.value, gruppe: gruppe(),
       kategorien: [...form.querySelectorAll("input[name=kat]:checked")].map((x) => x.value) });
     document.getElementById("v-nl-test").addEventListener("click", async (ev) => {
       ev.target.disabled = true;

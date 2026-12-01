@@ -87,6 +87,8 @@ CREATE TABLE IF NOT EXISTS newsletter_ausgaben (
   status TEXT NOT NULL,          -- laeuft, fertig, abgebrochen
   empfaenger INTEGER NOT NULL DEFAULT 0, gestartet TEXT NOT NULL, fertig TEXT NOT NULL DEFAULT ''
 );
+-- Newsletter mit Design (Lenn 2026-12-01): gestaltetes HTML je Ausgabe (optional; {{ABMELDEN}} wird je Empfänger ersetzt)
+CREATE TABLE IF NOT EXISTS newsletter_ausgabe_html (ausgabe_id INTEGER PRIMARY KEY, html TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS newsletter_versand (
   ausgabe_id INTEGER NOT NULL, email TEXT NOT NULL, gesendet TEXT NOT NULL DEFAULT '', ergebnis TEXT NOT NULL DEFAULT '',
   PRIMARY KEY (ausgabe_id, email)
