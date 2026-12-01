@@ -348,7 +348,7 @@ def stellfuesse():
 <div class="bf-text">
 <p>Gerätefüße gibt es bei uns in einem eigenen Shop: <b>beinundfuss.de</b>. Dort finden Sie Stellfüße, Einschlagfüße, Maschinenfüße und Edelstahl-Stellbeine für Gastro-Geräte, Kühlmöbel, Arbeitstische und Maschinen.</p>
 <ul class="merkmale"><li>Stellfüße mit Gewinde, höhenverstellbar, aus Edelstahl oder verzinktem Stahl</li><li>Einschlagfüße und Rohrstopfen für Rund- und Vierkantrohre</li><li>Ein Berater findet den passenden Fuß nach Gewinde, Last und Boden</li><li>Feste Nettopreise, direkt bestellen</li></ul>
-<p class="klein">Beinundfuß verkauft an Gewerbekunden und ist wie Domo Gastro ein Shop der T&amp;S Systemtechnik GmbH.</p>
+<p class="klein">Beinundfuß ist wie Domo Gastro ein Shop der T&amp;S Systemtechnik GmbH.</p>
 <a class="btn pri" href="https://beinundfuss.de/" target="_blank" rel="noopener">Zu beinundfuss.de</a></div></div></div>"""
 
 
@@ -663,7 +663,7 @@ def fuesse_hinweis(versteckt=False, id_=""):
     return (f'<div class="bf-hinweis"{attr} data-bf-hinweis>'
             f'<img src="{u("/bilder/stellfuesse-drei.webp")}" alt="" loading="lazy">'
             f'<p><b>Passende Stellfüße oder Einschlagfüße?</b> Höhenverstellbare Füße und Einschlagfüße für Möbel und Geräte gibt es in unserem '
-            f'Spezialshop <a href="https://beinundfuss.de/" target="_blank" rel="noopener">beinundfuss.de</a> (für Gewerbekunden).</p>'
+            f'Spezialshop <a href="https://beinundfuss.de/" target="_blank" rel="noopener">beinundfuss.de</a>.</p>'
             f'<button type="button" class="bf-zu" aria-label="Hinweis ausblenden">×</button></div>')
 
 
