@@ -418,6 +418,21 @@
     }
     sek.hidden = !wahl.length;
     $(".leiste", sek).innerHTML = wahl.map(karteHtml).join("");
+    // Stellfüße-Hinweis, wenn ein Möbel oder Standgerät im Korb liegt (Index-Feld „f“)
+    var bf = $("#korb-fuesse");
+    if (bf) bf.hidden = fuesseWeg() || !ix.produkte.some(function (p) { return p.f && imKorb[p.s]; });
+  }
+  // Stellfüße-Hinweis wegklicken: gilt bis zum Schließen des Browsers (sessionStorage, nur Bedienkomfort)
+  function fuesseWeg() { try { return sessionStorage.getItem("dg-bf-weg") === "1"; } catch (e) { return false; } }
+  function fuesseHinweis() {
+    $$("[data-bf-hinweis]").forEach(function (h) {
+      if (fuesseWeg()) h.hidden = true;
+      var b = $(".bf-zu", h);
+      if (b) b.addEventListener("click", function () {
+        try { sessionStorage.setItem("dg-bf-weg", "1"); } catch (e) {}
+        $$("[data-bf-hinweis]").forEach(function (x) { x.hidden = true; });
+      });
+    });
   }
 
   /* ---------- Suche ---------- */
@@ -484,7 +499,7 @@
           OSS: "Mit der Umsatzsteuer des Lieferlandes (" + st + " %)." }[r.art] || "";
         sum.innerHTML = "<div><span>Warenwert " + (g || r.satz === 0 ? "netto" : "inkl. MwSt.") + "</span><b>" + eur(r2(r.warenwert * faktor)) + "</b></div>" +
           (gutschein ? "<div><span>Gutschein " + esc(gutschein.code) + " (" + gutschein.prozent + " %)</span><b>−" + eur(r2(r.rabatt * faktor)) + "</b></div>" : "") +
-          "<div><span>" + versandText + (r.zuschlag ? " (Frachtzuschlag Skyrainbow)" : "") + "</span><b>" + (r.versand ? eur(r2(r.versand * faktor)) : "kostenlos") + "</b></div>" +
+          "<div><span>" + versandText + (r.zuschlag ? " (inkl. Frachtzuschlag)" : "") + "</span><b>" + (r.versand ? eur(r2(r.versand * faktor)) : "kostenlos") + "</b></div>" +
           (r.satz === 0 ? "<div><span>Umsatzsteuer</span><b>0,00 €</b></div>" :
             g ? "<div><span>zzgl. " + st + " % MwSt.</span><b>" + eur(r.mwst) + "</b></div>" : "<div><span>darin " + st + " % MwSt.</span><b>" + eur(r.mwst) + "</b></div>") +
           '<div class="gesamt"><span>Gesamtbetrag</span><span>' + eur(r.brutto) + "</span></div>" +
@@ -1070,5 +1085,5 @@
   if (!einwilligung()) banner(false);
   else { googleLaden(); if (partnerAusLink && einwilligung().partner === undefined) banner(true); else partnerMerken(); }
   besuchZaehlen();
-  produktseite(); startseiteAuswahl(); kategorieseite(); suchseite(); kasse(); bestellseite(); widerrufseite(); kontoseite(); berater(); newsletter();
+  fuesseHinweis(); produktseite(); startseiteAuswahl(); kategorieseite(); suchseite(); kasse(); bestellseite(); widerrufseite(); kontoseite(); berater(); newsletter();
 })();

@@ -1,0 +1,20 @@
+{
+ "_hinweis": "Markenleiste „Unsere Marken“ auf der Startseite und Markenseiten /marke/<slug>/ (Lenn 2026-12-01). Reihenfolge = Reihenfolge in der Leiste. land: de, fr, es, cn (Flaggen in build_site.py). logo: Pfad unter seite/ (leer = Schriftzug). hersteller = Wert im Feld hersteller der Produkte.",
+ "marken": [
+  {"hersteller": "T&S", "name": "T&S", "slug": "ts", "land": "de", "land_name": "Deutschland", "logo": "",
+   "kurz": "Abzugshauben, Edelstahlmöbel und Kühltechnik aus Pfungstadt.",
+   "lang": ["T&S ist unsere eigene Marke aus Pfungstadt in Südhessen. Unter T&S führen wir Ausstattung für die Profiküche, die wir selbst auswählen und betreuen.", "Das Sortiment reicht von Abzugshauben, teils in Südhessen gefertigt, über Arbeitstische, Regale, Schränke und Spültische aus Edelstahl bis zu Kühltischen, Saladetten, Kühlvitrinen, Tellerstaplern, Wärmebrücken und Armaturen.", "Bei Fragen zu Maßen, Anschlüssen oder Zubehör beraten wir Sie direkt, denn hinter T&S stehen wir selbst."]},
+  {"hersteller": "Casselin", "name": "Casselin", "slug": "casselin", "land": "fr", "land_name": "Frankreich", "logo": "",
+   "kurz": "Französische Gastro-Geräte: Kochlinien, Snack, Buffet und Kühlen.",
+   "lang": ["Casselin ist eine französische Marke für Gastronomietechnik. Das Programm deckt fast die ganze Profiküche ab und eignet sich für Restaurants, Imbisse, Cafés und Catering genauso wie für ambitionierte Köche zu Hause.", "Bei uns finden Sie von Casselin die Kochlinien 600 und 700, Herde, Fritteusen, Grillplatten und Snackgeräte, Geräte für Ausgabe und Buffet, Wärmelampen, Kühltische, Saladetten und Kühlvitrinen sowie Geschirrspüler und Vorbereitungsgeräte."]},
+  {"hersteller": "Lacor", "name": "Lacor", "slug": "lacor", "land": "es", "land_name": "Spanien", "logo": "",
+   "kurz": "Küchengeräte, Mixer und Barzubehör aus Spanien.",
+   "lang": ["Lacor ist ein spanischer Hersteller von Küchengeräten und Ausstattung für Gastronomie und Haushalt.", "Bei uns führen wir von Lacor vor allem Mixer und Rührmaschinen, Küchenhelfer und Kleingeräte, Geräte für Bar und Eis, Kaffee und Heißgetränke, Warmhalteplatten und Bain Marie sowie Heizstrahler für Terrasse und Raum."]},
+  {"hersteller": "Mediclinics", "name": "Mediclinics", "slug": "mediclinics", "land": "es", "land_name": "Spanien", "logo": "",
+   "kurz": "Händetrockner, Spender und Waschraum-Ausstattung aus Spanien.",
+   "lang": ["Mediclinics ist ein spanischer Hersteller für Waschraum- und Hygieneausstattung.", "Für Gästetoiletten, Personalräume und Küchen führen wir von Mediclinics Händetrockner, Seifen- und Papierspender, Abfallbehälter und weiteres Zubehör für den Waschraum."]},
+  {"hersteller": "Keenon", "name": "Keenon", "slug": "keenon", "land": "cn", "land_name": "China", "logo": "",
+   "kurz": "Serviceroboter für Restaurant, Hotel und Lieferung.",
+   "lang": ["Keenon Robotics ist ein Hersteller von Servicerobotern aus China. Die Roboter fahren selbstständig durch Gastraum, Flur und Küche.", "Wir führen von Keenon Servierroboter, die Speisen und Geschirr zu den Tischen bringen, sowie Liefer-, Hotel- und Transportroboter. Gern beraten wir Sie, welches Modell zu Ihren Räumen passt."]}
+ ]
+}

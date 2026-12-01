@@ -12,7 +12,7 @@ import json
 import os
 import re
 import shutil
-from collections import defaultdict
+from collections import Counter, defaultdict
 from datetime import date, datetime, timezone
 from pathlib import Path
 
@@ -484,13 +484,87 @@ verschieben und drehen. Am Ende legen Sie alles mit einem Klick in den Warenkorb
 </div></div></div><script src="{uv('/planer.js')}" defer></script>"""
 
 
-def karte(p):
+def karte(p, filter_feld="unterkategorie"):
     b = p["bilder"][0] if p["bilder"] else ""
     pr = ab_preis(p)
-    return (f'<a class="p" href="{u("/produkt/" + p["slug"] + "/")}" data-unter="{e(p["unterkategorie"])}" data-name="{e(p["name"])}" data-preis="{pr or ""}">'
+    return (f'<a class="p" href="{u("/produkt/" + p["slug"] + "/")}" data-unter="{e(p[filter_feld])}" data-name="{e(p["name"])}" data-preis="{pr or ""}">'
             f'<div class="ph">{f"<img src={chr(34)}{e(b)}{chr(34)} alt={chr(34)}{chr(34)} loading=lazy>" if b else ""}</div>'
             f'<p class="n">{e(p["name"])}</p><span class="t">{e(p["hersteller"] or "")}{" · " + str(len(p["varianten"])) + " Breiten" if p["varianten"] else ""}{" · <b class=aus>ausverkauft</b>" if p.get("ausverkauft") else ""}</span>'
             f'{preis_html(pr, bool(p["varianten"]) and len(set(preise(p))) > 1, sku=p["sku"])}</a>')
+
+
+# „Unsere Marken“ (Lenn 2026-12-01): Leiste auf der Startseite + Markenseite /marke/<slug>/ mit allen Produkten der Marke
+MARKEN = json.loads((ROOT / "daten/marken.json").read_text(encoding="utf-8"))["marken"]
+MARKE_VON = {m["hersteller"]: m for m in MARKEN}
+
+
+def _stern(cx, cy, r, winkel=-90.0):
+    import math
+    pkt = []
+    for i in range(10):
+        rr = r if i % 2 == 0 else r * 0.382
+        w = math.radians(winkel + i * 36)
+        pkt.append(f"{cx + rr * math.cos(w):.2f},{cy + rr * math.sin(w):.2f}")
+    return f'<polygon points="{" ".join(pkt)}" fill="#FFDE00"/>'
+
+
+def flagge(land, titel=""):
+    """Landesflagge als SVG (ohne fremde Dateien). Spanien ohne Wappen (Handelsflagge)."""
+    import math
+    t = f"<title>{e(titel)}</title>" if titel else ""
+    if land == "de":
+        inhalt = '<rect width="5" height="1" fill="#000"/><rect y="1" width="5" height="1" fill="#DD0000"/><rect y="2" width="5" height="1" fill="#FFCE00"/>'
+        return f'<svg class="flagge" viewBox="0 0 5 3" role="img" aria-label="{e(titel)}">{t}{inhalt}</svg>'
+    if land == "fr":
+        inhalt = '<rect width="1" height="2" fill="#002395"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#ED2939"/>'
+        return f'<svg class="flagge" viewBox="0 0 3 2" role="img" aria-label="{e(titel)}">{t}{inhalt}</svg>'
+    if land == "es":
+        inhalt = '<rect width="3" height="2" fill="#AA151B"/><rect y="0.5" width="3" height="1" fill="#F1BF00"/>'
+        return f'<svg class="flagge" viewBox="0 0 3 2" role="img" aria-label="{e(titel)}">{t}{inhalt}</svg>'
+    if land == "cn":
+        inhalt = '<rect width="30" height="20" fill="#EE1C25"/>' + _stern(5, 5, 3)
+        for x, y in [(10, 2), (12, 4), (12, 7), (10, 9)]:  # kleine Sterne zeigen mit einer Spitze zum großen Stern
+            inhalt += _stern(x, y, 1, math.degrees(math.atan2(5 - y, 5 - x)))
+        return f'<svg class="flagge" viewBox="0 0 30 20" role="img" aria-label="{e(titel)}">{t}{inhalt}</svg>'
+    return ""
+
+
+def marken_logo(m):
+    if m.get("logo"):
+        return f'<img class="logo-bild" src="{u("/" + m["logo"])}" alt="{e(m["name"])}" loading="lazy">'
+    return f'<span class="schriftzug">{e(m["name"])}</span>'
+
+
+def markenleiste():
+    karten = "".join(
+        f'<a class="marke-karte" href="{u("/marke/" + m["slug"] + "/")}">{flagge(m["land"], m["land_name"])}'
+        f'<span class="logo">{marken_logo(m)}</span><span class="kurz">{e(m["kurz"])}</span><span class="mehr">Zur Marke →</span></a>'
+        for m in MARKEN)
+    # zweimal hintereinander, damit das Band ohne Sprung durchläuft; die Kopie ist für Screenreader und Tastatur unsichtbar
+    kopie = karten.replace('<a class="marke-karte"', '<a class="marke-karte" tabindex="-1" aria-hidden="true"')
+    return (f'<section class="marken g" id="marken" aria-labelledby="marken-titel"><div class="in"><div class="sh"><h2 id="marken-titel">Unsere Marken</h2></div></div>'
+            f'<div class="band"><div class="spur">{karten}{kopie}</div></div></section>')
+
+
+def markenseite(m, produkte):
+    alle = sorted(produkte, key=lambda p: (KAT_REIHE.index(p["kategorie"]) if p["kategorie"] in KAT_REIHE else 99, p["unterkategorie"], p["name"]))
+    kats = Counter(p["kategorie"] for p in alle)
+    chips = '<button type="button" data-unter="" aria-pressed="true">Alle</button>' + "".join(
+        f'<button type="button" data-unter="{e(k)}">{e(k)} ({n})</button>' for k, n in sorted(kats.items(), key=lambda x: -x[1]))
+    lang = "".join(f"<p>{e(z)}</p>" for z in m["lang"])
+    inhalt = f"""<div class="seite g"><div class="in">
+<nav class="pfad"><a href="{u('/')}">Start</a> › <a href="{u('/#marken')}">Unsere Marken</a> › {e(m['name'])}</nav>
+<div class="marke-kopf">{flagge(m['land'], m['land_name'])}<div>{f"<span class=logo>{marken_logo(m)}</span>" if m.get("logo") else ""}<h1 class="titel">{e(m['name'])}</h1><p class="klein">Herkunft: {e(m['land_name'])}</p></div></div>
+<div class="marke-text">{lang}</div>
+<div class="werkzeug"><div class="chips">{chips}</div>
+<label style="display:flex;gap:8px;align-items:center;margin-left:auto">Sortieren <select id="sortierung"><option value="name">Name</option><option value="preis-auf">Preis aufsteigend</option><option value="preis-ab">Preis absteigend</option></select></label></div>
+<div class="raster" data-filter>{''.join(karte(p, "kategorie") for p in alle)}</div></div></div>"""
+    return seite(f"{m['name']} | Unsere Marken | Domo Gastro", inhalt, f"/marke/{m['slug']}/", f"{m['name']}: {m['kurz']} Alle Produkte bei Domo Gastro.")
+
+
+def marke_link(hersteller):
+    m = MARKE_VON.get(hersteller or "")
+    return f'<a href="{u("/marke/" + m["slug"] + "/")}">{e(hersteller)}</a>' if m else e(hersteller or "")
 
 
 # „Das könnte Ihnen auch gefallen“ (Lenn 2026-12-01): zuerst Passendes (Zubehör, Ersatzteile, Ergänzungen), dann Ähnliches.
@@ -573,11 +647,32 @@ def empfehlungen_berechnen(produkte, anzahl=8):
 EMPFEHLUNG, PRODUKT_VON = {}, {}
 
 
+# Hinweis auf Stellfüße/Einschlagfüße bei beinundfuss.de (Lenn 2026-12-01): bei Möbeln und Standgeräten, wegklickbar, auch im Warenkorb
+FUESSE_UK = {"Kühlschränke", "Tiefkühlschränke", "Kühltische & Saladetten", "Bar- & Weinkühlschränke", "Kühlvitrinen & Kühltheken", "Schnellkühler",
+             "Arbeitsschränke", "Arbeitstische", "Regale & Untergestelle", "Theken", "Spültische & Spülbecken", "Handwaschbecken",
+             "Geschirr- & Gläserspüler", "Kochlinie 600", "Kochlinie 700", "Kessel, Pastakocher & Kippbratpfannen", "Wärmeschränke & Wärmeregale"}
+_NICHT_FUESSE = re.compile(r"wand|aufsatz|ersatz|dichtung|rollen|radsatz|räder|griff|einlegeboden|rost|abdeckung|deckel|korb|filter", re.I)
+
+
+def braucht_fuesse(p):
+    return p["unterkategorie"] in FUESSE_UK and not _NICHT_FUESSE.search(p["name"])
+
+
+def fuesse_hinweis(versteckt=False, id_=""):
+    attr = (f' id="{id_}"' if id_ else "") + (" hidden" if versteckt else "")
+    return (f'<div class="bf-hinweis"{attr} data-bf-hinweis>'
+            f'<img src="{u("/bilder/stellfuesse-drei.webp")}" alt="" loading="lazy">'
+            f'<p><b>Passende Stellfüße oder Einschlagfüße?</b> Höhenverstellbare Füße und Einschlagfüße für Möbel und Geräte gibt es in unserem '
+            f'Spezialshop <a href="https://beinundfuss.de/" target="_blank" rel="noopener">beinundfuss.de</a> (für Gewerbekunden).</p>'
+            f'<button type="button" class="bf-zu" aria-label="Hinweis ausblenden">×</button></div>')
+
+
 def empfehlung_html(p):
     liste = [PRODUKT_VON[s] for s in EMPFEHLUNG.get(p["slug"], []) if s in PRODUKT_VON]
+    hinweis = fuesse_hinweis() if braucht_fuesse(p) else ""
     if not liste:
-        return ""
-    return (f'<section class="empfehlung"><h2 class="titel" style="font-size:28px">Das könnte Ihnen auch gefallen</h2>'
+        return f'<section class="empfehlung">{hinweis}</section>' if hinweis else ""
+    return (f'<section class="empfehlung"><h2 class="titel" style="font-size:28px">Das könnte Ihnen auch gefallen</h2>{hinweis}'
             f'<div class="leiste">{"".join(karte(q) for q in liste)}</div></section>')
 
 
@@ -602,7 +697,7 @@ def produktseite(p):
     bilder = p["bilder"] or [""]
     daumen = "".join(f'<button type="button" data-bild="{e(b)}" aria-pressed="{str(i == 0).lower()}" aria-label="Bild {i + 1}"><img src="{e(b)}" alt="" loading="lazy"></button>'
                      for i, b in enumerate(bilder) if b) if len(bilder) > 1 else ""
-    daten = [("Artikelnummer", f'<span class="sku">{e(sku)}</span>'), ("Hersteller", e(p["hersteller"] or "")),
+    daten = [("Artikelnummer", f'<span class="sku">{e(sku)}</span>'), ("Hersteller", marke_link(p["hersteller"])),
              ("Maße", f'<span class="masse">{e(m)}</span>'), ("Kategorie", e(f'{p["kategorie"]} › {p["unterkategorie"]}'))]
     if p.get("energie"):
         en = p["energie"]
@@ -624,7 +719,7 @@ def produktseite(p):
 <nav class="pfad" aria-label="Pfad"><a href="{u('/')}">Start</a> › <a href="{u('/' + slug(p['kategorie']) + '/')}">{e(p['kategorie'])}</a> › <a href="{u('/' + slug(p['kategorie']) + '/#' + p['unterkategorie'])}">{e(p['unterkategorie'])}</a></nav>
 <article class="produkt" data-slug="{e(p['slug'])}">
 <div class="bilder"><div class="gross">{f'<img src="{e(bilder[0])}" alt="{e(p["name"])}">' if bilder[0] else ''}</div><div class="daumen">{daumen}</div></div>
-<div class="info"><h1>{e(p['name'])}</h1><p class="marke">{e(p['hersteller'] or '')}</p>
+<div class="info"><h1>{e(p['name'])}</h1><p class="marke">{marke_link(p['hersteller'])}</p>
 {wahl}{preis}
 <div class="status-zeile"><span class="lieferzeit">{e(lz)}</span></div>
 {kauf}{hinweis}
@@ -673,6 +768,7 @@ def startseite(nach_kat):
 </div></div>
 <div class="leiste g"><div class="in"><span>Für Restaurants</span><span>Für Hotels</span><span>Für Cafés</span><span>Für Imbisse</span><span>Für Catering</span><span>Für Zuhause</span></div></div>
 <section class="g" id="auswahl"><div class="in"><div class="sh"><h2>Ausgewählte Produkte</h2></div><div class="raster">{''.join(karte(p) for p in ausgewaehlt[:10])}</div></div></section>
+{markenleiste()}
 <section class="cats g" id="bereiche"><div class="in"><div class="sh"><h2>Nach Bereich einkaufen</h2></div><div class="cg">{kacheln}</div></div></section>
 <div class="ben g"><div class="in">
 <div><svg viewBox="0 0 34 34" fill="none" stroke="#22C3E6" stroke-width="2" aria-hidden="true"><rect x="6" y="9" width="22" height="18" rx="2"/><path d="M6 14h22M12 9V6h10v3"/></svg><span>Profi-Qualität für Küche und Gastronomie</span></div>
@@ -745,7 +841,7 @@ def warenkorb():
 <button class="btn pri" type="submit">Zahlungspflichtig bestellen</button>
 <p class="status" role="status"></p></form></div>
 <aside id="summe" class="summe" hidden></aside></div>
-<section class="empfehlung" id="korb-empfehlung" hidden><h2 class="titel" style="font-size:28px">Das könnte Ihnen auch gefallen</h2><div class="leiste"></div></section></div></div>"""
+{fuesse_hinweis(True, "korb-fuesse")}<section class="empfehlung" id="korb-empfehlung" hidden><h2 class="titel" style="font-size:28px">Das könnte Ihnen auch gefallen</h2><div class="leiste"></div></section></div></div>"""
 
 
 def konto():
@@ -866,6 +962,8 @@ def main():
     (OUT / "index.html").write_text(startseite(nach_kat), encoding="utf-8")
     for k in kategorien():
         schreib(f"/{slug(k)}/", kategorieseite(k, nach_kat[k]))
+    for m in MARKEN:
+        schreib(f"/marke/{m['slug']}/", markenseite(m, [p for p in PRODUKTE if p["hersteller"] == m["hersteller"]]))
     EMPFEHLUNG.update(empfehlungen_berechnen(PRODUKTE))
     PRODUKT_VON.update({p["slug"]: p for p in PRODUKTE})
     for p in PRODUKTE:
@@ -907,7 +1005,7 @@ def main():
             artikel[p["sku"]] = {"n": p["name"], "p": None if p.get("ausverkauft") else p.get("preis_netto"), "s": p["slug"], "b": b,
                                  "l": lieferzeit(p.get("lieferzeit_tage")).replace("Lieferzeit ", ""), **versandangaben(p)}
         liste.append({"s": p["slug"], "n": p["name"], "k": p["kategorie"], "u": p["unterkategorie"], "h": p["hersteller"], "p": ab_preis(p),
-                      "ab": len(set(preise(p))) > 1, "b": b, "skus": [v["sku"] for v in p["varianten"]] or [p["sku"]], **({"oa": 1} if ohne_aktion(p["sku"]) else {})})
+                      "ab": len(set(preise(p))) > 1, "b": b, "skus": [v["sku"] for v in p["varianten"]] or [p["sku"]], **({"oa": 1} if ohne_aktion(p["sku"]) else {}), **({"f": 1} if braucht_fuesse(p) else {})})
     # Raumplaner: nur Geräte mit Preis, Breite und Tiefe (eine Zeile je Artikelnummer)
     planer = []
     for p in PRODUKTE:

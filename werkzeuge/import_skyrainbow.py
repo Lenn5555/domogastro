@@ -25,6 +25,11 @@ def lesen(name):
         return list(csv.DictReader(f, delimiter=";"))
 
 
+def marke(s):
+    """Lenn 2026-12-01: Skyrainbow-Artikel laufen im Shop als T&S-Produkte → Markenname im Text ersetzen."""
+    return re.sub(r"sky\s?-?rainbow", "T&S", s, flags=re.I) if isinstance(s, str) else s
+
+
 def zahl(s):
     s = (s or "").strip().replace(",", ".")
     try:
@@ -126,11 +131,11 @@ def main():
         preis = eigene.get(roh) or zahl(p["Katalogpreis"])
         if not preis:
             ohne.append(roh); continue
-        name = re.sub(r"\s+", " ", p["Artikelname"]).strip()
+        name = marke(re.sub(r"\s+", " ", p["Artikelname"]).strip())
         kat, unter = einordnen(p["Warengruppe"], name)
         zeilen = text_aus(p["Beschreibung"])
         # Werbesatz des Lieferanten („direkt vom Hersteller“) passt nicht zu uns als Händler → weg
-        text = "\n".join(z for z in zeilen if "direkt vom Hersteller" not in z)[:4000] or name
+        text = marke("\n".join(z for z in zeilen if "direkt vom Hersteller" not in z)[:4000]) or name
         s = slug(name)
         if s in slugs:
             s = slug(f"{name} {roh}")
@@ -140,11 +145,11 @@ def main():
         sicher = " ".join(z.lstrip("• ") for z in text_aus(p["Sicherheitshinweise"]) if z.lower() != "sicherheitshinweise") or None
         produkte.append({
             "sku": PRAEFIX + re.sub(r"\s+", "-", roh), "gtin": p["EAN"] or None, "name": name, "kategorie": kat, "unterkategorie": unter,
-            "text": text, "merkmale": merkmale_aus(p),
+            "text": text, "merkmale": [marke(m) for m in merkmale_aus(p)],
             "masse_mm": {"breite": round(l * 10) if l else None, "tiefe": round(b * 10) if b else None, "hoehe": round(h * 10) if h else None},
             "gewicht_kg": zahl(p["Gewicht"]), "bilder": bilder, "preis_netto": preis, "bestand": lager[roh],
-            "lieferzeit_tage": LIEFERZEIT, "spedition": p["Versandklasse"] != "Paket", "hersteller": "Skyrainbow",
-            "staffel_netto": None, "sicherheit": sicher, "energie": energie_aus(p), "varianten": [], "slug": s,
+            "lieferzeit_tage": LIEFERZEIT, "spedition": p["Versandklasse"] != "Paket", "hersteller": "T&S",
+            "staffel_netto": None, "sicherheit": marke(sicher), "energie": energie_aus(p), "varianten": [], "slug": s,
             "ausverkauft": False, "hersteller_nr": roh, "quelle": "skyrainbow",
             # Lenn 2026-12-01: Österreich kostenlos, aber bei Skyrainbow die Mehrfracht AT gegenüber DE als Zuschlag je Sendung
             "versand_zuschlag": {"AT": max(0.0, (zahl(p["Fracht_AT"]) or 0) - (zahl(p["Fracht_DE"]) or 0))},
