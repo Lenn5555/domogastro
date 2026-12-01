@@ -28,6 +28,10 @@ PRODUKTE += json.loads((ROOT / "daten/roboter.json").read_text(encoding="utf-8")
 PRODUKTE += json.loads((ROOT / "daten/ts-armaturen.json").read_text(encoding="utf-8"))["produkte"]
 # Skyrainbow-Artikel mit Lagerbestand (Lenn 2026-12-01, aus werkzeuge/import_skyrainbow.py)
 PRODUKTE += json.loads((ROOT / "daten/skyrainbow.json").read_text(encoding="utf-8"))["produkte"]
+# Ergänzungen zu einzelnen Artikeln (Preis, Texte, Bilder …), gehen vor den Importdaten (Lenn 2026-12-01)
+_ERG = {k: v for k, v in json.loads((ROOT / "daten/ergaenzungen.json").read_text(encoding="utf-8")).items() if not k.startswith("_")}
+for _p in PRODUKTE:
+    _p.update(_ERG.get(_p["sku"], {}))
 # Artikel, die ganz aus dem Shop sollen (Lenn 2026-12-01, daten/entfernt.txt; Daten bleiben, Zeile löschen holt sie zurück)
 _WEG = {z.split("#")[0].strip() for z in (ROOT / "daten/entfernt.txt").read_text(encoding="utf-8").splitlines()} - {""}
 PRODUKTE = [_p for _p in PRODUKTE if _p["sku"] not in _WEG]
@@ -42,6 +46,7 @@ for _p in PRODUKTE:
 KORREKTUR = [
     # Armaturen zuerst: „…Mischbatterie mit Zweihebelmischer“ darf nicht in die Mixer-Regel fallen (Lenn 2026-12-01)
     (r"Mischbatterie|Spülbrause|Geschirrbrause|Ofenbrause", "Spülen & Wasser", "Armaturen & Füller", None),
+    (r"Luftreiniger|Luftqualität|CO₂-Monitor", "Lüftung", "Luftreiniger & Messgeräte", None),
     (r"\bKorb\b.*Fri(t)?teuse|Gitterrost|Backblech", "Kochen", "Zubehör", "Kochen"),
     (r"mixer|rührer|mischer(?!.*batterie)|blender|Teigknetmaschine", "Kochen", "Mixer & Rührmaschinen", None),
     (r"Teigausrollmaschine|Vakuumiergerät", "Vorbereitung", "Maschinen", None),

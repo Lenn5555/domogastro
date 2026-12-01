@@ -1,0 +1,20 @@
+{
+ "_hinweis": "Ergänzungen zu Artikeln aus dem METRO-Export (überschreiben beim Bauen die genannten Felder). Lenn 2026-12-01: drei AIR8-Artikel mit Preis und Angaben von ts-systemtechnik.de.",
+ "9800-08720": {
+  "preis_netto": 1495.0, "gewicht_kg": 16, "lieferzeit_tage": [3, 4],
+  "merkmale": ["Saubere Luftförderrate 720 m³/h", "5-stufige Filterung: Vorfilter, HEPA H13, Aktivkohle, Photokatalysator, UV-GI-Licht", "Partikelfiltrierung 99,97 % (Herstellerangabe)", "Geräuschpegel 25–65 dB", "230 V, max. 115 W", "Steuerung per Touchscreen, Fernbedienung und App (WLAN)", "Filterwechsel-Erinnerung, HEPA-Filter alle 3.000 Betriebsstunden", "Bodenstehend, 16 kg"],
+  "bilder": ["https://ts-systemtechnik.de/wp-content/uploads/2021/04/AIR8_720i-EDGE.png", "https://ts-systemtechnik.de/wp-content/uploads/2021/04/AIR8_1200i-PRO14_Fernzugriff.png"]
+ },
+ "9800-08720F13": {
+  "preis_netto": 175.0, "lieferzeit_tage": [3, 4],
+  "text": "Ersatzfilter H13 für den ebenfalls in unserem Shop erhältlichen Luftreiniger Air8 720i Edge.\nTÜV-geprüfter HEPA-NANO-Filter, Original-Ersatzteil vom Hersteller.",
+  "merkmale": ["Passend für Air8 720i Edge", "HEPA-Filterklasse H13", "TÜV-geprüfter HEPA-NANO-Filter", "Original-Ersatzteil vom Hersteller", "Wechsel alle 3.000 Betriebsstunden"],
+  "bilder": ["https://ts-systemtechnik.de/wp-content/uploads/2021/04/AIR8_720i-EDGE.png"]
+ },
+ "9800-081200F14": {
+  "preis_netto": 220.0, "lieferzeit_tage": [3, 4],
+  "text": "Ersatzfilter H14 für den Luftreiniger Air8 1200i Pro14.\nTÜV-geprüfter HEPA-NANO-Filter, Original-Ersatzteil vom Hersteller.",
+  "merkmale": ["Passend für Air8 1200i Pro14", "HEPA-Filterklasse H14", "TÜV-geprüfter HEPA-NANO-Filter", "Original-Ersatzteil vom Hersteller"],
+  "bilder": ["https://ts-systemtechnik.de/wp-content/uploads/2021/04/AIR8_1200i-PRO14.png"]
+ }
+}
