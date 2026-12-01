@@ -148,6 +148,7 @@ def main():
             "ausverkauft": False, "hersteller_nr": roh, "quelle": "skyrainbow",
             # Lenn 2026-12-01: Österreich kostenlos, aber bei Skyrainbow die Mehrfracht AT gegenüber DE als Zuschlag je Sendung
             "versand_zuschlag": {"AT": max(0.0, (zahl(p["Fracht_AT"]) or 0) - (zahl(p["Fracht_DE"]) or 0))},
+            "zubehoer": [PRAEFIX + re.sub(r"\s+", "-", x.strip()) for x in (p["xSelling_Zubehör"] or "").split("|") if x.strip()],
             "stueck_je_sendung": int(zahl(p["maxStueckproVersandeinheit"]) or 1) or 1,
         })
     ZIEL.write_text(json.dumps({"_hinweis": "Skyrainbow-Artikel mit Lagerbestand (Export vom 2026-12-01), Verkaufspreis = Katalogpreis netto. "

@@ -493,6 +493,94 @@ def karte(p):
             f'{preis_html(pr, bool(p["varianten"]) and len(set(preise(p))) > 1, sku=p["sku"])}</a>')
 
 
+# „Das könnte Ihnen auch gefallen“ (Lenn 2026-12-01): zuerst Passendes (Zubehör, Ersatzteile, Ergänzungen), dann Ähnliches.
+# Wird einmal beim Bauen berechnet; Produktseite zeigt die Leiste fest, der Warenkorb liest sie aus produkte-index.json („e“).
+ERGAENZT = {  # Unterkategorie → Unterkategorien, deren Produkte man typischerweise dazu braucht
+    "Abzugshauben": ["Haubenzubehör"],
+    "Haubenzubehör": ["Abzugshauben"],
+    "Kühltische & Saladetten": ["Gastronorm-Behälter"],
+    "Kühlschränke": ["Gastronorm-Behälter"],
+    "Kühlvitrinen & Kühltheken": ["Gastronorm-Behälter"],
+    "Spültische & Spülbecken": ["Armaturen & Füller"],
+    "Armaturen & Füller": ["Spültische & Spülbecken", "Handwaschbecken"],
+    "Handwaschbecken": ["Armaturen & Füller", "Spender", "Händetrockner"],
+    "Geschirr- & Gläserspüler": ["Reinigungsmittel"],
+    "Fritteusen": ["Reinigungsmittel", "Zubehör"],
+    "Grillplatten & Grills": ["Reinigungsmittel", "Zubehör"],
+    "Warmhalteplatten & Bain Marie": ["Gastronorm-Behälter"],
+    "Ausgabe & Buffet": ["Gastronorm-Behälter", "Buffet-Displays"],
+    "Arbeitstische": ["Regale & Untergestelle", "Arbeitsschränke"],
+    "Arbeitsschränke": ["Arbeitstische", "Regale & Untergestelle"],
+    "Regale & Untergestelle": ["Arbeitstische"],
+    "Pizzaöfen": ["Kühltische & Saladetten"],
+    "Kochlinie 600": ["Kochlinie 600"],
+    "Kochlinie 700": ["Kochlinie 700"],
+}
+_MODELL = re.compile(r"\b(?=[A-Za-z0-9]*\d)(?=[A-Za-z0-9]*[A-Za-z])[A-Za-z0-9]{3,}\b")
+
+
+def _modelle(text):
+    return {m.upper() for m in _MODELL.findall(text) if not re.fullmatch(r"\d+(MM|CM|KG|L|W|KW|V|ER)?|GN\d*|AISI\d+|H1[34]|R\d{3}", m.upper())}
+
+
+def empfehlungen_berechnen(produkte, anzahl=8):
+    nach_sku, nach_unter, modell_von = {}, defaultdict(list), defaultdict(set)
+    nach_slug = {p["slug"]: p for p in produkte}
+    for p in produkte:
+        for v in [p] + list(p.get("varianten") or []):
+            nach_sku[v["sku"]] = p
+        nach_unter[p["unterkategorie"]].append(p)
+        for m in _modelle(" ".join([p["name"], p.get("hersteller_nr") or "", p["sku"].split("-", 1)[-1]])):
+            modell_von[m].add(p["slug"])
+    for m in [m for m, s_ in modell_von.items() if len(s_) > 3]:  # Marken-/Serienwörter wie „AIR8“ sind keine Modelle
+        del modell_von[m]
+    zubehoer_fuer = defaultdict(list)  # Gerät → Zubehör, das im Namen „für <Modell>“ nennt
+    for p in produkte:
+        if " für " in p["name"]:
+            for m in _modelle(p["name"].split(" für ", 1)[1]):
+                for ziel in modell_von.get(m, ()):
+                    if ziel != p["slug"]:
+                        zubehoer_fuer[ziel].append(p)
+    def preis(p):
+        return ab_preis(p) or 0
+    def kaufbar(p):
+        return not p.get("ausverkauft") and preis(p)
+    erg = {}
+    for p in produkte:
+        wahl, drin = [], {p["slug"]}
+        def nimm(q):
+            if q and q["slug"] not in drin and kaufbar(q) and len(wahl) < anzahl:
+                wahl.append(q); drin.add(q["slug"])
+        for s in p.get("zubehoer") or []:  # Lieferanten-Zubehör (Skyrainbow)
+            nimm(nach_sku.get(s))
+        for q in zubehoer_fuer.get(p["slug"], [])[:4]:
+            nimm(q)
+        if " für " in p["name"]:  # Zubehör → das Gerät, zu dem es gehört
+            for m in _modelle(p["name"].split(" für ", 1)[1]):
+                for sl in sorted(modell_von.get(m, ()))[:2]:
+                    nimm(nach_slug.get(sl))
+        passend = [q for u in ERGAENZT.get(p["unterkategorie"], []) for q in nach_unter.get(u, [])]
+        passend.sort(key=lambda q: (q["hersteller"] != p["hersteller"], abs(preis(q) - preis(p) * 0.3)))
+        for q in passend[:3]:
+            nimm(q)
+        aehnlich = sorted(nach_unter[p["unterkategorie"]], key=lambda q: (abs(preis(q) - preis(p)) / (preis(p) or 1), q["slug"]))
+        for q in aehnlich:
+            nimm(q)
+        erg[p["slug"]] = [q["slug"] for q in wahl]
+    return erg
+
+
+EMPFEHLUNG, PRODUKT_VON = {}, {}
+
+
+def empfehlung_html(p):
+    liste = [PRODUKT_VON[s] for s in EMPFEHLUNG.get(p["slug"], []) if s in PRODUKT_VON]
+    if not liste:
+        return ""
+    return (f'<section class="empfehlung"><h2 class="titel" style="font-size:28px">Das könnte Ihnen auch gefallen</h2>'
+            f'<div class="leiste">{"".join(karte(q) for q in liste)}</div></section>')
+
+
 def produktseite(p):
     gas_strom = bool(_GAS_STROM.search(p["name"] + " " + " ".join(p["merkmale"])))
     if p["varianten"]:
@@ -559,7 +647,7 @@ def produktseite(p):
 <p class="klein bew-gast">oder <a href="{u('/konto/')}">mit Ihrem Konto anmelden</a></p></form>
 <details class="klein bew-echtheit" style="margin-top:14px"><summary>Wie prüfen wir Bewertungen?</summary>
 <p>Bewerten kann jede Person, ohne Kauf, ohne Kundenkonto und auf Wunsch ohne E-Mail-Adresse. Bewertungen erscheinen sofort. Das Zeichen „Verifizierter Kauf“ erhalten nur Bewertungen, bei denen wir den Kauf dieses Produkts bei uns geprüft haben: über das Kundenkonto, mit dem das Produkt gekauft und bezahlt wurde, oder über den persönlichen Link in unserer E-Mail nach der Lieferung. Bei allen anderen Bewertungen prüfen wir nicht, ob die Person das Produkt gekauft oder genutzt hat. Die E-Mail-Adresse veröffentlichen wir nicht. Wir zeigen positive wie negative Bewertungen und löschen nur Beiträge, die gegen unsere Regeln verstoßen oder erkennbar gefälscht sind. Für Bewertungen gewähren wir keine Gegenleistung; ältere Bewertungen, für die wir uns bis zum 24.11.2026 mit einem Gutschein bedankt haben, sind gekennzeichnet.</p></details></div>
-</article></div></div>"""
+</article>{empfehlung_html(p)}</div></div>"""
     return seite(f"{p['name']} | Domo Gastro", inhalt, f"/produkt/{p['slug']}/", p["text"][:155], p["kategorie"])
 
 
@@ -656,7 +744,8 @@ def warenkorb():
 <div id="sofort" class="sofort" hidden><p class="sofort-summe"></p><div id="paypal-knoepfe"></div></div>
 <button class="btn pri" type="submit">Zahlungspflichtig bestellen</button>
 <p class="status" role="status"></p></form></div>
-<aside id="summe" class="summe" hidden></aside></div></div></div>"""
+<aside id="summe" class="summe" hidden></aside></div>
+<section class="empfehlung" id="korb-empfehlung" hidden><h2 class="titel" style="font-size:28px">Das könnte Ihnen auch gefallen</h2><div class="leiste"></div></section></div></div>"""
 
 
 def konto():
@@ -777,6 +866,8 @@ def main():
     (OUT / "index.html").write_text(startseite(nach_kat), encoding="utf-8")
     for k in kategorien():
         schreib(f"/{slug(k)}/", kategorieseite(k, nach_kat[k]))
+    EMPFEHLUNG.update(empfehlungen_berechnen(PRODUKTE))
+    PRODUKT_VON.update({p["slug"]: p for p in PRODUKTE})
     for p in PRODUKTE:
         schreib(f"/produkt/{p['slug']}/", produktseite(p))
     schreib("/stellfuesse/", seite(f"{BF_TITEL} | Domo Gastro", stellfuesse(), "/stellfuesse/",
@@ -832,6 +923,11 @@ def main():
     # dieselbe Liste ohne Bild/Slug für die KI-Planung auf dem Server (nur öffentliche Angaben)
     (ROOT / "worker/src/planer.json").write_text(json.dumps([{k: g[k] for k in ("i", "n", "k", "w", "d", "h", "p")} for g in planer],
                                                          ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    _pos = {x["s"]: i for i, x in enumerate(liste)}  # Empfehlungen für den Warenkorb als Positionen in dieser Liste (klein halten)
+    for x in liste:
+        e_ = [_pos[sl] for sl in EMPFEHLUNG.get(x["s"], []) if sl in _pos]
+        if e_:
+            x["e"] = e_
     (OUT / "produkte-index.json").write_text(json.dumps({"artikel": artikel, "produkte": liste}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
     # Katalog für den Shop-Server: Preise prüft der Server selbst, nie der Browser

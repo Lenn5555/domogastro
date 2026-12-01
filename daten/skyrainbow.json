@@ -46,6 +46,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 4
   },
   {
@@ -88,6 +89,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 1
   },
   {
@@ -136,6 +138,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 4
   },
   {
@@ -183,6 +186,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 3
   },
   {
@@ -225,6 +229,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 1
   },
   {
@@ -273,6 +278,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 3
   },
   {
@@ -316,6 +322,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 1
   },
   {
@@ -359,6 +366,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 1
   },
   {
@@ -402,6 +410,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 1
   },
   {
@@ -451,6 +460,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 1
   },
   {
@@ -495,6 +505,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 6
   },
   {
@@ -537,6 +548,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 10
   },
   {
@@ -580,6 +592,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 10
   },
   {
@@ -623,6 +636,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 10
   },
   {
@@ -667,6 +681,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 10
   },
   {
@@ -710,6 +725,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 10
   },
   {
@@ -752,6 +768,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 10
   },
   {
@@ -795,6 +812,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 10
   },
   {
@@ -838,6 +856,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 10
   },
   {
@@ -881,6 +900,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 10
   },
   {
@@ -924,6 +944,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 10
   },
   {
@@ -966,6 +987,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 10
   },
   {
@@ -1008,6 +1030,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 10
   },
   {
@@ -1051,6 +1074,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 10
   },
   {
@@ -1116,6 +1140,10 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [
+    "7880-TR+HA-LC",
+    "7880-TR-LC278"
+   ],
    "stueck_je_sendung": 1
   },
   {
@@ -1182,6 +1210,10 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [
+    "7880-TR-LC628-L",
+    "7880-TR-LC628-R"
+   ],
    "stueck_je_sendung": 1
   },
   {
@@ -1226,6 +1258,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 1
   },
   {
@@ -1271,6 +1304,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 1
   },
   {
@@ -1313,6 +1347,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 14
   },
   {
@@ -1355,6 +1390,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 14
   },
   {
@@ -1398,6 +1434,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 10
   },
   {
@@ -1442,6 +1479,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 14
   },
   {
@@ -1484,6 +1522,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 14
   },
   {
@@ -1528,6 +1567,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 14
   },
   {
@@ -1571,6 +1611,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 14
   },
   {
@@ -1613,6 +1654,9 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [
+    "7880-SCH-800BTI"
+   ],
    "stueck_je_sendung": 14
   },
   {
@@ -1657,6 +1701,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 14
   },
   {
@@ -1699,6 +1744,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 14
   },
   {
@@ -1741,6 +1787,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 14
   },
   {
@@ -1784,6 +1831,9 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [
+    "7880-THKBS7-2"
+   ],
    "stueck_je_sendung": 2
   },
   {
@@ -1827,6 +1877,9 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [
+    "7880-THKBS9-2"
+   ],
    "stueck_je_sendung": 2
   },
   {
@@ -1870,6 +1923,9 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [
+    "7880-THKBS11-3"
+   ],
    "stueck_je_sendung": 2
   },
   {
@@ -1913,6 +1969,9 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [
+    "7880-THKBS13-3"
+   ],
    "stueck_je_sendung": 10
   },
   {
@@ -1956,6 +2015,9 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [
+    "7880-THKBS13-3"
+   ],
    "stueck_je_sendung": 10
   },
   {
@@ -1999,6 +2061,9 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [
+    "7880-THKBS15-4"
+   ],
    "stueck_je_sendung": 10
   },
   {
@@ -2042,6 +2107,9 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [
+    "7880-THKBS17-4"
+   ],
    "stueck_je_sendung": 10
   },
   {
@@ -2085,6 +2153,9 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [
+    "7880-THKBS19-5"
+   ],
    "stueck_je_sendung": 10
   },
   {
@@ -2128,6 +2199,9 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [
+    "7880-THKBS7-2"
+   ],
    "stueck_je_sendung": 2
   },
   {
@@ -2171,6 +2245,9 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [
+    "7880-THKBS9-2"
+   ],
    "stueck_je_sendung": 2
   },
   {
@@ -2214,6 +2291,9 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [
+    "7880-THKBS11-3"
+   ],
    "stueck_je_sendung": 2
   },
   {
@@ -2257,6 +2337,9 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [
+    "7880-THKBS13-3"
+   ],
    "stueck_je_sendung": 10
   },
   {
@@ -2300,6 +2383,9 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [
+    "7880-THKBS13-3"
+   ],
    "stueck_je_sendung": 10
   },
   {
@@ -2343,6 +2429,9 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [
+    "7880-THKBS15-4"
+   ],
    "stueck_je_sendung": 10
   },
   {
@@ -2389,6 +2478,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 1
   },
   {
@@ -2435,6 +2525,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 1
   },
   {
@@ -2481,6 +2572,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 1
   },
   {
@@ -2527,6 +2619,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 1
   },
   {
@@ -2573,6 +2666,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 1
   },
   {
@@ -2619,6 +2713,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 1
   },
   {
@@ -2665,6 +2760,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 1
   },
   {
@@ -2711,6 +2807,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 1
   },
   {
@@ -2757,6 +2854,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 1
   },
   {
@@ -2803,6 +2901,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 1
   },
   {
@@ -2849,6 +2948,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 1
   },
   {
@@ -2895,6 +2995,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 1
   },
   {
@@ -2941,6 +3042,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 1
   },
   {
@@ -2987,6 +3089,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 1
   },
   {
@@ -3033,6 +3136,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 1
   },
   {
@@ -3079,6 +3183,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 1
   },
   {
@@ -3127,6 +3232,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 1
   },
   {
@@ -3176,6 +3282,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 1
   },
   {
@@ -3224,6 +3331,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 1
   },
   {
@@ -3270,6 +3378,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 1
   },
   {
@@ -3316,6 +3425,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 1
   },
   {
@@ -3362,6 +3472,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 1
   },
   {
@@ -3408,6 +3519,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 1
   },
   {
@@ -3454,6 +3566,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 1
   },
   {
@@ -3500,6 +3613,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 1
   },
   {
@@ -3546,6 +3660,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 1
   },
   {
@@ -3594,6 +3709,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 1
   },
   {
@@ -3642,6 +3758,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 1
   },
   {
@@ -3691,6 +3808,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 1
   },
   {
@@ -3738,6 +3856,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 2
   },
   {
@@ -3784,6 +3903,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 2
   },
   {
@@ -3831,6 +3951,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 2
   },
   {
@@ -3877,6 +3998,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 2
   },
   {
@@ -3923,6 +4045,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 2
   },
   {
@@ -3969,6 +4092,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 2
   },
   {
@@ -4019,6 +4143,13 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [
+    "7880-THMER46",
+    "7880-THST1R46",
+    "7880-THST2R46",
+    "7880-THST3R46",
+    "7880-THATS-4WHEELS"
+   ],
    "stueck_je_sendung": 1
   },
   {
@@ -4069,6 +4200,13 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [
+    "7880-THMER47",
+    "7880-THST1R47",
+    "7880-THST2R47",
+    "7880-THST3R47",
+    "7880-THATS-4WHEELS"
+   ],
    "stueck_je_sendung": 1
   },
   {
@@ -4119,6 +4257,13 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [
+    "7880-THMER47",
+    "7880-THST1R47",
+    "7880-THST2R47",
+    "7880-THST3R47",
+    "7880-THATS-4WHEELS"
+   ],
    "stueck_je_sendung": 1
   },
   {
@@ -4169,6 +4314,13 @@
    "versand_zuschlag": {
     "AT": 35.0
    },
+   "zubehoer": [
+    "7880-THMER46",
+    "7880-THST1R46",
+    "7880-THST2R46",
+    "7880-THST3R46",
+    "7880-THATS-4WHEELS"
+   ],
    "stueck_je_sendung": 8
   },
   {
@@ -4220,6 +4372,13 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [
+    "7880-THMER46",
+    "7880-THST1R46",
+    "7880-THST2R46",
+    "7880-THST3R46",
+    "7880-THATS-4WHEELS"
+   ],
    "stueck_je_sendung": 8
   },
   {
@@ -4270,6 +4429,13 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [
+    "7880-THMER47",
+    "7880-THST1R47",
+    "7880-THST2R47",
+    "7880-THST3R47",
+    "7880-THATS-4WHEELS"
+   ],
    "stueck_je_sendung": 8
   },
   {
@@ -4320,6 +4486,13 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [
+    "7880-THMER47",
+    "7880-THST1R47",
+    "7880-THST2R47",
+    "7880-THST3R47",
+    "7880-THATS-4WHEELS"
+   ],
    "stueck_je_sendung": 8
   },
   {
@@ -4370,6 +4543,13 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [
+    "7880-THMER46",
+    "7880-THST1R46",
+    "7880-THST2R46",
+    "7880-THST3R46",
+    "7880-THATS-4WHEELS"
+   ],
    "stueck_je_sendung": 8
   },
   {
@@ -4420,6 +4600,13 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [
+    "7880-THMER46",
+    "7880-THST1R46",
+    "7880-THST2R46",
+    "7880-THST3R46",
+    "7880-THATS-4WHEELS"
+   ],
    "stueck_je_sendung": 8
   },
   {
@@ -4470,6 +4657,13 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [
+    "7880-THMER47",
+    "7880-THST1R47",
+    "7880-THST2R47",
+    "7880-THST3R47",
+    "7880-THATS-4WHEELS"
+   ],
    "stueck_je_sendung": 8
   },
   {
@@ -4520,6 +4714,13 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [
+    "7880-THMER46",
+    "7880-THST1R46",
+    "7880-THST2R46",
+    "7880-THST3R46",
+    "7880-THATS-4WHEELS"
+   ],
    "stueck_je_sendung": 8
   },
   {
@@ -4570,6 +4771,13 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [
+    "7880-THMER46",
+    "7880-THST1R46",
+    "7880-THST2R46",
+    "7880-THST3R46",
+    "7880-THATS-4WHEELS"
+   ],
    "stueck_je_sendung": 8
   },
   {
@@ -4620,6 +4828,13 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [
+    "7880-THMER47",
+    "7880-THST1R47",
+    "7880-THST2R47",
+    "7880-THST3R47",
+    "7880-THATS-4WHEELS"
+   ],
    "stueck_je_sendung": 8
   },
   {
@@ -4670,6 +4885,13 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [
+    "7880-THMER47",
+    "7880-THST1R47",
+    "7880-THST2R47",
+    "7880-THST3R47",
+    "7880-THATS-4WHEELS"
+   ],
    "stueck_je_sendung": 8
   },
   {
@@ -4720,6 +4942,13 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [
+    "7880-THMER46",
+    "7880-THST1R46",
+    "7880-THST2R46",
+    "7880-THST3R46",
+    "7880-THATS-4WHEELS"
+   ],
    "stueck_je_sendung": 8
   },
   {
@@ -4770,6 +4999,13 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [
+    "7880-THMER46",
+    "7880-THST1R46",
+    "7880-THST2R46",
+    "7880-THST3R46",
+    "7880-THATS-4WHEELS"
+   ],
    "stueck_je_sendung": 8
   },
   {
@@ -4820,6 +5056,13 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [
+    "7880-THMER47",
+    "7880-THST1R47",
+    "7880-THST2R47",
+    "7880-THST3R47",
+    "7880-THATS-4WHEELS"
+   ],
    "stueck_je_sendung": 8
   },
   {
@@ -4870,6 +5113,13 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [
+    "7880-THMER47",
+    "7880-THST1R47",
+    "7880-THST2R47",
+    "7880-THST3R47",
+    "7880-THATS-4WHEELS"
+   ],
    "stueck_je_sendung": 8
   },
   {
@@ -4920,6 +5170,13 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [
+    "7880-THMER46",
+    "7880-THST1R46",
+    "7880-THST2R46",
+    "7880-THST3R46",
+    "7880-THATS-4WHEELS"
+   ],
    "stueck_je_sendung": 8
   },
   {
@@ -4970,6 +5227,13 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [
+    "7880-THMER47",
+    "7880-THST1R47",
+    "7880-THST2R47",
+    "7880-THST3R47",
+    "7880-THATS-4WHEELS"
+   ],
    "stueck_je_sendung": 8
   },
   {
@@ -5020,6 +5284,13 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [
+    "7880-THMER47",
+    "7880-THST1R47",
+    "7880-THST2R47",
+    "7880-THST3R47",
+    "7880-THATS-4WHEELS"
+   ],
    "stueck_je_sendung": 8
   },
   {
@@ -5070,6 +5341,13 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [
+    "7880-THMER46",
+    "7880-THST1R46",
+    "7880-THST2R46",
+    "7880-THST3R46",
+    "7880-THATS-4WHEELS"
+   ],
    "stueck_je_sendung": 8
   },
   {
@@ -5120,6 +5398,13 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [
+    "7880-THMER46",
+    "7880-THST1R46",
+    "7880-THST2R46",
+    "7880-THST3R46",
+    "7880-THATS-4WHEELS"
+   ],
    "stueck_je_sendung": 8
   },
   {
@@ -5170,6 +5455,13 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [
+    "7880-THMER47",
+    "7880-THST1R47",
+    "7880-THST2R47",
+    "7880-THST3R47",
+    "7880-THATS-4WHEELS"
+   ],
    "stueck_je_sendung": 8
   },
   {
@@ -5220,6 +5512,13 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [
+    "7880-THMER47",
+    "7880-THST1R47",
+    "7880-THST2R47",
+    "7880-THST3R47",
+    "7880-THATS-4WHEELS"
+   ],
    "stueck_je_sendung": 8
   },
   {
@@ -5260,6 +5559,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 4
   },
   {
@@ -5310,6 +5610,13 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [
+    "7880-THMER46",
+    "7880-THST1R46",
+    "7880-THST2R46",
+    "7880-THST3R46",
+    "7880-THATS-4WHEELS"
+   ],
    "stueck_je_sendung": 8
   },
   {
@@ -5360,6 +5667,13 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [
+    "7880-THMER46",
+    "7880-THST1R46",
+    "7880-THST2R46",
+    "7880-THST3R46",
+    "7880-THATS-4WHEELS"
+   ],
    "stueck_je_sendung": 8
   },
   {
@@ -5410,6 +5724,13 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [
+    "7880-THMER47",
+    "7880-THST1R47",
+    "7880-THST2R47",
+    "7880-THST3R47",
+    "7880-THATS-4WHEELS"
+   ],
    "stueck_je_sendung": 8
   },
   {
@@ -5460,6 +5781,13 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [
+    "7880-THMER47",
+    "7880-THST1R47",
+    "7880-THST2R47",
+    "7880-THST3R47",
+    "7880-THATS-4WHEELS"
+   ],
    "stueck_je_sendung": 8
   },
   {
@@ -5510,6 +5838,13 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [
+    "7880-THMER46",
+    "7880-THST1R46",
+    "7880-THST2R46",
+    "7880-THST3R46",
+    "7880-THATS-4WHEELS"
+   ],
    "stueck_je_sendung": 8
   },
   {
@@ -5560,6 +5895,13 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [
+    "7880-THMER46",
+    "7880-THST1R46",
+    "7880-THST2R46",
+    "7880-THST3R46",
+    "7880-THATS-4WHEELS"
+   ],
    "stueck_je_sendung": 8
   },
   {
@@ -5610,6 +5952,13 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [
+    "7880-THMER47",
+    "7880-THST1R47",
+    "7880-THST2R47",
+    "7880-THST3R47",
+    "7880-THATS-4WHEELS"
+   ],
    "stueck_je_sendung": 8
   },
   {
@@ -5660,6 +6009,13 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [
+    "7880-THMER47",
+    "7880-THST1R47",
+    "7880-THST2R47",
+    "7880-THST3R47",
+    "7880-THATS-4WHEELS"
+   ],
    "stueck_je_sendung": 8
   },
   {
@@ -5710,6 +6066,13 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [
+    "7880-THMER46",
+    "7880-THST1R46",
+    "7880-THST2R46",
+    "7880-THST3R46",
+    "7880-THATS-4WHEELS"
+   ],
    "stueck_je_sendung": 1
   },
   {
@@ -5760,6 +6123,13 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [
+    "7880-THMER46",
+    "7880-THST1R46",
+    "7880-THST2R46",
+    "7880-THST3R46",
+    "7880-THATS-4WHEELS"
+   ],
    "stueck_je_sendung": 8
   },
   {
@@ -5810,6 +6180,13 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [
+    "7880-THMER47",
+    "7880-THST1R47",
+    "7880-THST2R47",
+    "7880-THST3R47",
+    "7880-THATS-4WHEELS"
+   ],
    "stueck_je_sendung": 8
   },
   {
@@ -5860,6 +6237,13 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [
+    "7880-THMER47",
+    "7880-THST1R47",
+    "7880-THST2R47",
+    "7880-THST3R47",
+    "7880-THATS-4WHEELS"
+   ],
    "stueck_je_sendung": 8
   },
   {
@@ -5905,6 +6289,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 1
   },
   {
@@ -5959,6 +6344,12 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [
+    "7880-4er-Fuss",
+    "7880-THBM128-KG",
+    "7880-THBM128-FG",
+    "7880-THBM128-KGS"
+   ],
    "stueck_je_sendung": 1
   },
   {
@@ -6007,6 +6398,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 1
   },
   {
@@ -6060,6 +6452,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 1
   },
   {
@@ -6106,6 +6499,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 1
   },
   {
@@ -6160,6 +6554,12 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [
+    "7880-4er-Fuss",
+    "7880-THBM88-KG",
+    "7880-THBM88-FG",
+    "7880-THBM88-KGS"
+   ],
    "stueck_je_sendung": 1
   },
   {
@@ -6213,6 +6613,12 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [
+    "7880-4er-Fuss",
+    "7880-THBM88-KG",
+    "7880-THBM88-FG",
+    "7880-THBM88-KGS"
+   ],
    "stueck_je_sendung": 1
   },
   {
@@ -6267,6 +6673,12 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [
+    "7880-4er-Fuss",
+    "7880-THBM88-KG",
+    "7880-THBM88-FG",
+    "7880-THBM88-KGS"
+   ],
    "stueck_je_sendung": 1
   },
   {
@@ -6318,6 +6730,12 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [
+    "7880-4er-Fuss",
+    "7880-THBM88-KG",
+    "7880-THBM88-FG",
+    "7880-THBM88-KGS"
+   ],
    "stueck_je_sendung": 1
   },
   {
@@ -6369,6 +6787,12 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [
+    "7880-4er-Fuss",
+    "7880-THBM88-KG",
+    "7880-THBM88-FG",
+    "7880-THBM88-KGS"
+   ],
    "stueck_je_sendung": 1
   },
   {
@@ -6420,6 +6844,12 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [
+    "7880-4er-Fuss",
+    "7880-THBM88-KG",
+    "7880-THBM88-FG",
+    "7880-THBM88-KGS"
+   ],
    "stueck_je_sendung": 1
   },
   {
@@ -6472,6 +6902,12 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [
+    "7880-4er-Fuss",
+    "7880-THBM88-KG",
+    "7880-THBM88-FG",
+    "7880-THBM88-KGS"
+   ],
    "stueck_je_sendung": 1
   },
   {
@@ -6523,6 +6959,12 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [
+    "7880-4er-Fuss",
+    "7880-THBM88-KG",
+    "7880-THBM88-FG",
+    "7880-THBM88-KGS"
+   ],
    "stueck_je_sendung": 1
   },
   {
@@ -6568,6 +7010,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 1
   },
   {
@@ -6614,6 +7057,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 1
   },
   {
@@ -6663,6 +7107,10 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [
+    "7880-DLS-STR",
+    "7880-ALV-STR"
+   ],
    "stueck_je_sendung": 5
   },
   {
@@ -6713,6 +7161,10 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [
+    "7880-DLS-STR",
+    "7880-ALV-STR"
+   ],
    "stueck_je_sendung": 5
   },
   {
@@ -6763,6 +7215,10 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [
+    "7880-DLS-STR",
+    "7880-ALV-STR"
+   ],
    "stueck_je_sendung": 5
   },
   {
@@ -6812,6 +7268,10 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [
+    "7880-DLS-STR",
+    "7880-ALV-STR"
+   ],
    "stueck_je_sendung": 5
   },
   {
@@ -6858,6 +7318,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 1
   },
   {
@@ -6905,6 +7366,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 2
   },
   {
@@ -6952,6 +7414,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 2
   },
   {
@@ -6999,6 +7462,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 2
   },
   {
@@ -7046,6 +7510,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 2
   },
   {
@@ -7090,6 +7555,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 1
   },
   {
@@ -7140,6 +7606,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 1
   },
   {
@@ -7190,6 +7657,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 1
   },
   {
@@ -7238,6 +7706,9 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [
+    "7880-FUSS-THASR"
+   ],
    "stueck_je_sendung": 1
   },
   {
@@ -7286,6 +7757,9 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [
+    "7880-FUSS-THASR"
+   ],
    "stueck_je_sendung": 1
   },
   {
@@ -7333,6 +7807,9 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [
+    "7880-FUSS-THASR"
+   ],
    "stueck_je_sendung": 1
   },
   {
@@ -7381,6 +7858,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 1
   },
   {
@@ -7428,6 +7906,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 1
   },
   {
@@ -7494,6 +7973,12 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [
+    "7880-SCH-580/1180",
+    "7880-TR-580/1180",
+    "7880-GD-THLModelle",
+    "7880-4er-Fuss"
+   ],
    "stueck_je_sendung": 1
   },
   {
@@ -7560,6 +8045,13 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [
+    "7880-SCH-580/1180",
+    "7880-TR-580/1180",
+    "7880-FUSS-Kühlung",
+    "7880-GD-THLModelle",
+    "7880-4er-Fuss"
+   ],
    "stueck_je_sendung": 1
   },
   {
@@ -7626,6 +8118,14 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [
+    "7880-SCH-650/1410",
+    "7880-TR-650/1410",
+    "7880-GD-THLModelle",
+    "7880-FG-THL650/1410",
+    "7880-SCH-650/1410-E",
+    "7880-4er-Fuss"
+   ],
    "stueck_je_sendung": 1
   },
   {
@@ -7692,6 +8192,14 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [
+    "7880-SCH-650/1410",
+    "7880-TR-650/1410",
+    "7880-GD-THLModelle",
+    "7880-FG-THL650/1410",
+    "7880-SCH-650/1410-E",
+    "7880-4er-Fuss"
+   ],
    "stueck_je_sendung": 1
   },
   {
@@ -7758,6 +8266,12 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [
+    "7880-GD-THLModelle",
+    "7880-TR-650/1410",
+    "7880-4er-Fuss",
+    "7880-SCH-650/1410-A"
+   ],
    "stueck_je_sendung": 1
   },
   {
@@ -7825,6 +8339,12 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [
+    "7880-SCH-580/1180",
+    "7880-TR-580/1180",
+    "7880-4-Wheels",
+    "7880-GD-THLModelle"
+   ],
    "stueck_je_sendung": 1
   },
   {
@@ -7892,6 +8412,12 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [
+    "7880-SCH-580/1180",
+    "7880-TR-580/1180",
+    "7880-4-Wheels",
+    "7880-GD-THLModelle"
+   ],
    "stueck_je_sendung": 1
   },
   {
@@ -7960,6 +8486,14 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [
+    "7880-SCH-650/1410",
+    "7880-GD-THLModelle",
+    "7880-FG-THL650/1410",
+    "7880-SCH-650/1410-E",
+    "7880-TR-650/1410",
+    "7880-4er-Fuss"
+   ],
    "stueck_je_sendung": 1
   },
   {
@@ -8024,6 +8558,13 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [
+    "7880-TR-650/1410",
+    "7880-4er-Fuss",
+    "7880-SCH-650/1410-A",
+    "7880-GD-THL-A-GROSS",
+    "7880-GD-THL-A-Klein"
+   ],
    "stueck_je_sendung": 1
   },
   {
@@ -8092,6 +8633,14 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [
+    "7880-SCH-650/1410",
+    "7880-TR-650/1410",
+    "7880-GD-THLModelle",
+    "7880-FG-THL650/1410",
+    "7880-SCH-650/1410-E",
+    "7880-4er-Fuss"
+   ],
    "stueck_je_sendung": 1
   },
   {
@@ -8159,6 +8708,13 @@
    "versand_zuschlag": {
     "AT": 20.0
    },
+   "zubehoer": [
+    "7880-SCH-650/1410",
+    "7880-TR-650/1410",
+    "7880-4er-Fuss",
+    "7880-FG-THL650/1410",
+    "7880-SCH-650/1410-E"
+   ],
    "stueck_je_sendung": 1
   },
   {
@@ -8223,6 +8779,13 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [
+    "7880-TR-650/1410",
+    "7880-4er-Fuss",
+    "7880-SCH-650/1410-A",
+    "7880-GD-THL-A-GROSS",
+    "7880-GD-THL-A-Klein"
+   ],
    "stueck_je_sendung": 1
   },
   {
@@ -8288,6 +8851,13 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [
+    "7880-SCH-800",
+    "7880-TR-800",
+    "7880-GD-THLModelle",
+    "7880-FG-THL800",
+    "7880-4er-Fuss"
+   ],
    "stueck_je_sendung": 1
   },
   {
@@ -8354,6 +8924,13 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [
+    "7880-SCH-800",
+    "7880-TR-800",
+    "7880-GD-THLModelle",
+    "7880-FG-THL800",
+    "7880-4er-Fuss"
+   ],
    "stueck_je_sendung": 1
   },
   {
@@ -8397,6 +8974,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 2
   },
   {
@@ -8462,6 +9040,12 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [
+    "7880-SCH-700",
+    "7880-TR-700",
+    "7880-GD-THP",
+    "7880-4er-Fuss"
+   ],
    "stueck_je_sendung": 1
   },
   {
@@ -8527,6 +9111,12 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [
+    "7880-SCH-700",
+    "7880-TR-700",
+    "7880-GD-THP",
+    "7880-4er-Fuss"
+   ],
    "stueck_je_sendung": 1
   },
   {
@@ -8593,6 +9183,12 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [
+    "7880-SCH-700",
+    "7880-TR-700",
+    "7880-GD-THP",
+    "7880-4er-Fuss"
+   ],
    "stueck_je_sendung": 1
   },
   {
@@ -8659,6 +9255,15 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [
+    "7880-SCH-700",
+    "7880-TR-700",
+    "7880-GD-THP",
+    "7880-4er-Fuss",
+    "7880-THP-SET2-700",
+    "7880-THP-SET3-700",
+    "7880-THP-SET2/3-700"
+   ],
    "stueck_je_sendung": 1
   },
   {
@@ -8723,6 +9328,11 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [
+    "7880-4er-Fuss",
+    "7880-GD-SET2",
+    "7880-THP-SET2-700-ER"
+   ],
    "stueck_je_sendung": 1
   },
   {
@@ -8788,6 +9398,12 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [
+    "7880-SCH-700",
+    "7880-TR-700",
+    "7880-GD-THP",
+    "7880-4er-Fuss"
+   ],
    "stueck_je_sendung": 1
   },
   {
@@ -8852,6 +9468,11 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [
+    "7880-4er-Fuss",
+    "7880-GD-SET2",
+    "7880-THP-SET2-700-ER"
+   ],
    "stueck_je_sendung": 1
   },
   {
@@ -8917,6 +9538,15 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [
+    "7880-SCH-700",
+    "7880-TR-700",
+    "7880-GD-THP",
+    "7880-6er-Fuss",
+    "7880-THP-SET2-700",
+    "7880-THP-SET3-700",
+    "7880-THP-SET2/3-700"
+   ],
    "stueck_je_sendung": 1
   },
   {
@@ -8981,6 +9611,11 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [
+    "7880-6er-Fuss",
+    "7880-GD-SET2",
+    "7880-THP-SET2-700-ER"
+   ],
    "stueck_je_sendung": 1
   },
   {
@@ -9045,6 +9680,11 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [
+    "7880-6er-Fuss",
+    "7880-GD-SET2",
+    "7880-THP-SET2-700-ER"
+   ],
    "stueck_je_sendung": 1
   },
   {
@@ -9102,6 +9742,11 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [
+    "7880-GD-THS",
+    "7880-TR-THS",
+    "7880-SCH-THS"
+   ],
    "stueck_je_sendung": 1
   },
   {
@@ -9159,6 +9804,11 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [
+    "7880-GD-THS",
+    "7880-TR-THS",
+    "7880-SCH-THS"
+   ],
    "stueck_je_sendung": 1
   },
   {
@@ -9216,6 +9866,11 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [
+    "7880-GD-THS",
+    "7880-TR-THS",
+    "7880-SCH-THS"
+   ],
    "stueck_je_sendung": 1
   },
   {
@@ -9273,6 +9928,11 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [
+    "7880-GD-THS",
+    "7880-TR-THS",
+    "7880-SCH-THS"
+   ],
    "stueck_je_sendung": 1
   },
   {
@@ -9328,6 +9988,11 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [
+    "7880-GD-THS",
+    "7880-TR-THS",
+    "7880-SCH-THS"
+   ],
    "stueck_je_sendung": 1
   },
   {
@@ -9375,6 +10040,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 1
   },
   {
@@ -9423,6 +10089,9 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [
+    "7880-THP-SET2-700-ER"
+   ],
    "stueck_je_sendung": 1
   },
   {
@@ -9469,6 +10138,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 5
   },
   {
@@ -9516,6 +10186,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 1
   },
   {
@@ -9584,6 +10255,13 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [
+    "7880-FUSS-Kühlung",
+    "7880-SCH-PZ",
+    "7880-TR-PZ",
+    "7880-GD-THPZ",
+    "7880-4-Wheels"
+   ],
    "stueck_je_sendung": 1
   },
   {
@@ -9652,6 +10330,13 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [
+    "7880-FUSS-Kühlung",
+    "7880-SCH-PZ",
+    "7880-TR-PZ",
+    "7880-GD-THPZ",
+    "7880-4-Wheels"
+   ],
    "stueck_je_sendung": 1
   },
   {
@@ -9717,6 +10402,12 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [
+    "7880-SCH-PZ",
+    "7880-TR-PZ",
+    "7880-GD-THPZ",
+    "7880-4er-Fuss"
+   ],
    "stueck_je_sendung": 1
   },
   {
@@ -9784,6 +10475,12 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [
+    "7880-SCH-PZ",
+    "7880-TR-PZ",
+    "7880-GD-THPZ",
+    "7880-4er-Fuss"
+   ],
    "stueck_je_sendung": 1
   },
   {
@@ -9851,6 +10548,12 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [
+    "7880-SCH-PZ",
+    "7880-TR-PZ",
+    "7880-GD-THPZ",
+    "7880-4er-Fuss"
+   ],
    "stueck_je_sendung": 1
   },
   {
@@ -9918,6 +10621,12 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [
+    "7880-SCH-PZ",
+    "7880-TR-PZ",
+    "7880-GD-THPZ",
+    "7880-4er-Fuss"
+   ],
    "stueck_je_sendung": 1
   },
   {
@@ -9985,6 +10694,13 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [
+    "7880-FUSS-Kühlung",
+    "7880-SCH-PZ",
+    "7880-TR-PZ",
+    "7880-GD-THPZ",
+    "7880-4-Wheels"
+   ],
    "stueck_je_sendung": 1
   },
   {
@@ -10053,6 +10769,13 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [
+    "7880-FUSS-Kühlung",
+    "7880-SCH-PZ",
+    "7880-TR-PZ",
+    "7880-GD-THPZ",
+    "7880-4-Wheels"
+   ],
    "stueck_je_sendung": 1
   },
   {
@@ -10117,6 +10840,15 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [
+    "7880-SCH-PZ",
+    "7880-TR-PZ",
+    "7880-GD-THPZ",
+    "7880-THV1500/380",
+    "7880-THVD1500/330",
+    "7880-THVD1500/380",
+    "7880-THV1500/330"
+   ],
    "stueck_je_sendung": 1
   },
   {
@@ -10181,6 +10913,15 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [
+    "7880-SCH-PZ",
+    "7880-TR-PZ",
+    "7880-GD-THPZ",
+    "7880-THV1600/330",
+    "7880-THV1600/380",
+    "7880-THVD1600/330",
+    "7880-THVD1600/380"
+   ],
    "stueck_je_sendung": 1
   },
   {
@@ -10246,6 +10987,14 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [
+    "7880-SCH-PZ",
+    "7880-TR-PZ",
+    "7880-GD-THPZ",
+    "7880-THV1500/380",
+    "7880-THVD1500/330",
+    "7880-THVD1500/380"
+   ],
    "stueck_je_sendung": 1
   },
   {
@@ -10314,6 +11063,13 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [
+    "7880-FUSS-Kühlung",
+    "7880-SCH-PZ",
+    "7880-TR-PZ",
+    "7880-GD-THPZ",
+    "7880-6-Wheels"
+   ],
    "stueck_je_sendung": 1
   },
   {
@@ -10382,6 +11138,13 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [
+    "7880-FUSS-Kühlung",
+    "7880-SCH-PZ",
+    "7880-TR-PZ",
+    "7880-GD-THPZ",
+    "7880-6-Wheels"
+   ],
    "stueck_je_sendung": 1
   },
   {
@@ -10447,6 +11210,15 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [
+    "7880-SCH-PZ",
+    "7880-TR-PZ",
+    "7880-GD-THPZ",
+    "7880-THV2000/330",
+    "7880-THVD2000/330",
+    "7880-THVD2000/380",
+    "7880-THV2000/380"
+   ],
    "stueck_je_sendung": 1
   },
   {
@@ -10512,6 +11284,15 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [
+    "7880-SCH-PZ",
+    "7880-TR-PZ",
+    "7880-THV2000/330",
+    "7880-THVD2000/330",
+    "7880-THVD2000/380",
+    "7880-GD-THPZ",
+    "7880-THV2000/380"
+   ],
    "stueck_je_sendung": 1
   },
   {
@@ -10577,6 +11358,11 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [
+    "7880-SCH-SH",
+    "7880-THS-SET2",
+    "7880-GD-THS"
+   ],
    "stueck_je_sendung": 1
   },
   {
@@ -10642,6 +11428,11 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [
+    "7880-SCH-SH",
+    "7880-THS-SET2",
+    "7880-GD-THS"
+   ],
    "stueck_je_sendung": 1
   },
   {
@@ -10686,6 +11477,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 1
   },
   {
@@ -10730,6 +11522,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 1
   },
   {
@@ -10774,6 +11567,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 1
   },
   {
@@ -10818,6 +11612,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 1
   },
   {
@@ -10862,6 +11657,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 1
   },
   {
@@ -10906,6 +11702,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 1
   },
   {
@@ -10950,6 +11747,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 1
   },
   {
@@ -11005,6 +11803,11 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [
+    "7880-TR-THS",
+    "7880-SCH-THS",
+    "7880-GD-THS"
+   ],
    "stueck_je_sendung": 1
   },
   {
@@ -11060,6 +11863,11 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [
+    "7880-GD-THS",
+    "7880-TR-THS",
+    "7880-SCH-THS"
+   ],
    "stueck_je_sendung": 1
   },
   {
@@ -11121,6 +11929,12 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [
+    "7880-SCH-SH",
+    "7880-THS-SET2",
+    "7880-GD-THS",
+    "7880-TR-THS"
+   ],
    "stueck_je_sendung": 1
   },
   {
@@ -11181,6 +11995,13 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [
+    "7880-GD-THS9-SET2",
+    "7880-GD-THS",
+    "7880-TR-THS",
+    "7880-SCH-THS",
+    "7880-THS-SET2-ER"
+   ],
    "stueck_je_sendung": 1
   },
   {
@@ -11241,6 +12062,10 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [
+    "7880-GD-THS9-SET2",
+    "7880-THS-SET2-ER"
+   ],
    "stueck_je_sendung": 1
   },
   {
@@ -11295,6 +12120,11 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [
+    "7880-GD-THS",
+    "7880-TR-THS",
+    "7880-SCH-THS"
+   ],
    "stueck_je_sendung": 1
   },
   {
@@ -11355,6 +12185,10 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [
+    "7880-GD-THS9-SET2",
+    "7880-THS-SET2-ER"
+   ],
    "stueck_je_sendung": 1
   },
   {
@@ -11417,6 +12251,12 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [
+    "7880-SCH-SH",
+    "7880-THS-SET2",
+    "7880-GD-THS",
+    "7880-TR-THS"
+   ],
    "stueck_je_sendung": 1
   },
   {
@@ -11478,6 +12318,12 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [
+    "7880-SCH-SH",
+    "7880-THS-SET2",
+    "7880-GD-THS",
+    "7880-TR-THS"
+   ],
    "stueck_je_sendung": 1
   },
   {
@@ -11523,6 +12369,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 1
   },
   {
@@ -11577,6 +12424,11 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [
+    "7880-TR-THS",
+    "7880-SCH-THS",
+    "7880-GD-THS"
+   ],
    "stueck_je_sendung": 1
   },
   {
@@ -11632,6 +12484,11 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [
+    "7880-TR-THS",
+    "7880-SCH-THS",
+    "7880-GD-THS"
+   ],
    "stueck_je_sendung": 1
   },
   {
@@ -11688,6 +12545,11 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [
+    "7880-TR-THS",
+    "7880-SCH-THS",
+    "7880-GD-THS"
+   ],
    "stueck_je_sendung": 1
   },
   {
@@ -11732,6 +12594,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 1
   },
   {
@@ -11772,6 +12635,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 1
   },
   {
@@ -11831,6 +12695,12 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [
+    "7880-TR-SAI",
+    "7880-SCH-THSAI",
+    "7880-GD-THSAI",
+    "7880-4er-Fuss"
+   ],
    "stueck_je_sendung": 1
   },
   {
@@ -11890,6 +12760,12 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [
+    "7880-TR-SAI",
+    "7880-SCH-THSAI",
+    "7880-GD-THSAI",
+    "7880-4er-Fuss"
+   ],
    "stueck_je_sendung": 1
   },
   {
@@ -11947,6 +12823,15 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [
+    "7880-TR-SAI",
+    "7880-SCH-THSAI",
+    "7880-GD-THSAI",
+    "7880-4er-Fuss",
+    "7880-THSAI158-FG",
+    "7880-THSAI158-KG",
+    "7880-THSAI158-KGS"
+   ],
    "stueck_je_sendung": 1
   },
   {
@@ -12006,6 +12891,12 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [
+    "7880-TR-SAI",
+    "7880-SCH-THSAI",
+    "7880-GD-THSAI",
+    "7880-4er-Fuss"
+   ],
    "stueck_je_sendung": 1
   },
   {
@@ -12065,6 +12956,12 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [
+    "7880-TR-SAI",
+    "7880-SCH-THSAI",
+    "7880-GD-THSAI",
+    "7880-4er-Fuss"
+   ],
    "stueck_je_sendung": 1
   },
   {
@@ -12122,6 +13019,15 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [
+    "7880-TR-SAI",
+    "7880-SCH-THSAI",
+    "7880-GD-THSAI",
+    "7880-4er-Fuss",
+    "7880-THSAI158-FG",
+    "7880-THSAI158-KG",
+    "7880-THSAI158-KGS"
+   ],
    "stueck_je_sendung": 1
   },
   {
@@ -12165,6 +13071,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 1
   },
   {
@@ -12209,6 +13116,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 1
   },
   {
@@ -12269,6 +13177,12 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [
+    "7880-TR-SAI",
+    "7880-SCH-THSAI",
+    "7880-GD-THSAI",
+    "7880-4er-Fuss"
+   ],
    "stueck_je_sendung": 1
   },
   {
@@ -12328,6 +13242,12 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [
+    "7880-TR-SAI",
+    "7880-SCH-THSAI",
+    "7880-GD-THSAI",
+    "7880-4er-Fuss"
+   ],
    "stueck_je_sendung": 1
   },
   {
@@ -12387,6 +13307,12 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [
+    "7880-TR-SAI",
+    "7880-SCH-THSAI",
+    "7880-GD-THSAI",
+    "7880-4er-Fuss"
+   ],
    "stueck_je_sendung": 1
   },
   {
@@ -12444,6 +13370,15 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [
+    "7880-TR-SAI",
+    "7880-SCH-THSAI",
+    "7880-GD-THSAI",
+    "7880-6er-Fuss",
+    "7880-THSAI188-FG",
+    "7880-THSAI188-KG",
+    "7880-THSAI188-KGS"
+   ],
    "stueck_je_sendung": 1
   },
   {
@@ -12503,6 +13438,12 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [
+    "7880-TR-SAI",
+    "7880-SCH-THSAI",
+    "7880-GD-THSAI",
+    "7880-4er-Fuss"
+   ],
    "stueck_je_sendung": 1
   },
   {
@@ -12562,6 +13503,12 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [
+    "7880-TR-SAI",
+    "7880-SCH-THSAI",
+    "7880-GD-THSAI",
+    "7880-4er-Fuss"
+   ],
    "stueck_je_sendung": 1
   },
   {
@@ -12621,6 +13568,12 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [
+    "7880-TR-SAI",
+    "7880-SCH-THSAI",
+    "7880-GD-THSAI",
+    "7880-4er-Fuss"
+   ],
    "stueck_je_sendung": 1
   },
   {
@@ -12678,6 +13631,15 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [
+    "7880-TR-SAI",
+    "7880-SCH-THSAI",
+    "7880-GD-THSAI",
+    "7880-4er-Fuss",
+    "7880-THSAI188-FG",
+    "7880-THSAI188-KG",
+    "7880-THSAI188-KGS"
+   ],
    "stueck_je_sendung": 1
   },
   {
@@ -12722,6 +13684,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 1
   },
   {
@@ -12765,6 +13728,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 1
   },
   {
@@ -12824,6 +13788,12 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [
+    "7880-TR-SAI",
+    "7880-SCH-THSAI",
+    "7880-GD-THSAI",
+    "7880-4er-Fuss"
+   ],
    "stueck_je_sendung": 1
   },
   {
@@ -12883,6 +13853,12 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [
+    "7880-TR-SAI",
+    "7880-SCH-THSAI",
+    "7880-GD-THSAI",
+    "7880-4er-Fuss"
+   ],
    "stueck_je_sendung": 1
   },
   {
@@ -12940,6 +13916,15 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [
+    "7880-TR-SAI",
+    "7880-SCH-THSAI",
+    "7880-GD-THSAI",
+    "7880-6er-Fuss",
+    "7880-THSAI228-FG",
+    "7880-THSAI228-KG",
+    "7880-THSAI228-KGS"
+   ],
    "stueck_je_sendung": 1
   },
   {
@@ -12984,6 +13969,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 1
   },
   {
@@ -13027,6 +14013,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 1
   },
   {
@@ -13082,6 +14069,12 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [
+    "7880-SCH-PZ",
+    "7880-TR-PZ",
+    "7880-GD-THPZ",
+    "7880-4er-Fuss"
+   ],
    "stueck_je_sendung": 1
   },
   {
@@ -13137,6 +14130,12 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [
+    "7880-SCH-PZ",
+    "7880-TR-PZ",
+    "7880-GD-THPZ",
+    "7880-6er-Fuss"
+   ],
    "stueck_je_sendung": 1
   },
   {
@@ -13182,6 +14181,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 1
   },
   {
@@ -13227,6 +14227,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 1
   },
   {
@@ -13272,6 +14273,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 1
   },
   {
@@ -13317,6 +14319,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 1
   },
   {
@@ -13363,6 +14366,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 4
   },
   {
@@ -13406,6 +14410,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 2
   },
   {
@@ -13449,6 +14454,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 2
   },
   {
@@ -13492,6 +14498,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 1
   },
   {
@@ -13535,6 +14542,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 1
   },
   {
@@ -13578,6 +14586,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 1
   },
   {
@@ -13621,6 +14630,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 1
   },
   {
@@ -13678,6 +14688,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 4
   },
   {
@@ -13733,6 +14744,9 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [
+    "7880-SI-THSTR-2B"
+   ],
    "stueck_je_sendung": 4
   },
   {
@@ -13788,6 +14802,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 4
   },
   {
@@ -13843,6 +14858,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 4
   },
   {
@@ -13898,6 +14914,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 4
   },
   {
@@ -13953,6 +14970,9 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [
+    "7880-SI-THSTR-2B"
+   ],
    "stueck_je_sendung": 4
   },
   {
@@ -14008,6 +15028,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 4
   },
   {
@@ -14064,6 +15085,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 4
   },
   {
@@ -14119,6 +15141,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 4
   },
   {
@@ -14174,6 +15197,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 4
   },
   {
@@ -14229,6 +15253,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 4
   },
   {
@@ -14285,6 +15310,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 4
   },
   {
@@ -14340,6 +15366,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 4
   },
   {
@@ -14395,6 +15422,9 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [
+    "7880-SI-THSTR-2B"
+   ],
    "stueck_je_sendung": 4
   },
   {
@@ -14450,6 +15480,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 4
   },
   {
@@ -14505,6 +15536,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 4
   },
   {
@@ -14560,6 +15592,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 4
   },
   {
@@ -14615,6 +15648,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 4
   },
   {
@@ -14670,6 +15704,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 4
   },
   {
@@ -14725,6 +15760,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 4
   },
   {
@@ -14781,6 +15817,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 4
   },
   {
@@ -14836,6 +15873,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 4
   },
   {
@@ -14891,6 +15929,9 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [
+    "7880-SI-THSTR-2B"
+   ],
    "stueck_je_sendung": 4
   },
   {
@@ -14947,6 +15988,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 4
   },
   {
@@ -15002,6 +16044,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 4
   },
   {
@@ -15057,6 +16100,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 4
   },
   {
@@ -15112,6 +16156,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 4
   },
   {
@@ -15168,6 +16213,9 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [
+    "7880-SI-THSTR-2B"
+   ],
    "stueck_je_sendung": 4
   },
   {
@@ -15223,6 +16271,9 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [
+    "7880-SI-THSTR-2B"
+   ],
    "stueck_je_sendung": 4
   },
   {
@@ -15278,6 +16329,9 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [
+    "7880-SI-THSTR-2B"
+   ],
    "stueck_je_sendung": 4
   },
   {
@@ -15333,6 +16387,9 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [
+    "7880-SI-THSTR-2B"
+   ],
    "stueck_je_sendung": 4
   },
   {
@@ -15388,6 +16445,9 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [
+    "7880-SI-THSTR-2B"
+   ],
    "stueck_je_sendung": 4
   },
   {
@@ -15443,6 +16503,9 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [
+    "7880-SI-THSTR-2B"
+   ],
    "stueck_je_sendung": 4
   },
   {
@@ -15498,6 +16561,9 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [
+    "7880-SI-THSTR-2B"
+   ],
    "stueck_je_sendung": 4
   },
   {
@@ -15553,6 +16619,9 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [
+    "7880-SI-THSTR-2B"
+   ],
    "stueck_je_sendung": 4
   },
   {
@@ -15608,6 +16677,9 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [
+    "7880-SI-THSTR-2B"
+   ],
    "stueck_je_sendung": 4
   },
   {
@@ -15663,6 +16735,9 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [
+    "7880-SI-THSTR-2B"
+   ],
    "stueck_je_sendung": 4
   },
   {
@@ -15718,6 +16793,9 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [
+    "7880-SI-THSTR-2B"
+   ],
    "stueck_je_sendung": 4
   },
   {
@@ -15773,6 +16851,9 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [
+    "7880-SI-THSTR-2B"
+   ],
    "stueck_je_sendung": 4
   },
   {
@@ -15828,6 +16909,9 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [
+    "7880-SI-THSTR-2B"
+   ],
    "stueck_je_sendung": 4
   },
   {
@@ -15883,6 +16967,9 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [
+    "7880-SI-THSTR-2B"
+   ],
    "stueck_je_sendung": 4
   },
   {
@@ -15939,6 +17026,9 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [
+    "7880-SI-THSTR-2B"
+   ],
    "stueck_je_sendung": 4
   },
   {
@@ -15994,6 +17084,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 4
   },
   {
@@ -16049,6 +17140,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 4
   },
   {
@@ -16104,6 +17196,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 4
   },
   {
@@ -16159,6 +17252,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 4
   },
   {
@@ -16214,6 +17308,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 4
   },
   {
@@ -16269,6 +17364,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 4
   },
   {
@@ -16321,6 +17417,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 1
   },
   {
@@ -16373,6 +17470,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 1
   },
   {
@@ -16425,6 +17523,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 1
   },
   {
@@ -16477,6 +17576,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 1
   },
   {
@@ -16529,6 +17629,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 1
   },
   {
@@ -16581,6 +17682,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 1
   },
   {
@@ -16633,6 +17735,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 1
   },
   {
@@ -16685,6 +17788,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 1
   },
   {
@@ -16737,6 +17841,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 1
   },
   {
@@ -16789,6 +17894,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 1
   },
   {
@@ -16841,6 +17947,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 1
   },
   {
@@ -16884,6 +17991,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 1
   },
   {
@@ -16937,6 +18045,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 1
   },
   {
@@ -16990,6 +18099,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 1
   },
   {
@@ -17043,6 +18153,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 1
   },
   {
@@ -17096,6 +18207,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 1
   },
   {
@@ -17149,6 +18261,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 1
   },
   {
@@ -17202,6 +18315,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 1
   },
   {
@@ -17255,6 +18369,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 1
   },
   {
@@ -17307,6 +18422,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 1
   },
   {
@@ -17359,6 +18475,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 1
   },
   {
@@ -17407,6 +18524,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 2
   },
   {
@@ -17455,6 +18573,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 2
   },
   {
@@ -17503,6 +18622,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 2
   },
   {
@@ -17550,6 +18670,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 2
   },
   {
@@ -17598,6 +18719,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 2
   },
   {
@@ -17646,6 +18768,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 2
   },
   {
@@ -17694,6 +18817,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 1
   },
   {
@@ -17742,6 +18866,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 1
   },
   {
@@ -17790,6 +18915,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 1
   },
   {
@@ -17838,6 +18964,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 1
   },
   {
@@ -17886,6 +19013,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 1
   },
   {
@@ -17934,6 +19062,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 1
   },
   {
@@ -17982,6 +19111,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 1
   },
   {
@@ -18030,6 +19160,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 2
   },
   {
@@ -18078,6 +19209,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 2
   },
   {
@@ -18122,6 +19254,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 3
   },
   {
@@ -18170,6 +19303,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 2
   },
   {
@@ -18218,6 +19352,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 2
   },
   {
@@ -18265,6 +19400,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 2
   },
   {
@@ -18312,6 +19448,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 2
   },
   {
@@ -18359,6 +19496,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 2
   },
   {
@@ -18406,6 +19544,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 2
   },
   {
@@ -18453,6 +19592,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 2
   },
   {
@@ -18500,6 +19640,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 1
   },
   {
@@ -18547,6 +19688,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 1
   },
   {
@@ -18594,6 +19736,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 1
   },
   {
@@ -18641,6 +19784,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 1
   },
   {
@@ -18688,6 +19832,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 2
   },
   {
@@ -18735,6 +19880,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 2
   },
   {
@@ -18782,6 +19928,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 2
   },
   {
@@ -18829,6 +19976,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 2
   },
   {
@@ -18876,6 +20024,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 1
   },
   {
@@ -18923,6 +20072,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 1
   },
   {
@@ -18970,6 +20120,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 1
   },
   {
@@ -19017,6 +20168,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 1
   },
   {
@@ -19064,6 +20216,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 1
   },
   {
@@ -19111,6 +20264,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 1
   },
   {
@@ -19158,6 +20312,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 1
   },
   {
@@ -19205,6 +20360,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 1
   },
   {
@@ -19252,6 +20408,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 1
   },
   {
@@ -19299,6 +20456,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 1
   },
   {
@@ -19346,6 +20504,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 1
   },
   {
@@ -19393,6 +20552,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 1
   },
   {
@@ -19440,6 +20600,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 1
   },
   {
@@ -19485,6 +20646,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 1
   },
   {
@@ -19530,6 +20692,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 1
   },
   {
@@ -19575,6 +20738,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 1
   },
   {
@@ -19620,6 +20784,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 1
   },
   {
@@ -19665,6 +20830,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 1
   },
   {
@@ -19710,6 +20876,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 1
   },
   {
@@ -19755,6 +20922,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 1
   },
   {
@@ -19800,6 +20968,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 1
   },
   {
@@ -19847,6 +21016,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 1
   },
   {
@@ -19894,6 +21064,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 1
   },
   {
@@ -19941,6 +21112,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 1
   },
   {
@@ -19988,6 +21160,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 1
   },
   {
@@ -20035,6 +21208,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 2
   },
   {
@@ -20082,6 +21256,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 2
   },
   {
@@ -20125,6 +21300,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 1
   },
   {
@@ -20167,6 +21343,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 1
   },
   {
@@ -20210,6 +21387,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 1
   },
   {
@@ -20253,6 +21431,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 1
   },
   {
@@ -20296,6 +21475,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 1
   },
   {
@@ -20334,6 +21514,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 1
   },
   {
@@ -20372,6 +21553,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 1
   },
   {
@@ -20410,6 +21592,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 1
   },
   {
@@ -20448,6 +21631,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 1
   },
   {
@@ -20486,6 +21670,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 1
   },
   {
@@ -20529,6 +21714,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 1
   },
   {
@@ -20581,6 +21767,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 1
   },
   {
@@ -20633,6 +21820,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 1
   },
   {
@@ -20685,6 +21873,7 @@
    "versand_zuschlag": {
     "AT": 30.0
    },
+   "zubehoer": [],
    "stueck_je_sendung": 1
   }
  ]

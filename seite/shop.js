@@ -400,6 +400,26 @@
     anwenden();
   }
 
+  // Warenkorb: „Das könnte Ihnen auch gefallen“ (Lenn 2026-12-01) aus den Empfehlungen der Artikel im Korb (Index-Feld „e“)
+  function empfehlungZeigen(ix) {
+    var sek = $("#korb-empfehlung"); if (!sek) return;
+    var k = korb(), imKorb = {}, gesehen = {}, runden = [];
+    k.forEach(function (p) { var a = ix.artikel[p.sku]; if (a) imKorb[a.s] = 1; });
+    ix.produkte.forEach(function (p, i) { if (imKorb[p.s]) runden.push((p.e || []).slice()); });
+    var wahl = [];
+    // reihum aus jedem Korbartikel die nächste Empfehlung, damit alle Artikel vertreten sind
+    for (var r = 0; wahl.length < 8 && runden.some(function (l) { return l.length; }); r++) {
+      runden.forEach(function (l) {
+        while (l.length && wahl.length < 8) {
+          var q = ix.produkte[l.shift()];
+          if (q && q.p && !imKorb[q.s] && !gesehen[q.s]) { gesehen[q.s] = 1; wahl.push(q); break; }
+        }
+      });
+    }
+    sek.hidden = !wahl.length;
+    $(".leiste", sek).innerHTML = wahl.map(karteHtml).join("");
+  }
+
   /* ---------- Suche ---------- */
   function karteHtml(p) {
     return '<a class="p" href="' + B + "/produkt/" + p.s + '/"><div class="ph">' + (p.b ? '<img src="' + esc(p.b) + '" alt="" loading="lazy">' : "") +
@@ -446,7 +466,7 @@
         var r = rechnen(ix);
         // Artikel ohne Preis oder nicht mehr im Sortiment still entfernen
         if (r.pos.length !== korb().length) korbSpeichern(r.pos.map(function (p) { return { sku: p.sku, menge: p.menge }; }));
-        if (!r.pos.length) { ziel.innerHTML = '<p>Ihr Warenkorb ist leer. <a href="' + B + '/">Weiter einkaufen</a></p>'; form.hidden = true; sum.hidden = true; return; }
+        if (!r.pos.length) { ziel.innerHTML = '<p>Ihr Warenkorb ist leer. <a href="' + B + '/">Weiter einkaufen</a></p>'; form.hidden = true; sum.hidden = true; if ($("#korb-empfehlung")) $("#korb-empfehlung").hidden = true; return; }
         form.hidden = false; sum.hidden = false;
         ziel.innerHTML = r.pos.map(function (p) {
           return '<div class="posten" data-sku="' + esc(p.sku) + '">' + (p.a.b ? '<img src="' + esc(p.a.b) + '" alt="">' : "<span></span>") +
@@ -475,6 +495,7 @@
             encodeURIComponent(r.anfrage.map(function (p) { return p.menge + " × " + p.a.n + " (" + p.sku + ")"; }).join("\n")) + '">Angebot anfragen</a>. Artikel im Paketversand können Sie direkt bestellen.</p>' : "") +
           (r.gesperrt.length ? '<p class="meldung fehler">' + esc(r.gesperrt[0].a.n) + " können wir nach " + esc(r.land.n) + " noch nicht liefern.</p>" : "") +
           '<p class="klein">' + (de || r.land.spedition ? "Speditionsware wird bis Bordsteinkante geliefert." : "Fester Versandpreis je Bestellung. Bei sehr großen Mengen oder schweren und sperrigen Geräten können höhere Versandkosten anfallen. Dann melden wir uns vor dem Versand mit dem Mehrbetrag und einer gesonderten Zahlungsaufforderung; sind Sie nicht einverstanden, können Sie kostenlos stornieren. <a href=\"" + B + "/versand/\">Alle Versandpreise</a>") + "</p>";
+        empfehlungZeigen(ix);
         preiseSetzen();
         if (info) zahlungZeigen();
       }

@@ -430,3 +430,9 @@ footer .steuerhinweis{margin-top:24px;font-size:12px;color:var(--mute)}
 .pl-ki-text{font-size:14px;line-height:1.45;margin:8px 0}
 .linkknopf{background:none;border:0;padding:0;color:var(--cyan);text-decoration:underline;cursor:pointer;font:inherit}
 .p .t .aus{color:var(--warn);font-weight:600}
+
+/* „Das könnte Ihnen auch gefallen“ (Produktseite und Warenkorb) */
+.empfehlung{margin-top:56px;padding-top:28px;border-top:1px solid var(--n3)}
+.empfehlung .leiste{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(180px,210px);gap:18px 14px;overflow-x:auto;padding:6px 2px 14px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+.empfehlung .leiste .p{scroll-snap-align:start}
+@media (max-width:640px){.empfehlung .leiste{grid-auto-columns:46%}}
