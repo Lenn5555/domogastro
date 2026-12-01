@@ -12,6 +12,16 @@
   var RAST = 50, FANG = 120, MIN = 1500, MAX = 30000;
   var TUER = { i: "tuer", n: "Tür (Schwenkbereich)", w: 900, d: 900 };
   var FREI = { i: "frei", n: "Freifläche / Gang", w: 1200, d: 800 };
+  // Wandstück / Säule (Lenn 2026-12-01): Raumformen wie L, U, Nischen und Säulen; Größe je Stück einstellbar
+  var WAND = { i: "wand", n: "Wandstück / Säule" };
+  var FORMEN = {
+    rechteck: function () { return []; },
+    l: function (w, d) { return [[r50(w * 0.55), 0, w - r50(w * 0.55), r50(d * 0.45)]]; },
+    u: function (w, d) { return [[r50(w * 0.35), 0, r50(w * 0.3), r50(d * 0.5)]]; },
+    nische: function (w, d) { return [[0, 0, r50(w * 0.3), r50(d * 0.35)], [w - r50(w * 0.3), 0, r50(w * 0.3), r50(d * 0.35)]]; },
+    saeule: function (w, d) { return [[r50(w / 2 - 200), r50(d / 2 - 200), 400, 400]]; }
+  };
+  function r50(x) { return Math.round(x / 50) * 50; }
 
   var geraete = {}, liste = [];
   var plan = { w: 6000, d: 4000, t: [] }, wahl = -1, naechsteId = 1;
@@ -26,12 +36,14 @@
   function eur(x) { return x.toLocaleString("de-DE", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €"; }
   function mm(x) { return Math.round(x).toLocaleString("de-DE") + " mm"; }
   function m(x) { return (x / 1000).toLocaleString("de-DE", { maximumFractionDigits: 2 }) + " m"; }
-  function teilInfo(t) { return t.i === "tuer" ? TUER : t.i === "frei" ? FREI : geraete[t.i]; }
+  function teilInfo(t) { return t.i === "tuer" ? TUER : t.i === "frei" ? FREI : t.i === "wand" ? { i: "wand", n: WAND.n, w: t.w, d: t.d } : geraete[t.i]; }
+  function istWand(t) { return t.i === "wand"; }
   // Hauben und Lüftung hängen über den Geräten: gestrichelt obenauf, keine Überschneidung mit dem Boden
   function oben(t) { var g = geraete[t.i]; return !!(g && g.k === "Lüftung"); }
-  function ebene(t) { return t.i === "tuer" || t.i === "frei" ? 0 : oben(t) ? 2 : 1; }
+  function ebene(t) { return istWand(t) ? -1 : t.i === "tuer" || t.i === "frei" ? 0 : oben(t) ? 2 : 1; }
   function kollidiert(a, b) {
     if (a === b || !ueberschneidet(a, b)) return false;
+    if (istWand(a) || istWand(b)) return !(istWand(a) && istWand(b));  // Wände dürfen sich überlappen, sonst nichts in die Wand
     var ea = ebene(a), eb = ebene(b);
     return ea === eb ? ea !== 0 : (ea === 0 || eb === 0) ? (ea === 1 || eb === 1) : false;
   }
@@ -39,13 +51,17 @@
 
   /* ---------- Plan in der Adresse ---------- */
   function kodieren() {
-    return "1!" + plan.w + "!" + plan.d + plan.t.map(function (t) { return "!" + [t.i, Math.round(t.x), Math.round(t.y), t.r].join("*"); }).join("");
+    return "1!" + plan.w + "!" + plan.d + plan.t.map(function (t) {
+      return "!" + [t.i, Math.round(t.x), Math.round(t.y), t.r].concat(istWand(t) ? [t.w, t.d] : []).join("*");
+    }).join("");
   }
   function dekodieren(s) {
     var teile = s.split("!"); if (teile[0] !== "1") return null;
     var p = { w: grenze(+teile[1]), d: grenze(+teile[2]), t: [] };
     teile.slice(3).forEach(function (z) {
-      var f = z.split("*"); if (f.length !== 4) return;
+      var f = z.split("*");
+      if (f[0] === "wand" && f.length === 6) { p.t.push({ id: naechsteId++, i: "wand", x: +f[1] || 0, y: +f[2] || 0, r: 0, w: wandMass(f[4]), d: wandMass(f[5]) }); return; }
+      if (f.length !== 4) return;
       if (f[0] !== "tuer" && f[0] !== "frei" && !geraete[f[0]]) return;
       p.t.push({ id: naechsteId++, i: f[0], x: +f[1] || 0, y: +f[2] || 0, r: ((+f[3] || 0) % 360 + 360) % 360 });
     });
@@ -55,6 +71,12 @@
     try { history.replaceState(null, "", location.pathname + location.search + "#plan=" + encodeURIComponent(kodieren())); } catch (e) {}
   }
   function grenze(x) { return Math.max(MIN, Math.min(MAX, Math.round((+x || 0) / 10) * 10)); }
+  function wandMass(x) { return Math.max(100, Math.min(MAX, Math.round((+x || 0) / 10) * 10)); }
+  function raumform(name) {
+    plan.t = plan.t.filter(function (t) { return !istWand(t); });
+    (FORMEN[name] || FORMEN.rechteck)(plan.w, plan.d).forEach(function (a) { plan.t.unshift({ id: naechsteId++, i: "wand", x: a[0], y: a[1], r: 0, w: a[2], d: a[3] }); });
+    wahl = -1; zeichnen();
+  }
 
   /* ---------- Zeichnen ---------- */
   function el(name, attr, eltern) {
@@ -87,7 +109,7 @@
     reihen.forEach(function (t) {
       var s = mass(t), info = teilInfo(t), idx = plan.t.indexOf(t);
       var konflikt = draussen(t) || plan.t.some(function (o) { return kollidiert(o, t); });
-      var gr = el("g", { class: "pl-teil" + (t.i === "tuer" ? " tuer" : t.i === "frei" ? " frei" : oben(t) ? " oben" : "") + (idx === wahl ? " gewaehlt" : "") + (konflikt ? " konflikt" : ""), "data-idx": idx }, svg);
+      var gr = el("g", { class: "pl-teil" + (istWand(t) ? " wand" : t.i === "tuer" ? " tuer" : t.i === "frei" ? " frei" : oben(t) ? " oben" : "") + (idx === wahl ? " gewaehlt" : "") + (konflikt ? " konflikt" : ""), "data-idx": idx }, svg);
       el("rect", { x: t.x, y: t.y, width: s.w, height: s.d, rx: 2 * px, "stroke-width": 2 * px }, gr);
       if (t.i === "tuer") {
         // Türblatt und Schwenkbogen, gedreht um die Mitte
@@ -100,7 +122,7 @@
       // Beschriftung nur, wenn sie in das Teil passt; hochkant, wenn das Teil schmal und tief ist
       var hoch = s.d > s.w * 1.3, lang = hoch ? s.d : s.w, quer = hoch ? s.w : s.d;
       var fs = Math.min(12 * px, quer * 0.42), zeichen = Math.floor((lang - 8 * px) / (fs * 0.6));
-      var name = t.i === "tuer" ? "Tür" : t.i === "frei" ? "frei" : info.n.replace(/,.*$/, "");
+      var name = istWand(t) ? "Wand" : t.i === "tuer" ? "Tür" : t.i === "frei" ? "frei" : info.n.replace(/,.*$/, "");
       if (fs >= 6 * px && zeichen >= 4) {
         if (name.length > zeichen) name = name.slice(0, zeichen - 1) + "…";
         var tx = el("text", { x: t.x + s.w / 2, y: t.y + s.d / 2, "font-size": fs, "text-anchor": "middle", "dominant-baseline": "middle", class: "pl-name" }, gr);
@@ -121,12 +143,24 @@
     }
     seite();
     merken();
+    if (ansicht3d) dreiD();
   }
 
   /* ---------- Seitenleiste: gewähltes Teil, Liste ---------- */
   function seite() {
     var t = plan.t[wahl], ziel = $(".pl-wahl", box);
     if (!t) { ziel.innerHTML = '<p class="klein">Tippen Sie ein Gerät im Plan an, um es zu drehen, zu kopieren oder zu entfernen. Mit den Pfeiltasten schieben Sie es millimetergenau, mit R drehen Sie es.</p>'; }
+    else if (istWand(t)) {
+      ziel.innerHTML = "<p><b>Wandstück / Säule</b><br><span class=\"klein\">Für Ecken, Nischen, Vorsprünge und Säulen. Größe in mm:</span></p>" +
+        '<div class="pl-raumfelder"><label>Breite <input name="wand-b" type="number" min="100" step="50" value="' + t.w + '"></label><label>Tiefe <input name="wand-t" type="number" min="100" step="50" value="' + t.d + '"></label></div>' +
+        '<p class="pl-knoepfe"><button type="button" class="btn sec" data-a="kopie">Kopieren</button><button type="button" class="btn sec" data-a="weg">Entfernen</button></p>';
+      ["wand-b", "wand-t"].forEach(function (n) {
+        $("[name=" + n + "]", ziel).addEventListener("change", function () {
+          if (n === "wand-b") t.w = wandMass(this.value); else t.d = wandMass(this.value);
+          zeichnen();
+        });
+      });
+    }
     else {
       var g = teilInfo(t), s = mass(t);
       ziel.innerHTML = "<p><b>" + esc(g.n) + "</b><br><span class=\"klein\">" + s.w + " × " + s.d + " mm" + (g.h ? " · Höhe " + g.h + " mm" : "") + (g.p ? " · " + eur(preis(g.p, g.i)) : "") + "</span></p>" +
@@ -177,6 +211,7 @@
   }
   function hinzufuegen(i) {
     var t = { id: naechsteId++, i: i, x: 0, y: 0, r: 0 };
+    if (i === "wand") { t.w = 400; t.d = 400; }
     plan.t.push(t); freierPlatz(t); wahl = plan.t.length - 1; zeichnen();
     if (window.innerWidth < 900) svg.scrollIntoView({ behavior: "smooth", block: "center" });
   }
@@ -207,7 +242,7 @@
       var a = ev.target.closest("[data-a]"); if (!a || !plan.t[wahl]) return;
       var t = plan.t[wahl];
       if (a.dataset.a === "drehen") drehen(t);
-      if (a.dataset.a === "kopie") { var k = { id: naechsteId++, i: t.i, x: t.x, y: t.y, r: t.r }; plan.t.push(k); freierPlatz(k); wahl = plan.t.length - 1; }
+      if (a.dataset.a === "kopie") { var k = { id: naechsteId++, i: t.i, x: t.x, y: t.y, r: t.r, w: t.w, d: t.d }; plan.t.push(k); freierPlatz(k); wahl = plan.t.length - 1; }
       if (a.dataset.a === "weg") { plan.t.splice(wahl, 1); wahl = -1; }
       zeichnen();
     });
@@ -227,6 +262,19 @@
     fw.value = plan.w / 1000; fd.value = plan.d / 1000;
     function raum() { plan.w = grenze(parseFloat(String(fw.value).replace(",", ".")) * 1000); plan.d = grenze(parseFloat(String(fd.value).replace(",", ".")) * 1000); zeichnen(); }
     fw.addEventListener("change", raum); fd.addEventListener("change", raum);
+    var fform = $("[name=raum-form]", box);
+    fform.addEventListener("change", function () { if (fform.value) raumform(fform.value); fform.value = ""; });
+
+    // 2D / 3D
+    [].forEach.call(box.querySelectorAll(".pl-ansicht button"), function (b) {
+      b.addEventListener("click", function () {
+        ansicht3d = b.dataset.v === "3d";
+        [].forEach.call(box.querySelectorAll(".pl-ansicht button"), function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+        $(".pl-flaeche", box).hidden = ansicht3d; $(".pl-3d", box).hidden = !ansicht3d;
+        $(".pl-tipp", box).hidden = ansicht3d; $(".pl-tipp3d", box).hidden = !ansicht3d;
+        if (ansicht3d) dreiD();
+      });
+    });
 
     // Katalog
     var such = $("[name=pl-suche]", box), kat = $("[name=pl-kat]", box), kl = $(".pl-katalog", box);
@@ -235,7 +283,8 @@
     function katalog() {
       var w = such.value.toLowerCase().split(/\s+/).filter(Boolean), k = kat.value;
       var t = liste.filter(function (g) { return (!k || g.k === k) && w.every(function (x) { return (g.n + " " + g.i + " " + g.k).toLowerCase().indexOf(x) >= 0; }); });
-      kl.innerHTML = ['<button type="button" class="pl-ger sonder" data-i="tuer"><span class="pl-ico">⌒</span><span><b>Tür</b><span class="klein">Schwenkbereich 900 × 900 mm</span></span></button>',
+      kl.innerHTML = ['<button type="button" class="pl-ger sonder" data-i="wand"><span class="pl-ico">▮</span><span><b>Wandstück / Säule</b><span class="klein">Für Ecken, Nischen und Säulen, Größe frei</span></span></button>',
+        '<button type="button" class="pl-ger sonder" data-i="tuer"><span class="pl-ico">⌒</span><span><b>Tür</b><span class="klein">Schwenkbereich 900 × 900 mm</span></span></button>',
         '<button type="button" class="pl-ger sonder" data-i="frei"><span class="pl-ico">▭</span><span><b>Freifläche / Gang</b><span class="klein">1200 × 800 mm, z. B. Arbeitsgang</span></span></button>']
         .concat(t.slice(0, 80).map(function (g) {
           return '<button type="button" class="pl-ger" data-i="' + esc(g.i) + '">' + (g.b ? '<img src="' + esc(g.b) + '" alt="" loading="lazy">' : '<span class="pl-ico"></span>') +
@@ -264,6 +313,28 @@
     $(".pl-druck", box).addEventListener("click", function () { wahl = -1; zeichnen(); window.print(); });
     $(".pl-neu", box).addEventListener("click", function () { if (!plan.t.length || confirm("Plan leeren und neu anfangen?")) { plan.t = []; wahl = -1; zeichnen(); } });
     document.addEventListener("dg:modus", function () { katalog(); seite(); });
+  }
+
+  /* ---------- 3D-Ansicht (lädt three.js erst beim ersten Klick) ---------- */
+  var ansicht3d = false, modul3d = null, laedt3d = false;
+  function dreiD() {
+    var ziel = $(".pl-3d", box);
+    if (!modul3d) {
+      if (laedt3d) return; laedt3d = true;
+      ziel.innerHTML = '<p class="klein pl-3d-laden">3D-Ansicht wird geladen …</p>';
+      import(B + "/3d/planer3d.js").then(function (m) { modul3d = m; ziel.innerHTML = ""; dreiD(); })
+        .catch(function () { ziel.innerHTML = '<p class="meldung fehler">Die 3D-Ansicht konnte nicht geladen werden. Ihr Browser unterstützt vielleicht kein WebGL.</p>'; laedt3d = false; });
+      return;
+    }
+    modul3d.zeigen(ziel, {
+      w: plan.w, d: plan.d,
+      teile: plan.t.map(function (t) {
+        var g = teilInfo(t), s = mass(t);
+        return { x: t.x, y: t.y, r: t.r, sw: s.w, sd: s.d, w: g.w, d: g.d, h: g.h || 0, n: g.n,
+          typ: istWand(t) ? "wand" : t.i === "tuer" ? "tuer" : t.i === "frei" ? "frei" : oben(t) ? "oben" : "geraet",
+          foto: g.b && DG.api ? DG.api + "/bild?u=" + encodeURIComponent(g.b) : "" };
+      })
+    });
   }
 
   /* ---------- KI-Planung (Server: POST /planen, nur wenn der KI-Berater eingerichtet ist) ---------- */
@@ -299,8 +370,8 @@
           var html = '<p class="pl-ki-text">' + esc(d.antwort || "").replace(/\n+/g, "<br>") + "</p>";
           if (d.teile && d.teile.length) {
             sicherung = { w: plan.w, d: plan.d, t: plan.t };
-            plan = { w: plan.w, d: plan.d, t: d.teile.filter(function (t) { return t.i === "tuer" || geraete[t.i]; })
-              .map(function (t) { return { id: naechsteId++, i: t.i, x: t.x, y: t.y, r: t.r }; }) };
+            plan = { w: plan.w, d: plan.d, t: plan.t.filter(istWand).concat(d.teile.filter(function (t) { return t.i === "tuer" || geraete[t.i]; })
+              .map(function (t) { return { id: naechsteId++, i: t.i, x: t.x, y: t.y, r: t.r }; })) };
             wahl = -1; zeichnen();
             vorher = { text: vorher ? vorher.text + " / " + text : text, reihen: d.plan.reihen, tuer: d.plan.tuer };
             feld.value = "";

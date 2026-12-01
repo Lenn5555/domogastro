@@ -462,7 +462,9 @@ verschieben und drehen. Am Ende legen Sie alles mit einem Klick in den Warenkorb
 <div id="planer" class="planer">
 <aside class="pl-links">
 <div class="kasten"><b>1. Raum</b><div class="pl-raumfelder"><label>Breite (m) <input name="raum-b" type="number" min="1.5" max="30" step="0.1" inputmode="decimal"></label>
-<label>Tiefe (m) <input name="raum-t" type="number" min="1.5" max="30" step="0.1" inputmode="decimal"></label></div></div>
+<label>Tiefe (m) <input name="raum-t" type="number" min="1.5" max="30" step="0.1" inputmode="decimal"></label></div>
+<label class="pl-form">Raumform <select name="raum-form"><option value="">Form wählen …</option><option value="rechteck">Rechteckig</option><option value="l">L-Form</option><option value="u">U-Form</option><option value="nische">Mit zwei Nischen</option><option value="saeule">Mit Säule in der Mitte</option></select></label>
+<p class="klein">Die Form können Sie danach mit Wandstücken anpassen: verschieben und Größe ändern.</p></div>
 <div class="kasten pl-ki" hidden><b>2. Von Domo planen lassen</b>
 <p class="klein">Beschreiben Sie, was Sie vorhaben. Domo, unsere KI, stellt passende Geräte aus unserem Sortiment zusammen und ordnet sie im Raum an. Danach können Sie alles von Hand anpassen.</p>
 <textarea name="pl-wunsch" rows="5" maxlength="1500" placeholder="z. B. Imbiss mit Pommes und Burgern, ca. 80 Portionen am Tag, Tür unten links, Budget 8.000 €"></textarea>
@@ -473,7 +475,9 @@ verschieben und drehen. Am Ende legen Sie alles mit einem Klick in den Warenkorb
 <input name="pl-suche" type="search" placeholder="Suchen, z. B. Fritteuse" aria-label="Geräte suchen"><select name="pl-kat" aria-label="Bereich"></select>
 <div class="pl-katalog"></div></div>
 </aside>
-<div class="pl-mitte"><div class="pl-flaeche"></div><p class="klein pl-tipp">Raster: 0,5 m. Geräte rasten an Wänden und aneinander ein. Rot = überschneidet sich oder steht außerhalb. Hauben (gestrichelt, blau) hängen über den Geräten und dürfen darüber liegen.</p></div>
+<div class="pl-mitte"><div class="pl-ansicht" role="group" aria-label="Ansicht"><button type="button" data-v="2d" aria-pressed="true">2D-Grundriss</button><button type="button" data-v="3d" aria-pressed="false">3D-Ansicht</button></div>
+<div class="pl-flaeche"></div><div class="pl-3d" hidden></div>
+<p class="klein pl-tipp3d" hidden>Mit der Maus drehen (linke Taste), verschieben (rechte Taste) und zoomen (Mausrad), auf dem Handy mit einem oder zwei Fingern. Verschieben und Drehen der Geräte geht im 2D-Grundriss. Die Geräte sind maßgenaue Körper mit dem Produktfoto, keine exakten 3D-Modelle.</p><p class="klein pl-tipp">Raster: 0,5 m. Geräte rasten an Wänden und aneinander ein. Rot = überschneidet sich, steht in einer Wand oder außerhalb. Hauben (gestrichelt, blau) hängen über den Geräten und dürfen darüber liegen.</p></div>
 <aside class="pl-rechts">
 <div class="kasten pl-wahl"></div>
 <div class="kasten"><b><span class="pl-nr">3</span>. Ihre Liste</b><div class="pl-liste"></div>
@@ -652,6 +656,21 @@ FUESSE_UK = {"Kühlschränke", "Tiefkühlschränke", "Kühltische & Saladetten",
              "Arbeitsschränke", "Arbeitstische", "Regale & Untergestelle", "Theken", "Spültische & Spülbecken", "Handwaschbecken",
              "Geschirr- & Gläserspüler", "Kochlinie 600", "Kochlinie 700", "Kessel, Pastakocher & Kippbratpfannen", "Wärmeschränke & Wärmeregale"}
 _NICHT_FUESSE = re.compile(r"wand|aufsatz|ersatz|dichtung|rollen|radsatz|räder|griff|einlegeboden|rost|abdeckung|deckel|korb|filter", re.I)
+
+
+# Raumplaner (Lenn 2026-12-01): nur Möbel und größere Geräte, keine Zitronenpresse
+PLANER_UK = FUESSE_UK | {"Abzugshauben", "Pizzaöfen", "Fritteusen", "Herde & Kochfelder", "Wagen", "Ausgabe & Buffet",
+                         "Kühlbuffet (Eutektik)", "Tellerstapler & Tellerwärmer", "Warmhaltevitrinen", "Heißluft- & Snacköfen"}
+_NICHT_PLANER = re.compile(r"aufsatz|ersatz|dichtung|rollen|radsatz|räder|griff|einlegeboden|rost|abdeckung|deckel|korb|filter|schublade|zubehör|set aus", re.I)
+
+
+def fuer_planer(p, mm_):
+    if p["unterkategorie"] not in PLANER_UK or _NICHT_PLANER.search(p["name"]):
+        return False
+    if re.search(r"wand", p["name"], re.I) and p["kategorie"] != "Lüftung":
+        return False  # Wandregale, Wandhängeschränke: stehen nicht auf dem Boden
+    w, d = mm_.get("breite") or 0, mm_.get("tiefe") or 0
+    return max(w, d) >= 500 and min(w, d) >= 300
 
 
 def braucht_fuesse(p):
@@ -1013,6 +1032,8 @@ def main():
         for v in (p["varianten"] or [p]):
             mm_ = v.get("masse_mm") or p.get("masse_mm") or {}
             if p.get("ausverkauft") or not (v.get("preis_netto") and mm_.get("breite") and mm_.get("tiefe")):
+                continue
+            if not fuer_planer(p, mm_):
                 continue
             n = f'{p["name"]}, Breite {v["breite_mm"]} mm' if p["varianten"] else p["name"]
             planer.append({"i": v["sku"], "n": n, "s": p["slug"], "k": p["kategorie"], "b": b,

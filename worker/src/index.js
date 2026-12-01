@@ -6,6 +6,7 @@
 // Bewertung:  GET /bewertungen?produkt=…, POST /bewertungen (mit Konto oder Vorname + E-Mail, erscheint sofort)
 // Gutschein:  POST /gutschein/pruefen; USt-IdNr.: POST /ustid/pruefen (EU-Abfrage VIES)
 // Zeitplan:   täglich fällige Bitten um Bewertung verschicken (wrangler.toml [triggers])
+// Bild:       GET /bild?u=… (Produktfoto mit CORS für den 3D-Raumplaner)
 // Berater:    GET /beraten (eingerichtet?), POST /beraten (KI-Produktberater mit Claude, Schlüssel ANTHROPIC_API_KEY)
 // Newsletter:  POST /newsletter/anmelden, /newsletter/bestaetigen, /newsletter/abmelden; POST /newsletter/ein-klick?s=… (Mailprogramm, RFC 8058)
 // Partner:    GET /partner, POST /partner/werden, PUT /partner/auszahlung, POST /partner/auszahlen (mit Konto); Verwaltung: GET/POST /verwaltung/partner
@@ -145,6 +146,23 @@ async function beratenAnfrage(env, d, request) {
   }
 }
 
+const BILD_HOSTS = ["ts-systemtechnik.de", "www.ts-systemtechnik.de", "www.casselin.com", "casselin.com", "www.skyrainbowgermany.com", "skyrainbowgermany.com"];
+
+async function bildHolen(request, ctx) {
+  let ziel;
+  try { ziel = new URL(new URL(request.url).searchParams.get("u") || ""); } catch { return new Response("Ungültig", { status: 400 }); }
+  if (ziel.protocol !== "https:" || !BILD_HOSTS.includes(ziel.hostname)) return new Response("Nicht erlaubt", { status: 403 });
+  const cache = caches.default, schluessel = new Request(request.url, { method: "GET" });
+  const alt = await cache.match(schluessel);
+  if (alt) return alt;
+  const r = await fetch(ziel.toString(), { cf: { cacheTtl: 604800, cacheEverything: true } });
+  const typ = r.headers.get("Content-Type") || "";
+  if (!r.ok || !typ.startsWith("image/") || (r.headers.get("Content-Length") | 0) > 5e6) return new Response("Kein Bild", { status: 404 });
+  const antwort = new Response(r.body, { headers: { "Content-Type": typ, "Cache-Control": "public, max-age=604800", "Access-Control-Allow-Origin": "*" } });
+  ctx.waitUntil(cache.put(schluessel, antwort.clone()));
+  return antwort;
+}
+
 export default {
   async scheduled(ereignis, env, ctx) {
     if (ereignis.cron === "*/10 * * * *") { ctx.waitUntil(newsletter.versandWeiter(env)); return; }
@@ -166,6 +184,8 @@ export default {
       try { await newsletter.abmelden(env, new URL(request.url).searchParams.get("s")); return new Response("Abgemeldet.", { status: 200 }); }
       catch (err) { return new Response(err instanceof Fehler ? err.message : "Fehler", { status: err?.status || 500 }); }
     }
+    // Produktfotos für den 3D-Raumplaner (WebGL braucht CORS): nur Bilder unserer Lieferanten-Server, im Cloudflare-Cache
+    if (request.method === "GET" && pfad === "/bild") return bildHolen(request, ctx);
     try {
       if (!herkunft && request.method !== "GET") throw new Fehler("Nicht erlaubt.", 403);
       const art = new URL(request.url).pathname.split("/")[1] || "start";
