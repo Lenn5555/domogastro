@@ -1,0 +1,15 @@
+# Prüft alle Produktbilder auf tote Links (Lenn 2026-12-02). Nur lesen, veröffentlicht nichts.
+name: Bilder prüfen
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  pruefen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: python3 werkzeuge/bilder_pruefen.py
+      - uses: actions/upload-artifact@v4
+        with: { name: bilder-pruefung, path: bilder-pruefung.csv }
