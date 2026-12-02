@@ -1,0 +1,194 @@
+{
+ "_hinweis": "Einordnung einzelner Artikel nach Sinn statt Schlagwort (Lenn 2026-12-02). verschieben: Artikelnummer → [Kategorie, Unterkategorie], gilt nach den Regeln in KORREKTUR (build_site.py). fuesse_ja / fuesse_nein: Artikelnummern, bei denen der Stellfüße-Hinweis (beinundfuss.de) abweichend von der Regel in braucht_fuesse() erscheinen soll bzw. nicht.",
+ "verschieben": {
+  "7860-62989": [
+   "Vorbereitung",
+   "Gastronorm-Behälter"
+  ],
+  "7860-62998": [
+   "Vorbereitung",
+   "Gastronorm-Behälter"
+  ],
+  "7860-AR24-2001": [
+   "Vorbereitung",
+   "Gastronorm-Behälter"
+  ],
+  "7880-THMER47": [
+   "Möbel & Transport",
+   "Arbeitstische"
+  ],
+  "7890-CB1B": [
+   "Küchenhelfer",
+   "Küchenhelfer & Kleingeräte"
+  ],
+  "7890-CB3B": [
+   "Küchenhelfer",
+   "Küchenhelfer & Kleingeräte"
+  ],
+  "7890-CBAG": [
+   "Bar & Getränke",
+   "Bar & Eis"
+  ],
+  "7890-CCHCANC": [
+   "Warmhalten & Ausgabe",
+   "Tellerstapler & Tellerwärmer"
+  ],
+  "7890-CCR": [
+   "Küchenhelfer",
+   "Küchenhelfer & Kleingeräte"
+  ],
+  "7890-CDPRE8": [
+   "Warmhalten & Ausgabe",
+   "Kühlbuffet (Eutektik)"
+  ],
+  "7890-CL120": [
+   "Küchenhelfer",
+   "Küchenhelfer & Kleingeräte"
+  ],
+  "7890-CL2PF10": [
+   "Kochen",
+   "Zubehör"
+  ],
+  "7890-CL2PF16": [
+   "Kochen",
+   "Zubehör"
+  ],
+  "7890-CPAFDG": [
+   "Küchenhelfer",
+   "Küchenhelfer & Kleingeräte"
+  ],
+  "7890-CPDSAPI": [
+   "Warmhalten & Ausgabe",
+   "Ausgabe & Buffet"
+  ],
+  "7890-CPFE4": [
+   "Kochen",
+   "Zubehör"
+  ],
+  "7890-CRA": [
+   "Küchenhelfer",
+   "Küchenhelfer & Kleingeräte"
+  ],
+  "7890-CRBC": [
+   "Kochen",
+   "Snackgeräte"
+  ],
+  "7890-CRBCTV300": [
+   "Kochen",
+   "Zubehör"
+  ],
+  "7890-CRBCTV600": [
+   "Kochen",
+   "Zubehör"
+  ],
+  "7890-CRBCTV900": [
+   "Kochen",
+   "Zubehör"
+  ],
+  "7890-CS35": [
+   "Küchenhelfer",
+   "Küchenhelfer & Kleingeräte"
+  ],
+  "7890-CS40": [
+   "Küchenhelfer",
+   "Küchenhelfer & Kleingeräte"
+  ],
+  "7890-CSAP1014C": [
+   "Kühlen",
+   "Kühlvitrinen & Kühltheken"
+  ],
+  "7890-CSAP313C": [
+   "Kühlen",
+   "Kühlvitrinen & Kühltheken"
+  ],
+  "7890-CSAP413": [
+   "Kühlen",
+   "Kühlvitrinen & Kühltheken"
+  ],
+  "7890-CSAP513C": [
+   "Kühlen",
+   "Kühlvitrinen & Kühltheken"
+  ],
+  "7890-CSAP514": [
+   "Kühlen",
+   "Kühlvitrinen & Kühltheken"
+  ],
+  "7890-CSAP514C": [
+   "Kühlen",
+   "Kühlvitrinen & Kühltheken"
+  ],
+  "7890-CSAP613": [
+   "Kühlen",
+   "Kühlvitrinen & Kühltheken"
+  ],
+  "7890-CSAP613C": [
+   "Kühlen",
+   "Kühlvitrinen & Kühltheken"
+  ],
+  "7890-CSAP614C": [
+   "Kühlen",
+   "Kühlvitrinen & Kühltheken"
+  ],
+  "7890-CSAP714": [
+   "Kühlen",
+   "Kühlvitrinen & Kühltheken"
+  ],
+  "7890-CSAP714C": [
+   "Kühlen",
+   "Kühlvitrinen & Kühltheken"
+  ],
+  "7890-CSAP813": [
+   "Kühlen",
+   "Kühlvitrinen & Kühltheken"
+  ],
+  "7890-CSAP813C": [
+   "Kühlen",
+   "Kühlvitrinen & Kühltheken"
+  ],
+  "7890-CSAP814": [
+   "Kühlen",
+   "Kühlvitrinen & Kühltheken"
+  ],
+  "7890-CSAP814C": [
+   "Kühlen",
+   "Kühlvitrinen & Kühltheken"
+  ],
+  "7890-CSAP913C": [
+   "Kühlen",
+   "Kühlvitrinen & Kühltheken"
+  ],
+  "7890-CSBG316": [
+   "Warmhalten & Ausgabe",
+   "Ausgabe & Buffet"
+  ],
+  "7890-CSFRPE2440": [
+   "Kochen",
+   "Pizzaöfen"
+  ],
+  "7890-CSFRPE440": [
+   "Kochen",
+   "Pizzaöfen"
+  ],
+  "7890-CVRS43L": [
+   "Kühlen",
+   "Kühlvitrinen & Kühltheken"
+  ],
+  "7890-CVRS63L": [
+   "Kühlen",
+   "Kühlvitrinen & Kühltheken"
+  ],
+  "7890-CVRS83L": [
+   "Kühlen",
+   "Kühlvitrinen & Kühltheken"
+  ],
+  "7890-CW36": [
+   "Küchenhelfer",
+   "Küchenhelfer & Kleingeräte"
+  ]
+ },
+ "fuesse_ja": [
+  "7890-CPS",
+  "7890-CPSN"
+ ],
+ "fuesse_nein": []
+}

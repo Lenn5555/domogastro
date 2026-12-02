@@ -50,7 +50,9 @@ KORREKTUR = [
     (r"Mischbatterie|Spülbrause|Geschirrbrause|Ofenbrause", "Spülen & Wasser", "Armaturen & Füller", None),
     (r"Luftreiniger|Luftqualität|CO₂-Monitor", "Lüftung", "Luftreiniger & Messgeräte", None),
     (r"\bKorb\b.*Fri(t)?teuse|Gitterrost|Backblech", "Kochen", "Zubehör", "Kochen"),
-    (r"mixer|rührer|mischer(?!.*batterie)|blender|Teigknetmaschine", "Kochen", "Mixer & Rührmaschinen", None),
+    # Lenn 2026-12-02: Teig kneten und ausrollen ist Vorbereitung, nicht Kochen (Pizzeria findet alles an einer Stelle)
+    (r"Teigknet|Teigausroll", "Vorbereitung", "Teigmaschinen", None),
+    (r"mixer|rührer|mischer(?!.*batterie)|blender", "Kochen", "Mixer", None),
     (r"Teigausrollmaschine|Vakuumiergerät", "Vorbereitung", "Maschinen", None),
     (r"Fettabscheider", "Spülen & Wasser", "Fettabscheider", None),
     (r"Waschbecken", "Spülen & Wasser", "Handwaschbecken", None),
@@ -68,24 +70,46 @@ KORREKTUR = [
     (r"Fri(t)?teuse", "Kochen", "Fritteusen", "Kochen"),
     (r"Gasherd|Induktions(herd|platte|kochfeld)|Kochfeld", "Kochen", "Herde & Kochfelder", "Kochen"),
     (r"Heißluftofen|Snack-Ofen", "Kochen", "Heißluft- & Snacköfen", "Kochen"),
-    (r"Pastakocher|Suppentopf", "Kochen", "Kessel, Pastakocher & Kippbratpfannen", "Kochen"),
+    (r"Pastakocher", "Kochen", "Pastakocher", "Kochen"),
+    (r"Suppentopf", "Warmhalten & Ausgabe", "Warmhalteplatten & Bain Marie", "Kochen"),  # zum Warmhalten, wie Suppenwärmer
     (r"Kühltheke|Beistelltisch|Gekühlter Unterbau", "Kühlen", "Kühltische & Saladetten", "Kühlen"),
     (r"Eutecti|Eutekti", "Warmhalten & Ausgabe", "Kühlbuffet (Eutektik)", "Warmhalten & Ausgabe"),
     (r"Display|Buffetanzeige|Büffetanzeige|Auflauf|Ramekin|Ramequin|Glockenbuffet", "Warmhalten & Ausgabe", "Buffet-Displays", "Warmhalten & Ausgabe"),
     (r"Vitrine", "Warmhalten & Ausgabe", "Warmhaltevitrinen", "Warmhalten & Ausgabe"),
     (r"Wärmeschrank|Warmhalteschrank|Wärmeschublade|Beheiz\w* (Wand)?regal", "Warmhalten & Ausgabe", "Wärmeschränke & Wärmeregale", ("Warmhalten & Ausgabe", "Kochen")),
 ]
-UMBENANNT = {("Warmhalten & Ausgabe", "Tellerstapler"): "Tellerstapler & Tellerwärmer", ("Bar & Getränke", "Mixer & Bar"): "Bar & Eis"}
+UMBENANNT = {("Warmhalten & Ausgabe", "Tellerstapler"): "Tellerstapler & Tellerwärmer", ("Bar & Getränke", "Mixer & Bar"): "Bar & Eis",
+             ("Kochen", "Mixer & Rührmaschinen"): "Mixer", ("Kochen", "Kessel, Pastakocher & Kippbratpfannen"): "Pastakocher"}
+# Einzelne Artikel nach Sinn statt Schlagwort (Lenn 2026-12-02, daten/einordnung.json)
+EINORDNUNG = json.loads((ROOT / "daten/einordnung.json").read_text(encoding="utf-8"))
+_KOCHLINIE = re.compile(r"Lini?e (600|700)|Ligne 600", re.I)
 
 
 def _korrigieren(p):
     if p.get("varianten"):
+        return
+    m = _KOCHLINIE.search(p["name"])
+    linie = (m.group(1) or "600") if m else (p["unterkategorie"][-3:] if p["unterkategorie"].startswith("Kochlinie") else None)
+    if linie:  # Module einer Kochlinie passen nur untereinander zusammen (gleiche Tiefe/Höhe) → alle in „Kochlinie 600/700“
+        p["kategorie"], p["unterkategorie"] = "Kochen", f"Kochlinie {linie}"
+        if f"Linie {linie}" not in p["name"]:  # Casselin-Liste kappt Namen bei 80 Zeichen („… HP 80 - Li“)
+            n = re.sub(r"\s*-\s*(L[a-z]*(\s+\d*)?)?$", "", p["name"])
+            n = re.sub(r"Elektrobackofe$", "Elektrobackofen", n)
+            hp = re.search(r"HP(\d+)$", p["sku"])
+            if hp and "HP" not in n:
+                n += f" HP {hp.group(1)}"
+            p["name"] = f"{n} - Linie {linie}"
+        # Casselin-Übersetzung „freistehend“ meint hier Tischgerät ohne Unterbau (Höhe ca. 33–45 cm) → irreführend
+        p["name"] = re.sub(r"^Gasherd, freistehend,", "Gasherd zum Aufstellen,", p["name"])
+        p["name"] = re.sub(r"^Freistehender Elektroherd", "Elektroherd zum Aufstellen", p["name"])
         return
     for muster, kat, unter, nur_in in KORREKTUR:
         if (nur_in is None or p["kategorie"] in ((nur_in,) if isinstance(nur_in, str) else nur_in)) and re.search(muster, p["name"], re.I):
             p["kategorie"], p["unterkategorie"] = kat, unter
             break
     p["unterkategorie"] = UMBENANNT.get((p["kategorie"], p["unterkategorie"]), p["unterkategorie"])
+    if p["sku"] in EINORDNUNG["verschieben"]:
+        p["kategorie"], p["unterkategorie"] = EINORDNUNG["verschieben"][p["sku"]]
 
 
 for _p in PRODUKTE:
@@ -727,11 +751,49 @@ def empfehlungen_berechnen(produkte, anzahl=8):
 EMPFEHLUNG, PRODUKT_VON = {}, {}
 
 
-# Hinweis auf Stellfüße/Einschlagfüße bei beinundfuss.de (Lenn 2026-12-01): bei Möbeln und Standgeräten, wegklickbar, auch im Warenkorb
+# Hinweis auf Stellfüße/Einschlagfüße bei beinundfuss.de (Lenn 2026-12-01): bei Möbeln und Standgeräten, wegklickbar, auch im Warenkorb.
+# Lenn 2026-12-02: bei JEDEM Produkt, das auf dem Boden steht – nach Bauart entschieden, nicht nur nach Unterkategorie.
+# Kein Hinweis bei Tisch-/Aufsatzgeräten, Wandmontage, Einbau, Rollen/fahrbar, Ersatzteilen und Zubehör.
 FUESSE_UK = {"Kühlschränke", "Tiefkühlschränke", "Kühltische & Saladetten", "Bar- & Weinkühlschränke", "Kühlvitrinen & Kühltheken", "Schnellkühler",
              "Arbeitsschränke", "Arbeitstische", "Regale & Untergestelle", "Theken", "Spültische & Spülbecken", "Handwaschbecken",
-             "Geschirr- & Gläserspüler", "Kochlinie 600", "Kochlinie 700", "Kessel, Pastakocher & Kippbratpfannen", "Wärmeschränke & Wärmeregale"}
-_NICHT_FUESSE = re.compile(r"wand|aufsatz|ersatz|dichtung|rollen|radsatz|räder|griff|einlegeboden|rost|abdeckung|deckel|korb|filter", re.I)
+             "Geschirr- & Gläserspüler", "Kochlinie 600", "Kochlinie 700", "Pastakocher", "Wärmeschränke & Wärmeregale"}  # nur noch für den Raumplaner
+_MOEBEL_UK = {"Arbeitsschränke", "Arbeitstische", "Theken", "Spültische & Spülbecken", "Kühlschränke", "Tiefkühlschränke",
+              "Bar- & Weinkühlschränke", "Kühltische & Saladetten", "Geschirr- & Gläserspüler"}  # stehen (fast) immer auf dem Boden
+_NICHT_FUESSE = re.compile(r"\bwand(?!ig)|hängeschrank|rollen\b|rollbar|räder|rädern|\brad\b|fahrbar|mobil|wagen\b|einbau|eingebaut|einschweiß|"
+                           r"abdeckband|\btür für|halter für|fischrost|fleischgrill|korb|körbe|filter für|schubladen für|zum aufstellen|tischgerät|tabletop|"
+                           r"^(glasaufsatz|aufsatz|kühlaufsatzvitrine|deckel|tragerost|tragroste|schiene|gummidichtung|dichtung|ersatz|einlegeboden)", re.I)
+_STAND = re.compile(r"unterbau|untergestell|mit schrank|unterschrank|standgerät|standfritteuse|standversion|ofen\b|"
+                    r"friteuse mit (automatischem|filterung)|druckfritteuse|snack-line", re.I)
+
+
+def _hoehe(p):
+    x = p.get("masse_mm") or (p.get("varianten") or [{}])[0].get("masse_mm") or {}
+    return x.get("hoehe") or 0
+
+
+def braucht_fuesse(p):
+    sku, n, uk = p.get("sku"), p["name"], p["unterkategorie"]
+    if sku in EINORDNUNG["fuesse_ja"]:
+        return True
+    if sku in EINORDNUNG["fuesse_nein"] or _NICHT_FUESSE.search(n):
+        return False
+    if uk in _MOEBEL_UK:
+        return True
+    if uk == "Regale & Untergestelle":
+        return bool(re.match(r"edelstahlregal|untergestell", n, re.I))
+    if uk == "Handwaschbecken":
+        return _hoehe(p) >= 800  # mit Unterschrank/Standfuß; Wandbecken nicht
+    if uk in {"Schnellkühler"}:
+        return _hoehe(p) >= 800
+    if uk == "Kühlvitrinen & Kühltheken":
+        return bool(re.search(r"snack-line", n, re.I)) or _hoehe(p) >= 1300  # Standvitrinen; Tischvitrinen nicht
+    if uk == "Herde & Kochfelder":
+        return bool(_STAND.search(n)) or _hoehe(p) >= 800
+    if uk == "Ausgabe & Buffet":
+        return bool(_STAND.search(n)) or _hoehe(p) >= 1500  # Salz- und Ausgabestationen zum Hinstellen
+    if uk in {"Kochlinie 600", "Kochlinie 700", "Fritteusen", "Grillplatten & Grills", "Warmhalteplatten & Bain Marie", "Abfall"}:
+        return bool(_STAND.search(n)) or (uk == "Abfall" and "schrank" in n.lower())
+    return False
 
 
 # Raumplaner (Lenn 2026-12-01): nur Möbel und größere Geräte, keine Zitronenpresse
@@ -747,10 +809,6 @@ def fuer_planer(p, mm_):
         return False  # Wandregale, Wandhängeschränke: stehen nicht auf dem Boden
     w, d = mm_.get("breite") or 0, mm_.get("tiefe") or 0
     return max(w, d) >= 500 and min(w, d) >= 300
-
-
-def braucht_fuesse(p):
-    return p["unterkategorie"] in FUESSE_UK and not _NICHT_FUESSE.search(p["name"])
 
 
 def fuesse_hinweis(versteckt=False, id_=""):
