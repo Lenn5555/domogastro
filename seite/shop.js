@@ -1084,7 +1084,18 @@
     function merken() { try { sessionStorage.setItem("dg-kueche", JSON.stringify({ verlauf: verlauf, liste: liste })); } catch (e) {} }
     function blase(rolle, text) {
       var b = document.createElement("div"); b.className = "ki-blase ki-" + rolle;
-      String(text).split(/\n{2,}/).forEach(function (abs) { var p = document.createElement("p"); p.textContent = abs; b.appendChild(p); });
+      // einfache Formatierung der KI-Antwort: **fett**, Zeilen mit „- “ als Liste; alles andere als Text (escaped)
+      function fett(t) { return esc(t).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>"); }
+      String(text).split(/\n{2,}/).forEach(function (abs) {
+        var z = abs.split("\n"), liste = z.filter(function (x) { return /^\s*[-•]\s+/.test(x); });
+        if (liste.length) {
+          var kopf = z.filter(function (x) { return !/^\s*[-•]\s+/.test(x); }).join(" ");
+          if (kopf) { var k = document.createElement("p"); k.innerHTML = fett(kopf); b.appendChild(k); }
+          var ul = document.createElement("ul");
+          ul.innerHTML = liste.map(function (x) { return "<li>" + fett(x.replace(/^\s*[-•]\s+/, "")) + "</li>"; }).join("");
+          b.appendChild(ul);
+        } else { var p = document.createElement("p"); p.innerHTML = fett(abs); b.appendChild(p); }
+      });
       box.appendChild(b); return b;
     }
     function unten() { box.scrollTop = box.scrollHeight; }

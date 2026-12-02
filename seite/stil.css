@@ -513,3 +513,4 @@ footer .steuerhinweis{margin-top:24px;font-size:12px;color:var(--mute)}
 .kp-chat .ki-verlauf{flex:1 1 auto;min-height:0}
 .kp-seite .ki-knopf{display:none}
 .kp-chat{padding:0}
+.kp-chat .ki-blase ul{margin:6px 0 0;padding-left:18px}.kp-chat .ki-blase li+li{margin-top:4px}
