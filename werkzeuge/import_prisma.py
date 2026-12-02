@@ -20,7 +20,7 @@ QUELLE = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "intern/prisma/prism
 ZIEL = ROOT / "daten/prisma.json"
 PRAEFIX = "7895-"
 LIEFERZEIT = [5, 10]  # Annahme, bis Lenn die echte Lieferzeit nennt
-HERSTELLER = "Prisma Food"
+HERSTELLER = "Prismafood"  # Schreibweise des Herstellers (Firmenpräsentation 2026-12-02)
 B = "https://domogastro.de/bilder/prisma/"
 
 
@@ -190,7 +190,7 @@ def main():
         produkte.append({
             "sku": PRAEFIX + re.sub(r"[^A-Za-z0-9]+", "-", nr).strip("-").upper(), "gtin": None, "name": name,
             "kategorie": kat, "unterkategorie": unter,
-            "text": (prosa + " " if prosa else "") + f"{name.split(',')[0]} von Prisma Food aus Italien, für Pizzeria, Restaurant und Bäckerei."
+            "text": (prosa + " " if prosa else "") + f"{name.split(',')[0]} von Prismafood aus Italien, für Pizzeria, Restaurant und Bäckerei."
                     + ("" if prosa else " " + "; ".join(mk[:3]) + "."),
             "merkmale": mk[:16], "masse_mm": masse(kurz, lang), "gewicht_kg": float(kg) if kg else None,
             "bilder": bilder_fuer(nr), "preis_netto": float(preis), "bestand": None, "lieferzeit_tage": LIEFERZEIT,

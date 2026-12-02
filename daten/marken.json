@@ -1,5 +1,5 @@
 {
- "_hinweis": "Markenleiste „Unsere Marken“ auf der Startseite und Markenseiten /marke/<slug>/ (Lenn 2026-12-01). Reihenfolge = Reihenfolge in der Leiste. land: de, fr, es, cn (Flaggen in build_site.py). logo: Pfad unter seite/ (leer = Schriftzug). hersteller = Wert im Feld hersteller der Produkte.",
+ "_hinweis": "Markenleiste „Unsere Marken“ auf der Startseite und Markenseiten /marke/<slug>/ (Lenn 2026-12-01). Reihenfolge = Reihenfolge in der Leiste. land: de, fr, es, it, cn (Flaggen in build_site.py). logo: Pfad unter seite/ (leer = Schriftzug). hersteller = Wert im Feld hersteller der Produkte.",
  "marken": [
   {
    "hersteller": "T&S",
@@ -26,6 +26,21 @@
    "lang": [
     "Casselin ist eine französische Marke für Gastronomietechnik. Das Programm deckt fast die ganze Profiküche ab und eignet sich für Restaurants, Imbisse, Cafés und Catering genauso wie für ambitionierte Köche zu Hause.",
     "Bei uns finden Sie von Casselin die Kochlinien 600 und 700, Herde, Fritteusen, Grillplatten und Snackgeräte, Geräte für Ausgabe und Buffet, Wärmelampen, Kühltische, Saladetten und Kühlvitrinen sowie Geschirrspüler und Vorbereitungsgeräte."
+   ]
+  },
+  {
+   "hersteller": "Prismafood",
+   "name": "Prismafood",
+   "slug": "prismafood",
+   "land": "it",
+   "land_name": "Italien",
+   "logo": "bilder/marken/prismafood.png",
+   "kurz": "Pizzaöfen, Teigkneter und Teigausroller aus Valvasone, Italien.",
+   "lang": [
+    "Prismafood ist ein italienischer Hersteller von Technik für Pizzerien und die Gastronomie. Das Unternehmen wurde 2006 gegründet, beschäftigt nach eigenen Angaben rund 100 Mitarbeiter und fertigt am Firmensitz in Valvasone in der Provinz Pordenone.",
+    "Weil Entwicklung, Metallverarbeitung und Qualitätskontrolle im eigenen Werk liegen, behält Prismafood die Fertigung selbst in der Hand. Die Geräte sind auf den täglichen Profi-Einsatz ausgelegt: robust gebaut, einfach zu bedienen und gut zu reinigen.",
+    "Bei uns finden Sie von Prismafood elektrische Pizzaöfen der Serien Profi, Valvasone, Special und Virtuoso (Euronorm), auch mit Vollschamott-Backkammer, die Gas-Pizzaöfen GASLine, Spiral-Teigknetmaschinen mit festem oder abnehmbarem Kessel sowie Teigausroller der Serien Prisma und Roma, teils mit Touch-&-Go-Steuerung.",
+    "Prismafood hat ein Lager in Deutschland. Teigknetmaschinen, Teigausroller und ausgewählte Pizzaöfen sind dort laut Hersteller direkt verfügbar."
    ]
   },
   {

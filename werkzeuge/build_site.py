@@ -557,6 +557,9 @@ def flagge(land, titel=""):
     if land == "es":
         inhalt = '<rect width="3" height="2" fill="#AA151B"/><rect y="0.5" width="3" height="1" fill="#F1BF00"/>'
         return f'<svg class="flagge" viewBox="0 0 3 2" role="img" aria-label="{e(titel)}">{t}{inhalt}</svg>'
+    if land == "it":
+        inhalt = '<rect width="1" height="2" fill="#009246"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#CE2B37"/>'
+        return f'<svg class="flagge" viewBox="0 0 3 2" role="img" aria-label="{e(titel)}">{t}{inhalt}</svg>'
     if land == "cn":
         inhalt = '<rect width="30" height="20" fill="#EE1C25"/>' + _stern(5, 5, 3)
         for x, y in [(10, 2), (12, 4), (12, 7), (10, 9)]:  # kleine Sterne zeigen mit einer Spitze zum großen Stern
