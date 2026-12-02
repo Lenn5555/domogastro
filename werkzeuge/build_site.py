@@ -572,7 +572,7 @@ KARTEN = json.loads((ROOT / "daten/karten.json").read_text(encoding="utf-8"))
 
 
 def herkunftskarte(hersteller):
-    """Kleine Landkarte mit Stecknadel auf dem Firmensitz des Herstellers (Lenn 2026-12-02). Nur für Marken mit sitz."""
+    """Landkarte mit Stecknadel auf dem Firmensitz, auf der Markenseite (Lenn 2026-12-02). Nur für Marken mit sitz."""
     m = next((x for x in MARKEN if x["hersteller"] == hersteller), None)
     k = m and KARTEN.get(m["land"])
     if not k or not m.get("sitz"):
@@ -586,7 +586,7 @@ def herkunftskarte(hersteller):
     return (f'<div class="herkunft"><svg viewBox="0 0 {k["b"]} {k["h"]}" role="img" aria-label="Karte {e(m["land_name"])}, Firmensitz {e(s["ort"])}">'
             f'<path d="{k["pfad"]}" class="land"/>{nadel}</svg>'
             f'<div><span class="klein">Firmensitz des Herstellers</span><b>{e(ort)}</b>'
-            f'<a href="{u("/marke/" + m["slug"] + "/")}">Mehr über {e(m["name"])} →</a></div></div>')
+            f'</div></div>')
 
 
 def marken_logo(m):
@@ -634,6 +634,7 @@ def markenseite(m, produkte):
     inhalt = f"""<div class="seite g"><div class="in">
 <nav class="pfad"><a href="{u('/')}">Start</a> › <a href="{u('/marken/')}">Unsere Marken</a> › {e(m['name'])}</nav>
 <div class="marke-kopf">{flagge(m['land'], m['land_name'])}<div>{f"<span class=logo>{marken_logo(m)}</span>" if m.get("logo") else ""}<h1 class="titel">{e(m['name'])}</h1><p class="klein">Herkunft: {e(m['land_name'])}</p></div></div>
+{herkunftskarte(m['hersteller'])}
 <div class="marke-text">{lang}</div>
 <div class="werkzeug"><div class="chips">{chips}</div>
 <label style="display:flex;gap:8px;align-items:center;margin-left:auto">Sortieren <select id="sortierung"><option value="name">Name</option><option value="preis-auf">Preis aufsteigend</option><option value="preis-ab">Preis absteigend</option></select></label></div>
@@ -818,7 +819,7 @@ def produktseite(p):
 <div class="status-zeile"><span class="lieferzeit">{e(lz)}</span></div>
 {kauf}{hinweis}
 <ul class="merkmale">{''.join(f'<li>{e(x)}</li>' for x in p['merkmale'])}</ul>
-<table class="tabelle">{tabelle}</table>{herkunftskarte(p['hersteller'])}</div>
+<table class="tabelle">{tabelle}</table></div>
 <div class="beschreibung"><h2 class="titel" style="font-size:28px">Beschreibung</h2>{text}</div>
 <div class="bewertungen" id="bewertungen"><h2 class="titel" style="font-size:28px">Bewertungen <span class="schnitt sterne"></span></h2>
 <div class="liste"></div>

@@ -174,8 +174,8 @@ select,input[type=text],input[type=email],input[type=password],input[type=tel],i
 .tabelle th,.tabelle td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--n2);vertical-align:top}
 .tabelle th{color:var(--soft);font-weight:600;width:40%}
 /* Herkunftskarte (Lenn 2026-12-02) */
-.herkunft{display:flex;gap:16px;align-items:center;margin:18px 0 0;padding:12px 14px;background:var(--n2);border:1px solid var(--n3);border-radius:14px}
-.herkunft svg{width:96px;height:96px;flex:none;overflow:visible}
+.herkunft{display:inline-flex;gap:18px;align-items:center;margin:0 0 24px;padding:12px 14px;background:var(--n2);border:1px solid var(--n3);border-radius:14px}
+.herkunft svg{width:140px;height:140px;flex:none;overflow:visible}
 .herkunft .land{fill:var(--n3);stroke:var(--cyan);stroke-width:1.2;stroke-linejoin:round}
 .herkunft .kopf{fill:var(--cyan);stroke:var(--n0);stroke-width:1.2}
 .herkunft .loch{fill:var(--n0)}
