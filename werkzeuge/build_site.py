@@ -37,6 +37,14 @@ for _p in PRODUKTE:
 # Artikel, die ganz aus dem Shop sollen (Lenn 2026-12-01, daten/entfernt.txt; Daten bleiben, Zeile löschen holt sie zurück)
 _WEG = {z.split("#")[0].strip() for z in (ROOT / "daten/entfernt.txt").read_text(encoding="utf-8").splitlines()} - {""}
 PRODUKTE = [_p for _p in PRODUKTE if _p["sku"] not in _WEG]
+# Tote Bildlinks weglassen, Produkte ganz ohne Bild ausblenden (Lenn 2026-12-02, daten/tote-bilder.txt aus Workflow „Bilder prüfen“)
+_TOT = {z.split("#")[0].strip() for z in (ROOT / "daten/tote-bilder.txt").read_text(encoding="utf-8").splitlines()} - {""}
+for _p in PRODUKTE:
+    _p["bilder"] = [b for b in _p.get("bilder") or [] if b not in _TOT]
+    for _v in _p.get("varianten") or []:
+        if _v.get("bilder"):
+            _v["bilder"] = [b for b in _v["bilder"] if b not in _TOT]
+PRODUKTE = [_p for _p in PRODUKTE if _p["bilder"]]
 # Artikel, die der Lieferant gerade nicht liefern kann: sichtbar, aber nicht bestellbar (Lenn 2026-12-01, daten/ausverkauft.txt)
 _AUS = {z.split("#")[0].strip() for z in (ROOT / "daten/ausverkauft.txt").read_text(encoding="utf-8").splitlines()} - {""}
 for _p in PRODUKTE:

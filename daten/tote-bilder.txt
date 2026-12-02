@@ -1,0 +1,26 @@
+# Bildlinks, die beim Lieferanten nicht mehr laden (Workflow „Bilder prüfen“, 2026-12-02). Werden im Shop weggelassen;
+# Produkte ohne ein einziges Bild sind ausgeblendet (Lenn 2026-12-02). Zeile löschen, wenn das Bild wieder da ist.
+https://ts-systemtechnik.de/wp-content/uploads/2017/10/05_7801R300PJzeichnung.png
+https://ts-systemtechnik.de/wp-content/uploads/2020/03/Sp%C3%BClbrausen_mit_Auslaufhahn_Zeichnung.png
+https://ts-systemtechnik.de/wp-content/uploads/2022/12/IP0006_data.png
+https://ts-systemtechnik.de/wp-content/uploads/2022/12/IP0080-data-1.png
+https://ts-systemtechnik.de/wp-content/uploads/2022/12/IP0080-data-2.png
+https://ts-systemtechnik.de/wp-content/uploads/2023/01/Elektro-Grillplatte_600_glatt-gerillt.png
+https://ts-systemtechnik.de/wp-content/uploads/2023/01/Kochserie.png
+https://ts-systemtechnik.de/wp-content/uploads/2023/06/7860-AR19-1103.png
+https://ts-systemtechnik.de/wp-content/uploads/2024/04/21.284.png
+https://ts-systemtechnik.de/wp-content/uploads/2024/04/40.345_Data.png
+https://ts-systemtechnik.de/wp-content/uploads/2024/05/50.3584_Data.png
+https://www.casselin.com/catalogue/images/C6PASFRG66.jpg
+https://www.casselin.com/catalogue/images/CL12DL1L.pdf
+https://www.casselin.com/catalogue/images/CL12NI250ML.pdf
+https://www.casselin.com/catalogue/images/CL4LLLVA5L.pdf
+https://www.casselin.com/catalogue/images/CL4LLRLVA5L.pdf
+https://www.casselin.com/catalogue/images/CL4LRLALV5L.pdf
+https://www.casselin.com/catalogue/images/CL4NF5L.pdf
+https://www.casselin.com/catalogue/images/CL6LLLV1L.pdf
+https://www.casselin.com/catalogue/images/CL6NPAS850ML.pdf
+https://www.skyrainbowgermany.com/skyrainbow_products/productimages/THASR66-1.png
+https://www.skyrainbowgermany.com/skyrainbow_products/productimages/THASR67-1.png
+https://www.skyrainbowgermany.com/skyrainbow_products/productimages/THSK10-1.jpg
+https://www.skyrainbowgermany.com/skyrainbow_products/productimages/THWSR84-1.png
