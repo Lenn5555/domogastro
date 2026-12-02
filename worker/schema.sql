@@ -143,3 +143,6 @@ CREATE TABLE IF NOT EXISTS wertgutscheine (
   code TEXT PRIMARY KEY, partner_id INTEGER, auszahlung_id INTEGER, wert REAL NOT NULL, rest REAL NOT NULL, erstellt TEXT NOT NULL
 );
 CREATE TABLE IF NOT EXISTS wertgutschein_einloesungen (nr TEXT PRIMARY KEY, code TEXT NOT NULL, betrag REAL NOT NULL, datum TEXT NOT NULL);
+
+-- Aufrufe je Seite (Lenn 2026-12-02): nur Tag, Pfad (eine Seite des Shops) und Anzahl; keine IP, keine Kennung
+CREATE TABLE IF NOT EXISTS seitenaufrufe (tag TEXT NOT NULL, pfad TEXT NOT NULL, n INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (tag, pfad));

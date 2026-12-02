@@ -98,7 +98,7 @@ async function verteilen(request, env, ctx) {
     case "POST /beraten": return beratenAnfrage(env, d, request);
     case "POST /planen": return planenAnfrage(env, d, request);
     case "GET /verwaltung": await shop.verwaltungPruefen(env, request); return shop.verwaltungListe(env);
-    case "POST /zaehlen": return statistik.zaehlen(env, String(d.e || ""), String(d.q || ""), d.k);
+    case "POST /zaehlen": return statistik.zaehlen(env, String(d.e || ""), String(d.q || ""), d.k, String(d.p || ""));
     case "GET /verwaltung/statistik": await shop.verwaltungPruefen(env, request); return statistik.verwaltungStatistik(env);
     case "GET /verwaltung/partner": await shop.verwaltungPruefen(env, request); return partner.verwaltungListe(env);
     case "POST /verwaltung/partner": await shop.verwaltungPruefen(env, request); return partner.verwaltungAktion(env, ctx, d);

@@ -316,7 +316,7 @@
   }
 
   /* ---------- 3D-Ansicht (lädt three.js erst beim ersten Klick) ---------- */
-  var ansicht3d = false, modul3d = null, laedt3d = false;
+  var ansicht3d = false, modul3d = null, laedt3d = false, warteZeichnen = false;
   function dreiD() {
     var ziel = $(".pl-3d", box);
     if (!modul3d) {
@@ -330,10 +330,18 @@
       w: plan.w, d: plan.d,
       teile: plan.t.map(function (t) {
         var g = teilInfo(t), s = mass(t);
-        return { x: t.x, y: t.y, r: t.r, sw: s.w, sd: s.d, w: g.w, d: g.d, h: g.h || 0, n: g.n,
+        return { idx: plan.t.indexOf(t), gewaehlt: plan.t.indexOf(t) === wahl, x: t.x, y: t.y, r: t.r, sw: s.w, sd: s.d, w: g.w, d: g.d, h: g.h || 0, n: g.n,
           typ: istWand(t) ? "wand" : t.i === "tuer" ? "tuer" : t.i === "frei" ? "frei" : oben(t) ? "oben" : "geraet",
           foto: g.b && DG.api ? DG.api + "/bild?u=" + encodeURIComponent(g.b) : "" };
       })
+    }, {
+      // Verschieben direkt in 3D: gleiche Regeln wie im Grundriss (Einrasten an Wänden und Nachbarn)
+      waehlen: function (i) { if (wahl !== i) { wahl = i; zeichnen(); } },
+      schieben: function (i, x, y) {
+        var t = plan.t[i]; if (!t) return;
+        var s = mass(t); t.x = x - s.w / 2; t.y = y - s.d / 2; einrasten(t);
+        if (!warteZeichnen) { warteZeichnen = true; requestAnimationFrame(function () { warteZeichnen = false; zeichnen(); }); }
+      }
     });
   }
 

@@ -199,8 +199,21 @@
       ${s.koerbe?.length ? `<details><summary>Warenkörbe einzeln (30 Tage)</summary><table class="v-tabelle"><tr><th>Tag</th><th></th><th>Wert netto</th><th>Artikel</th></tr>
         ${s.koerbe.map((k) => `<tr><td>${new Date(k.tag + "T12:00:00").toLocaleDateString("de-DE", { weekday: "short", day: "2-digit", month: "2-digit" })}</td><td>${k.ereignis === "kasse" ? "Kasse" : "Warenkorb"}</td><td>${euro(k.netto)}</td>
         <td>${k.artikel.map((a) => `${a.menge}× ${esc(a.n)}`).join("<br>")}</td></tr>`).join("")}</table></details>` : ""}
+      <p id="v-seiten"><b>Aufrufe je Seite</b> <span class="klein">(gezählt seit ${s.seitenAb ? new Date(s.seitenAb + "T12:00:00").toLocaleDateString("de-DE") : "heute"})</span></p>
+      ${s.bereiche?.length ? `<table class="v-tabelle"><tr><th>Bereich</th><th>7 Tage</th><th>30 Tage</th><th>verschiedene Seiten</th></tr>
+        ${s.bereiche.map((b) => `<tr><td>${esc(b.bereich)}</td><td>${b[7]}</td><td>${b[30]}</td><td>${b.seiten}</td></tr>`).join("")}</table>
+        <details open><summary>Einzelne Seiten (meistbesuchte zuerst)</summary>
+        <p><input type="search" id="v-seiten-filter" placeholder="Filtern, z. B. marke, raumplaner, fritteuse" style="width:100%;max-width:420px"></p>
+        <table class="v-tabelle" id="v-seiten-tab"><tr><th>Seite</th><th>Bereich</th><th>7 Tage</th><th>30 Tage</th></tr>
+        ${s.seiten.map((x) => `<tr data-such="${esc((x.pfad + " " + x.name + " " + x.bereich).toLowerCase())}"><td><a href="${esc(x.pfad)}" target="_blank" rel="noopener">${esc(x.name || x.pfad)}</a>${x.name ? `<br><span class="klein">${esc(x.pfad)}</span>` : ""}</td><td>${esc(x.bereich)}</td><td>${x[7]}</td><td>${x[30]}</td></tr>`).join("")}</table></details>`
+        : '<p class="klein">Noch keine Zahlen je Seite. Die Zählung läuft ab jetzt.</p>'}
       ${tage ? `<details><summary>Tage einzeln</summary><table class="v-tabelle"><tr><th>Tag</th>${SCHRITTE.map(([, n]) => `<th>${n}</th>`).join("")}</tr>${tage}</table></details>` : "<p class=\"klein\">Noch keine Zahlen.</p>"}`;
   }
+  document.addEventListener("input", (ev) => {
+    if (ev.target.id !== "v-seiten-filter") return;
+    const q = ev.target.value.trim().toLowerCase();
+    document.querySelectorAll("#v-seiten-tab tr[data-such]").forEach((tr) => { tr.hidden = q && !tr.dataset.such.includes(q); });
+  });
   // Newsletter: nur bestätigte Adressen (Double-Opt-in) mit Nachweis; CSV für einen späteren Versanddienst
   const csvFeld = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
   async function newsletterLaden() {

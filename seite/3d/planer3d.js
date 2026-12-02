@@ -8,6 +8,10 @@ import { RoomEnvironment } from "./RoomEnvironment.js";
 
 const RAUMHOEHE = 2600, WAND = 120, HAUBE_UNTEN = 2000;
 let szene, kamera, renderer, steuerung, gruppe, behaelter, waende = [], laeuft = false, ersteAnsicht = true, letzteGroesse = "";
+// Verschieben in 3D (Lenn 2026-12-02): Gerät anfassen → auf dem Boden ziehen; der Planer rastet ein und prüft Überschneidungen
+let rueckruf = {}, greifbar = [], zieh = null;
+const strahl = new THREE.Raycaster(), zeiger = new THREE.Vector2(), bodenEbene = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0), treffer = new THREE.Vector3();
+const AUSWAHL = new THREE.LineBasicMaterial({ color: 0x22c3e6 });
 const texturen = new Map();
 
 function material(farbe, metall = 0.55, rau = 0.38) {
@@ -57,6 +61,13 @@ function aufbauen(ziel) {
   szene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
   szene.environmentIntensity = 0.55;
   kamera = new THREE.PerspectiveCamera(45, 1.5, 50, 200000);
+  // vor OrbitControls anmelden, damit ein Griff auf ein Gerät das Drehen der Kamera abschaltet
+  const flaeche = renderer.domElement;
+  flaeche.addEventListener("pointerdown", greifen);
+  flaeche.addEventListener("pointermove", ziehen);
+  flaeche.addEventListener("pointerup", loslassen);
+  flaeche.addEventListener("pointercancel", loslassen);
+  flaeche.addEventListener("pointermove", (ev) => { if (!zieh) flaeche.style.cursor = treffen(ev) ? "grab" : ""; });
   steuerung = new OrbitControls(kamera, renderer.domElement);
   steuerung.enableDamping = true;
   steuerung.maxPolarAngle = Math.PI * 0.49;
@@ -78,6 +89,40 @@ function groesse() {
   renderer.setSize(w, h, false);
   renderer.domElement.style.width = "100%"; renderer.domElement.style.height = "100%";
   kamera.aspect = w / h; kamera.updateProjectionMatrix(); zeichnen();
+}
+
+function strahlVon(ev) {
+  const r = renderer.domElement.getBoundingClientRect();
+  zeiger.set(((ev.clientX - r.left) / r.width) * 2 - 1, -((ev.clientY - r.top) / r.height) * 2 + 1);
+  strahl.setFromCamera(zeiger, kamera);
+}
+function treffen(ev) {
+  strahlVon(ev);
+  const t = strahl.intersectObjects(greifbar.filter((g) => g.visible), true)[0];
+  if (!t) return null;
+  let o = t.object; while (o && o.userData.idx === undefined) o = o.parent;
+  return o || null;
+}
+function greifen(ev) {
+  if (ev.button !== 0 && ev.pointerType === "mouse") return;
+  const o = treffen(ev);
+  if (!o) return;
+  if (!strahl.ray.intersectPlane(bodenEbene, treffer)) return;
+  steuerung.enabled = false;
+  zieh = { idx: o.userData.idx, dx: treffer.x - o.userData.x, dy: treffer.z - o.userData.y, id: ev.pointerId };
+  renderer.domElement.setPointerCapture(ev.pointerId);
+  renderer.domElement.style.cursor = "grabbing";
+  if (rueckruf.waehlen) rueckruf.waehlen(o.userData.idx);
+}
+function ziehen(ev) {
+  if (!zieh || ev.pointerId !== zieh.id) return;
+  strahlVon(ev);
+  if (!strahl.ray.intersectPlane(bodenEbene, treffer)) return;
+  if (rueckruf.schieben) rueckruf.schieben(zieh.idx, treffer.x - zieh.dx, treffer.z - zieh.dy);
+}
+function loslassen(ev) {
+  if (!zieh || (ev && ev.pointerId !== zieh.id)) return;
+  zieh = null; steuerung.enabled = true; renderer.domElement.style.cursor = "";
 }
 
 function kiste(w, h, d, mat) {
@@ -119,7 +164,7 @@ function flaeche(t, farbe, deckkraft) {
 
 function bauen(daten) {
   if (gruppe) { szene.remove(gruppe); gruppe.traverse((o) => { if (o.geometry) o.geometry.dispose(); }); }
-  gruppe = new THREE.Group(); waende = [];
+  gruppe = new THREE.Group(); waende = []; greifbar = [];
   const W = daten.w, D = daten.d;
   // Boden (Fliesen-Raster 0,5 m)
   const boden = new THREE.Mesh(new THREE.PlaneGeometry(W, D), new THREE.MeshStandardMaterial({ color: 0x8f99a5, roughness: 0.8 }));
@@ -149,6 +194,14 @@ function bauen(daten) {
     huelle.add(obj);
     if (t.typ !== "wand" && t.typ !== "tuer" && t.typ !== "frei") obj.rotation.y = -t.r * Math.PI / 180;
     huelle.position.set(t.x + t.sw / 2, 0, t.y + t.sd / 2);
+    huelle.userData = { idx: t.idx, x: t.x, y: t.y };
+    if (t.gewaehlt) {
+      const hoch = t.typ === "wand" ? RAUMHOEHE : t.typ === "tuer" || t.typ === "frei" ? 20 : t.typ === "oben" ? HAUBE_UNTEN + (t.h || 450) : (t.h || 850);
+      const rahmen = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(t.sw + 30, hoch + 30, t.sd + 30)), AUSWAHL);
+      rahmen.position.y = hoch / 2; rahmen.raycast = () => {};
+      huelle.add(rahmen);
+    }
+    greifbar.push(huelle);
     gruppe.add(huelle);
   });
   szene.add(gruppe);
@@ -180,7 +233,8 @@ function zeichnen() {
   });
 }
 
-export function zeigen(ziel, daten) {
+export function zeigen(ziel, daten, rueck) {
+  rueckruf = rueck || {};
   if (!renderer) aufbauen(ziel);
   groesse();
   bauen(daten);

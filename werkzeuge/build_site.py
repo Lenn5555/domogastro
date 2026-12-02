@@ -477,7 +477,7 @@ verschieben und drehen. Am Ende legen Sie alles mit einem Klick in den Warenkorb
 </aside>
 <div class="pl-mitte"><div class="pl-ansicht" role="group" aria-label="Ansicht"><button type="button" data-v="2d" aria-pressed="true">2D-Grundriss</button><button type="button" data-v="3d" aria-pressed="false">3D-Ansicht</button></div>
 <div class="pl-flaeche"></div><div class="pl-3d" hidden></div>
-<p class="klein pl-tipp3d" hidden>Mit der Maus drehen (linke Taste), verschieben (rechte Taste) und zoomen (Mausrad), auf dem Handy mit einem oder zwei Fingern. Verschieben und Drehen der Geräte geht im 2D-Grundriss. Die Geräte sind maßgenaue Körper mit dem Produktfoto, keine exakten 3D-Modelle.</p><p class="klein pl-tipp">Raster: 0,5 m. Geräte rasten an Wänden und aneinander ein. Rot = überschneidet sich, steht in einer Wand oder außerhalb. Hauben (gestrichelt, blau) hängen über den Geräten und dürfen darüber liegen.</p></div>
+<p class="klein pl-tipp3d" hidden>Mit der Maus drehen (linke Taste), verschieben (rechte Taste) und zoomen (Mausrad), auf dem Handy mit einem oder zwei Fingern. Geräte, Türen und Wandstücke können Sie direkt anfassen und auf dem Boden verschieben. Drehen und Entfernen geht rechts im Kasten oder mit der Taste R. Die Geräte sind maßgenaue Körper mit dem Produktfoto, keine exakten 3D-Modelle.</p><p class="klein pl-tipp">Raster: 0,5 m. Geräte rasten an Wänden und aneinander ein. Rot = überschneidet sich, steht in einer Wand oder außerhalb. Hauben (gestrichelt, blau) hängen über den Geräten und dürfen darüber liegen.</p></div>
 <aside class="pl-rechts">
 <div class="kasten pl-wahl"></div>
 <div class="kasten"><b><span class="pl-nr">3</span>. Ihre Liste</b><div class="pl-liste"></div>
@@ -1054,6 +1054,7 @@ def main():
     kat_von = {x["s"]: x["k"] for x in liste}  # Kategorie je Produkt: Bestandskunden-Werbung nur zu ähnlichen Produkten (§ 7 Abs. 3 UWG)
     katalog = {"artikel": {sku: {"n": a["n"], "p": a["p"], "s": a["s"], "g": a["g"], "sp": a["sp"], "el": a["el"], **({"zu": a["zu"], "ve": a["ve"]} if a.get("zu") else {}), "k": kat_von.get(a["s"], "")} for sku, a in artikel.items()},
                "produkte": {x["s"]: x["skus"] for x in liste}}
+    (worker / "seiten.json").write_text(json.dumps(sorted(set(SEITEN)), ensure_ascii=False, separators=(",", ":")), encoding="utf-8")  # Seitenstatistik
     (worker / "katalog.json").write_text(json.dumps(katalog, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     # Katalog für den KI-Berater: nur öffentliche Angaben (Name, Kategorie, Hersteller, Merkmale, Maße, Netto-Preis)
     def merkmalText(p):

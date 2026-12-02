@@ -10,4 +10,5 @@ worker/src/katalog.json
 worker/src/texte.json
 worker/src/berater.json
 worker/src/planer.json
+worker/src/seiten.json
 seite/rechnen.js

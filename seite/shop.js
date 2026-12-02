@@ -25,6 +25,7 @@
   function zaehlen(e, q, mitKorb) {
     if (!DG.api || navigator.webdriver || /^\/verwaltung/.test(location.pathname)) return;
     var daten = { e: e, q: q || "" };
+    if (e === "seite") { var pf = location.pathname; if (B && pf.indexOf(B) === 0) pf = pf.slice(B.length) || "/"; daten.p = pf; }
     if (mitKorb) daten.k = korb().map(function (p) { return [p.sku, p.menge]; });
     var body = JSON.stringify(daten);
     try { if (navigator.sendBeacon && navigator.sendBeacon(DG.api + "/zaehlen", new Blob([body], { type: "text/plain" }))) return; } catch (x) {}
