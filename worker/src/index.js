@@ -8,6 +8,7 @@
 // Zeitplan:   täglich fällige Bitten um Bewertung verschicken (wrangler.toml [triggers])
 // Bild:       GET /bild?u=… (Produktfoto mit CORS für den 3D-Raumplaner)
 // Berater:    GET /beraten (eingerichtet?), POST /beraten (KI-Produktberater mit Claude, Schlüssel ANTHROPIC_API_KEY)
+// Küche:      POST /kueche (Küche mit KI planen: Rückfragen, dann Einkaufsliste mit Artikelnummern)
 // Newsletter:  POST /newsletter/anmelden, /newsletter/bestaetigen, /newsletter/abmelden; POST /newsletter/ein-klick?s=… (Mailprogramm, RFC 8058)
 // Partner:    GET /partner, POST /partner/werden, PUT /partner/auszahlung, POST /partner/auszahlen (mit Konto); Verwaltung: GET/POST /verwaltung/partner
 // Verwaltung: GET /verwaltung, GET /verwaltung/newsletter, POST /verwaltung/status, /verwaltung/bewertung (Schlüssel VERWALTUNG_SCHLUESSEL)
@@ -17,6 +18,7 @@ import * as shop from "./shop.js";
 import Anthropic from "@anthropic-ai/sdk";
 import * as berater from "./berater.js";
 import * as planer from "./planen.js";
+import * as kueche from "./kuechenplanung.js";
 import * as widerruf from "./widerruf.js";
 import * as newsletter from "./newsletter.js";
 import * as statistik from "./statistik.js";
@@ -97,6 +99,7 @@ async function verteilen(request, env, ctx) {
     case "GET /beraten": return { aktiv: Boolean(env.ANTHROPIC_API_KEY) };
     case "POST /beraten": return beratenAnfrage(env, d, request);
     case "POST /planen": return planenAnfrage(env, d, request);
+    case "POST /kueche": return kuecheAnfrage(env, d, request);
     case "GET /verwaltung": await shop.verwaltungPruefen(env, request); return shop.verwaltungListe(env);
     case "POST /zaehlen": return statistik.zaehlen(env, String(d.e || ""), String(d.q || ""), d.k, String(d.p || ""));
     case "GET /verwaltung/statistik": await shop.verwaltungPruefen(env, request); return statistik.verwaltungStatistik(env);
@@ -125,6 +128,23 @@ async function planenAnfrage(env, d, request) {
     return await planer.planen(berater.neuerClient(env), anfrage, env.MODELL || undefined);
   } catch (err) {
     console.error("Planen:", err instanceof Anthropic.APIError ? `${err.status} ${err.message}` : err);
+    throw new Fehler("Die KI-Planung ist gerade nicht erreichbar. Bitte später noch einmal versuchen.", err instanceof Anthropic.RateLimitError ? 429 : 502);
+  }
+}
+
+// „Küche mit KI planen“ (Lenn 2026-12-02): Gespräch mit Rückfragen → Einkaufsliste für den Warenkorb
+async function kuecheAnfrage(env, d, request) {
+  const verlauf = berater.verlaufPruefen(d);
+  if (!verlauf) throw new Fehler("Bitte beschreiben Sie, was Sie vorhaben.");
+  if (!env.ANTHROPIC_API_KEY) throw new Fehler("Die KI-Planung ist noch nicht eingerichtet.", 503);
+  if (env.BERATER_BREMSE) {
+    const ip = request.headers.get("CF-Connecting-IP") || "unbekannt";
+    if (!(await env.BERATER_BREMSE.limit({ key: `kueche:${ip}` })).success) throw new Fehler("Zu viele Anfragen auf einmal. Bitte kurz warten.", 429);
+  }
+  try {
+    return await kueche.planen(berater.neuerClient(env), verlauf, d.liste, env.MODELL || undefined);
+  } catch (err) {
+    console.error("Küche:", err instanceof Anthropic.APIError ? `${err.status} ${err.message}` : err);
     throw new Fehler("Die KI-Planung ist gerade nicht erreichbar. Bitte später noch einmal versuchen.", err instanceof Anthropic.RateLimitError ? 429 : 502);
   }
 }

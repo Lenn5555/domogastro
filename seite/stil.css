@@ -487,3 +487,29 @@ footer .steuerhinweis{margin-top:24px;font-size:12px;color:var(--mute)}
 @media (max-width:900px){.pl-3d{aspect-ratio:4/3}}
 @media print{.pl-ansicht,.pl-3d,.pl-tipp3d{display:none!important}.pl-flaeche{display:block!important}}
 @media (max-width:640px){.marken-raster{grid-template-columns:1fr 1fr;gap:12px}.marken-raster .marke-karte{padding:12px;gap:8px}.marken-raster .marke-karte .kurz{font-size:13px}.marken-raster .logo-bild{max-height:36px;max-width:100%}}
+
+/* Küche mit KI planen (Lenn 2026-12-02) */
+.kp-intro{max-width:760px;color:var(--soft);margin:6px 0 20px}
+.kp{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:20px;align-items:start}
+.kp[hidden]{display:none}
+.kp-chat{display:flex;flex-direction:column;height:min(680px,calc(100dvh - 140px));background:var(--n1);border:1px solid var(--n3);border-radius:18px;overflow:hidden}
+.kp-chat .ki-blase{max-width:85%;font-size:15px}
+.kp-liste{background:var(--n1);border:1px solid var(--n3);border-radius:18px;padding:16px;position:sticky;top:16px;max-height:calc(100dvh - 32px);overflow:auto}
+.kp-liste h2{font-size:20px;margin:0 0 12px}
+.kp-zeile{display:grid;grid-template-columns:56px 1fr 58px 28px;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--n3)}
+.kp-bild{width:56px;height:56px;border-radius:10px;background:#fff;display:grid;place-items:center;overflow:hidden}
+.kp-bild img{width:100%;height:100%;object-fit:contain}
+.kp-text{display:flex;flex-direction:column;gap:2px;font-size:14px;line-height:1.3;min-width:0}
+.kp-text a{color:var(--ink)}
+.kp-preis{font-weight:700;font-size:14px}
+.kp-menge{width:58px;padding:6px;border-radius:8px}
+.kp-weg{font-size:22px;line-height:1;color:var(--soft);width:28px;height:28px;border-radius:50%}
+.kp-weg:hover{color:var(--ink);background:var(--n3)}
+.kp-summe{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;margin:14px 0}
+.kp-summe[hidden]{display:none}
+.kp-summe b{font-size:22px}
+.kp-korb{width:100%}
+@media (max-width:860px){.kp{grid-template-columns:1fr}.kp-liste{position:static;max-height:none}.kp-chat{height:min(560px,calc(100dvh - 120px))}}
+.kp-chat .ki-verlauf{flex:1 1 auto;min-height:0}
+.kp-seite .ki-knopf{display:none}
+.kp-chat{padding:0}

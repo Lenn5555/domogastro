@@ -1070,6 +1070,98 @@
     if (offen) auf(true);
   }
 
+  /* ---------- Küche mit KI planen (Lenn 2026-12-02, Server: POST /kueche) ----------
+     Gespräch mit Rückfragen; die Einkaufsliste kommt als [{sku, menge, zweck}] und lässt sich anpassen.
+     Stand nur in sessionStorage (dg-kueche), nichts auf dem Server. */
+  function kuechePlanen() {
+    var wurzel = $("#kp"); if (!wurzel) return;
+    document.body.classList.add("kp-seite"); // eigener Chat auf der Seite, kein zweiter „Frag Domo“-Knopf
+    var box = $(".ki-verlauf", wurzel), form = $(".ki-form", wurzel), feld = $("#kp-text"), senden = $("button", form);
+    var posBox = $(".kp-pos", wurzel), summe = $(".kp-summe", wurzel), knopf = $(".kp-korb", wurzel), fertig = $(".kp-fertig", wurzel);
+    var start = box.innerHTML;
+    var stand = (function () { try { return JSON.parse(sessionStorage.getItem("dg-kueche")) || {}; } catch (e) { return {}; } })();
+    var verlauf = stand.verlauf || [], liste = stand.liste || [];
+    function merken() { try { sessionStorage.setItem("dg-kueche", JSON.stringify({ verlauf: verlauf, liste: liste })); } catch (e) {} }
+    function blase(rolle, text) {
+      var b = document.createElement("div"); b.className = "ki-blase ki-" + rolle;
+      String(text).split(/\n{2,}/).forEach(function (abs) { var p = document.createElement("p"); p.textContent = abs; b.appendChild(p); });
+      box.appendChild(b); return b;
+    }
+    function unten() { box.scrollTop = box.scrollHeight; }
+    function stueck(a, sku) { return window.DGR && DGR.stueckpreis ? DGR.stueckpreis(DG.aktion, a.p, null, sku) : a.p; }
+    function listeZeichnen() {
+      fertig.hidden = true;
+      if (!liste.length) {
+        posBox.innerHTML = '<p class="klein">Noch leer. Sobald Domo genug weiß, erscheint hier die Liste.</p>';
+        summe.hidden = true; knopf.disabled = true; return;
+      }
+      index().then(function (ix) {
+        liste = liste.filter(function (p) { return ix.artikel[p.sku] && ix.artikel[p.sku].p; });
+        var netto = 0;
+        posBox.innerHTML = liste.map(function (p, i) {
+          var a = ix.artikel[p.sku], st = stueck(a, p.sku); netto += st * p.menge;
+          var link = B + "/produkt/" + a.s + "/";
+          return '<div class="kp-zeile"><a class="kp-bild" href="' + link + '" target="_blank" rel="noopener">' + (a.b ? '<img src="' + esc(a.b) + '" alt="" loading="lazy">' : "") + "</a>" +
+            '<div class="kp-text"><a href="' + link + '" target="_blank" rel="noopener">' + esc(a.n) + "</a>" +
+            (p.zweck ? '<span class="klein">' + esc(p.zweck) + "</span>" : "") + '<span class="kp-preis">' + preisText(st * p.menge) + "</span></div>" +
+            '<label class="sr" for="kp-m' + i + '">Menge</label><input id="kp-m' + i + '" class="kp-menge" type="number" min="1" max="99" value="' + p.menge + '" data-i="' + i + '">' +
+            '<button type="button" class="kp-weg" data-i="' + i + '" aria-label="Aus der Liste nehmen">×</button></div>';
+        }).join("");
+        $(".kp-betrag", summe).textContent = preisText(netto);
+        $(".steuer", summe).textContent = steuerText();
+        summe.hidden = false; knopf.disabled = false; merken();
+      });
+    }
+    posBox.addEventListener("change", function (e) {
+      if (!e.target.classList.contains("kp-menge")) return;
+      liste[Number(e.target.dataset.i)].menge = Math.max(1, Math.min(99, parseInt(e.target.value, 10) || 1)); merken(); listeZeichnen();
+    });
+    posBox.addEventListener("click", function (e) {
+      var b = e.target.closest(".kp-weg"); if (!b) return;
+      var i = Number(b.dataset.i);
+      liste = liste.filter(function (p, j) { return j !== i; }); merken(); listeZeichnen();
+    });
+    knopf.addEventListener("click", function () {
+      liste.forEach(function (p) { inDenKorb(p.sku, p.menge); });
+      fertig.hidden = false; knopf.disabled = true;
+    });
+    function chipsBinden() {
+      $$(".ki-chips button", box).forEach(function (x) { x.addEventListener("click", function () { fragen(x.textContent); }); });
+    }
+    function zeichnen() {
+      box.innerHTML = start;
+      var c = $(".ki-chips", box); if (c && verlauf.length) c.parentNode.removeChild(c);
+      verlauf.forEach(function (m) { blase(m.rolle, m.text); });
+      chipsBinden(); unten(); listeZeichnen();
+    }
+    function fragen(text) {
+      text = text.trim(); if (!text || senden.disabled) return;
+      var c = $(".ki-chips", box); if (c) c.parentNode.removeChild(c);
+      verlauf.push({ rolle: "kunde", text: text }); merken();
+      blase("kunde", text); feld.value = "";
+      var warte = blase("berater", "Domo überlegt … (das kann ein paar Sekunden dauern)"); warte.classList.add("ki-warte");
+      senden.disabled = true; unten();
+      api("/kueche", { verlauf: verlauf, liste: liste.map(function (p) { return { sku: p.sku, menge: p.menge }; }) }).then(function (d) {
+        warte.parentNode.removeChild(warte);
+        verlauf.push({ rolle: "berater", text: d.antwort });
+        if (d.liste && d.liste.length) liste = d.liste;
+        merken(); blase("berater", d.antwort); listeZeichnen();
+      }).catch(function (err) {
+        warte.parentNode.removeChild(warte); verlauf.pop(); merken();
+        var f = blase("berater", err.message === "offline" ? "Die KI-Planung ist noch nicht freigeschaltet." : err.message); f.classList.add("ki-fehler");
+        feld.value = text;
+      }).then(function () { senden.disabled = false; unten(); feld.focus(); });
+    }
+    $(".ki-neu", wurzel).addEventListener("click", function () { verlauf = []; liste = []; merken(); zeichnen(); feld.focus(); });
+    form.addEventListener("submit", function (e) { e.preventDefault(); fragen(feld.value); });
+    feld.addEventListener("keydown", function (e) { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); fragen(feld.value); } });
+    document.addEventListener("dg:modus", listeZeichnen);
+    zeichnen();
+    api("/beraten").then(function (d) { if (!d.aktiv) throw new Error("aus"); }).catch(function () {
+      wurzel.hidden = true; $(".kp-aus").hidden = false;
+    });
+  }
+
   /* ---------- Newsletter (Double-Opt-in, Lenn 2026-11-24) ---------- */
   function newsletter() {
     document.querySelectorAll(".nl-form").forEach(function (f) {
@@ -1122,5 +1214,5 @@
   if (!einwilligung()) banner(false);
   else { googleLaden(); if (partnerAusLink && einwilligung().partner === undefined) banner(true); else partnerMerken(); }
   besuchZaehlen();
-  fuesseHinweis(); markenband(); produktseite(); startseiteAuswahl(); kategorieseite(); suchseite(); kasse(); bestellseite(); widerrufseite(); kontoseite(); berater(); newsletter();
+  fuesseHinweis(); markenband(); produktseite(); startseiteAuswahl(); kategorieseite(); suchseite(); kasse(); bestellseite(); widerrufseite(); kontoseite(); berater(); kuechePlanen(); newsletter();
 })();

@@ -258,6 +258,7 @@ RECHT = ROOT / "daten/rechtstexte"
 BASIS = os.environ.get("SITE_BASIS", "").rstrip("/")
 # Raumplaner vorerst offline (Lenn 2026-12-02): kein Menüpunkt, keine Seite. True = wieder an, Code bleibt vollständig.
 RAUMPLANER = False
+KP_TITEL = "Küche mit KI planen"  # Lenn 2026-12-02: Gespräch mit Domo → Einkaufsliste → Warenkorb
 API = (os.environ.get("SITE_API") or CFG.get("api", "")).rstrip("/")
 CNAME = (ROOT / "CNAME").read_text(encoding="utf-8").strip() if (ROOT / "CNAME").exists() else ""
 SITE_URL = f"https://{CNAME}" if CNAME else "https://lenn5555.github.io/domogastro"
@@ -368,6 +369,7 @@ def seite(titel, inhalt, pfad, beschreibung="", aktiv="", index=True):
         SEITEN.append(pfad)
     nav = "".join(f'<a href="{u("/" + slug(k) + "/")}"{" aria-current=page" if k == aktiv else ""}>{e(k)}</a>' for k in kategorien())
     nav += f'<a href="{u("/stellfuesse/")}"{" aria-current=page" if aktiv == BF_TITEL else ""}>{e(BF_TITEL)}</a>'
+    nav += f'<a href="{u("/kueche-planen/")}"{" aria-current=page" if aktiv == KP_TITEL else ""}>{e(KP_TITEL)}</a>'
     if RAUMPLANER:
         nav += f'<a href="{u("/raumplaner/")}"{" aria-current=page" if aktiv == "Raumplaner" else ""}>Raumplaner</a>'
     dg = {"mwst": CFG["mwst"], "modus": CFG["standard_modus"], "api": API, "mail": CFG["anfrage_email"], "basis": BASIS, "versand": LAENDER, "ads": CFG.get("google_ads_id", ""), "adsKauf": CFG.get("google_ads_kauf_label", ""), "aktion": AKTION, "v": STAND}
@@ -395,7 +397,7 @@ def seite(titel, inhalt, pfad, beschreibung="", aktiv="", index=True):
 <footer class="fuss g"><div class="in">{newsletter_fuss()}<div class="spalten">
 <div><img src="{u('/logo.svg')}" alt="Domo Gastro"><p>Zuhause in der Gastronomie. Profigeräte, Ausstattung und Zubehör für Gastronomie, Hotellerie und alle, die zu Hause wie Profis kochen.</p><p>{e(CFG['betreiber_zeile'])}</p><p class="klein">WEEE-Reg.-Nr. {e(CFG['weee'])}</p></div>
 <div><h3>Shop</h3><ul>{''.join(f'<li><a href="{u("/" + slug(k) + "/")}">{e(k)}</a></li>' for k in kategorien())}</ul></div>
-<div><h3>Service</h3><ul><li><a href="{u('/konto/')}">Kundenkonto</a></li><li><a href="{u('/bestellung/')}">Bestellung verfolgen</a></li><li><a href="{u('/widerrufen/')}">Vertrag widerrufen</a></li><li><a href="{u('/versand/')}">Versand und Zahlung</a></li><li><a href="{u('/kontakt/')}">Kontakt</a></li><li><a href="{u('/newsletter/')}">Newsletter</a></li>{f'<li><a href="{u("/raumplaner/")}">Raumplaner</a></li>' if RAUMPLANER else ""}<li><a href="{u('/partnerprogramm/')}">Partnerprogramm</a></li><li><a href="{u('/karriere/')}">Karriere</a></li><li><a href="#" class="einw-oeffnen">Cookie-Einstellungen</a></li></ul></div>
+<div><h3>Service</h3><ul><li><a href="{u('/konto/')}">Kundenkonto</a></li><li><a href="{u('/bestellung/')}">Bestellung verfolgen</a></li><li><a href="{u('/widerrufen/')}">Vertrag widerrufen</a></li><li><a href="{u('/versand/')}">Versand und Zahlung</a></li><li><a href="{u('/kontakt/')}">Kontakt</a></li><li><a href="{u('/newsletter/')}">Newsletter</a></li><li><a href="{u('/kueche-planen/')}">Küche mit KI planen</a></li>{f'<li><a href="{u("/raumplaner/")}">Raumplaner</a></li>' if RAUMPLANER else ""}<li><a href="{u('/partnerprogramm/')}">Partnerprogramm</a></li><li><a href="{u('/karriere/')}">Karriere</a></li><li><a href="#" class="einw-oeffnen">Cookie-Einstellungen</a></li></ul></div>
 <div><h3>Rechtliches</h3><ul><li><a href="{u('/impressum/')}">Impressum</a></li><li><a href="{u('/datenschutz/')}">Datenschutz</a></li><li><a href="{u('/agb/')}">AGB</a></li><li><a href="{u('/widerruf/')}">Widerrufsbelehrung</a></li><li><a href="{u('/entsorgung/')}">Entsorgung und Batterien</a></li></ul></div>
 </div><p class="steuerhinweis"></p></div></footer>
 </body></html>"""
@@ -458,6 +460,31 @@ def karriere_seite():
             f'<p><a class="btn pri" href="{e(link)}">Jetzt bewerben</a></p>'
             f'</div>'
             f'</div></div>')
+
+
+def kueche_planen_seite():
+    beispiele = ["Ich eröffne einen Imbiss mit Pommes, Currywurst und Burgern.", "Kleine Pizzeria, etwa 80 Pizzen am Abend, 400 V vorhanden.",
+                 "Café mit Frühstück und Kuchen, Theke 3 m lang.", "Ausstattung für eine Hotelküche, Budget 15.000 € netto."]
+    chips = "".join(f'<button type="button">{e(b)}</button>' for b in beispiele)
+    return f"""<div class="seite g"><div class="in kp-in"><nav class="pfad"><a href="{u('/')}">Start</a> › {e(KP_TITEL)}</nav>
+<h1 class="titel">{e(KP_TITEL)}</h1>
+<p class="kp-intro">Erzählen Sie Domo, was Sie vorhaben: welcher Betrieb, was auf der Karte steht, wie viel Platz und welche Anschlüsse Sie haben.
+Domo fragt nach, was noch fehlt, und stellt Ihnen eine Einkaufsliste aus unserem Sortiment zusammen. Die Liste können Sie anpassen und mit einem Klick in den Warenkorb legen.</p>
+<div id="kp" class="kp">
+<section class="kp-chat" aria-label="Gespräch mit Domo">
+<div class="ki-kopf"><img src="{u('/bilder/domo-koch.webp')}" alt=""><div><b>Domo</b><span>Ihr Küchenplaner</span></div><button type="button" class="ki-neu" title="Neu beginnen">Neu</button></div>
+<div class="ki-verlauf" aria-live="polite"><div class="ki-blase ki-berater"><p>Hallo, ich bin Domo. Was möchten Sie einrichten? Je mehr Sie mir erzählen, desto besser passt die Liste.</p></div><div class="ki-chips">{chips}</div></div>
+<form class="ki-form"><label class="sr" for="kp-text">Ihre Nachricht</label><textarea id="kp-text" rows="3" maxlength="1500" placeholder="z. B. Imbiss mit Pommes und Burgern, 3 m Wand, 400 V"></textarea><button>Senden</button></form>
+<p class="ki-hinweis">KI-Antworten können Fehler enthalten. Verbindlich sind die Produktseiten. Bitte keine persönlichen Daten eingeben. <a href="{u('/datenschutz/#ki-berater')}">Datenschutz</a></p>
+</section>
+<aside class="kp-liste" aria-label="Einkaufsliste"><h2>Ihre Einkaufsliste</h2>
+<div class="kp-pos"><p class="klein">Noch leer. Sobald Domo genug weiß, erscheint hier die Liste.</p></div>
+<div class="kp-summe" hidden><span>Summe</span><b class="kp-betrag"></b><span class="steuer klein"></span></div>
+<button type="button" class="btn pri kp-korb" disabled>Alles in den Warenkorb</button>
+<p class="klein kp-fertig" hidden>Liegt im Warenkorb. <a href="{u('/warenkorb/')}">Zum Warenkorb</a></p>
+</aside></div>
+<p class="klein kp-aus" hidden>Die KI-Planung ist gerade nicht verfügbar. Schreiben Sie uns gern, was Sie vorhaben: <a href="mailto:{CFG['anfrage_email']}">{CFG['anfrage_email']}</a></p>
+</div></div>"""
 
 
 def planer_seite():
@@ -1024,6 +1051,8 @@ def main():
     if RAUMPLANER:
         schreib("/raumplaner/", seite("Raumplaner für Gastroküche und Theke | Domo Gastro", planer_seite(), "/raumplaner/",
                                    "Gastroküche online planen: Raum anlegen, Geräte maßstabsgetreu platzieren, Liste mit Preisen in den Warenkorb.", "Raumplaner"))
+    schreib("/kueche-planen/", seite(f"{KP_TITEL}: Gastroküche zusammenstellen | Domo Gastro", kueche_planen_seite(), "/kueche-planen/",
+                                     "Beschreiben Sie Ihren Betrieb, Domo fragt nach und stellt eine Einkaufsliste mit Geräten aus unserem Shop zusammen, direkt in den Warenkorb.", KP_TITEL))
     schreib("/karriere/", seite("Karriere | Domo Gastro", karriere_seite(), "/karriere/",
                                  "Jobs bei Domo Gastro in Pfungstadt: Keine passende Stelle dabei? Bewirb dich trotzdem."))
     schreib("/suche/", seite("Suche | Domo Gastro", suche(), "/suche/", index=False))
