@@ -848,8 +848,9 @@ def vertrauensleiste():
     marken = ", ".join(f'<a href="{u("/marke/" + m["slug"] + "/")}">{e(m["name"])}</a>' for m in MARKEN[:4])
     at = any((p.get("versand_zuschlag") or {}).get("AT") for p in PRODUKTE)
     punkte = [
-        (ic('<path d="M7 4h4l2 6-3 2a13 13 0 0 0 6 6l2-3 6 2v4a2 2 0 0 1-2 2A19 19 0 0 1 5 6a2 2 0 0 1 2-2z"/>'),
-         "Persönliche Beratung aus Deutschland", '<a href="tel:+496157808700">Telefon +49 (0)6157 8087 0</a>'),
+        (ic('<path d="M5 5h18a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H12l-5 4v-4H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><path d="M9 11h.01M14 11h.01M19 11h.01"/>'),
+         "Beratung durch Domo, Service aus Deutschland",  # Lenn 2026-12-02: beraten soll die KI, Telefon nur bei Problemen
+         f'<a href="{u("/kueche-planen/")}">Küche mit KI planen</a> · bei Problemen <a href="tel:+496157808700">06157 8087 0</a>'),
         (ic('<path d="M14 3l3 6.5 7 .8-5.2 4.8 1.4 7L14 18.6 7.8 22l1.4-7L4 10.3l7-.8z"/>'),
          "Ausgewählte Hersteller", f'{marken} <a href="{u("/marken/")}">und weitere</a>'),
         (ic('<path d="M4 14V5a1 1 0 0 1 1-1h9l10 10-10 10z"/><circle cx="9.5" cy="9.5" r="1.8"/>'),
