@@ -184,11 +184,58 @@
   "7890-CW36": [
    "Küchenhelfer",
    "Küchenhelfer & Kleingeräte"
+  ],
+  "7890-CSFRPE432": [
+   "Kochen",
+   "Pizzaöfen"
+  ],
+  "7890-CSFRPE2432": [
+   "Kochen",
+   "Pizzaöfen"
+  ],
+  "7890-CSFRPE632": [
+   "Kochen",
+   "Pizzaöfen"
+  ],
+  "7890-CSFRPE2632": [
+   "Kochen",
+   "Pizzaöfen"
+  ],
+  "7890-CSFRPE435G430": [
+   "Kochen",
+   "Pizzaöfen"
+  ],
+  "7890-CSFRPE2435": [
+   "Kochen",
+   "Pizzaöfen"
+  ],
+  "7890-CSFRPE635G630": [
+   "Kochen",
+   "Pizzaöfen"
+  ],
+  "7890-CSFRPE2635": [
+   "Kochen",
+   "Pizzaöfen"
+  ],
+  "7890-CSFRPG930": [
+   "Kochen",
+   "Pizzaöfen"
   ]
  },
  "fuesse_ja": [
   "7890-CPS",
-  "7890-CPSN"
+  "7890-CPSN",
+  "7890-CSFRPE432",
+  "7890-CSFRPE2432",
+  "7890-CSFRPE632",
+  "7890-CSFRPE2632",
+  "7890-CSFRPE435G430",
+  "7890-CSFRPE2435",
+  "7890-CSFRPE635G630",
+  "7890-CSFRPE2635",
+  "7890-CSFRPG930",
+  "7890-CSFRPE440",
+  "7890-CSFRPE2440"
  ],
  "fuesse_nein": []
 }

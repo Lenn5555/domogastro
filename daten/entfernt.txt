@@ -32,13 +32,4 @@
 7890-CFRPG430  # → GASLine4
 7890-CFRPG630  # → GASLine6
 7890-CFRPG930  # → GASLine9
-# Lenn 2026-12-02 (Kategorien-Durchsicht): Ofenhalter für Casselin-Pizzaöfen, die durch Prisma ersetzt und nicht mehr im Shop sind
-7890-CSFRPE2432  # Ofen CFRPE2432 entfernt
-7890-CSFRPE2435  # Ofen CFRPE2435 entfernt
-7890-CSFRPE2632  # Ofen CFRPE2632 entfernt
-7890-CSFRPE2635  # Ofen CFRPE2635 entfernt
-7890-CSFRPE432  # Ofen CFRPE432 entfernt
-7890-CSFRPE435G430  # Öfen CFRPE435/CFRPG430 entfernt
-7890-CSFRPE632  # Ofen CFRPE632 entfernt
-7890-CSFRPE635G630  # Öfen CFRPE635/CFRPG630 entfernt
-7890-CSFRPG930  # Ofen CFRPG930 entfernt
+# (Ofenhalter wieder im Shop als „Untergestell für Pizzaofen …“, Lenn 2026-12-02: Prismafood-Öfen sind baugleich)
