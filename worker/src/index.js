@@ -146,7 +146,7 @@ async function beratenAnfrage(env, d, request) {
   }
 }
 
-const BILD_HOSTS = ["ts-systemtechnik.de", "www.ts-systemtechnik.de", "www.casselin.com", "casselin.com", "www.skyrainbowgermany.com", "skyrainbowgermany.com"];
+const BILD_HOSTS = ["ts-systemtechnik.de", "www.ts-systemtechnik.de", "www.casselin.com", "casselin.com", "www.skyrainbowgermany.com", "skyrainbowgermany.com", "domogastro.de"];
 
 async function bildHolen(request, ctx) {
   let ziel;

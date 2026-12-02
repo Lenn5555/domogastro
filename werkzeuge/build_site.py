@@ -22,6 +22,8 @@ CFG = json.loads((ROOT / "daten/site.json").read_text(encoding="utf-8"))
 PRODUKTE = json.loads((ROOT / "daten/produkte.json").read_text(encoding="utf-8"))["produkte"]
 # Casselin-Sortiment (Lenn 2026-11-30, aus werkzeuge/import_casselin.py). „ausverkauft“: sichtbar, aber nicht bestellbar.
 PRODUKTE += json.loads((ROOT / "daten/casselin.json").read_text(encoding="utf-8"))["produkte"]
+# Prisma Food: Pizzaöfen, Teigkneter, Teigausroller (Lenn 2026-12-02, aus werkzeuge/import_prisma.py; ersetzt Casselin-Gegenstücke)
+PRODUKTE += json.loads((ROOT / "daten/prisma.json").read_text(encoding="utf-8"))["produkte"]
 # Serviceroboter (Lenn 2026-11-30, von ts-systemtechnik.de übernommen)
 PRODUKTE += json.loads((ROOT / "daten/roboter.json").read_text(encoding="utf-8"))["produkte"]
 # Mischbatterien, die im Metro-Export fehlten (Lenn 2026-12-01, von ts-systemtechnik.de übernommen)
