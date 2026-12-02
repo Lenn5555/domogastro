@@ -1,5 +1,5 @@
 {
- "_hinweis": "Markenleiste „Unsere Marken“ auf der Startseite und Markenseiten /marke/<slug>/ (Lenn 2026-12-01). Reihenfolge = Reihenfolge in der Leiste. land: de, fr, es, it, cn (Flaggen in build_site.py). logo: Pfad unter seite/ (leer = Schriftzug). hersteller = Wert im Feld hersteller der Produkte.",
+ "_hinweis": "Markenleiste „Unsere Marken“ auf der Startseite und Markenseiten /marke/<slug>/ (Lenn 2026-12-01). Reihenfolge = Reihenfolge in der Leiste. land: de, fr, es, it, cn (Flaggen in build_site.py). logo: Pfad unter seite/ (leer = Schriftzug). hersteller = Wert im Feld hersteller der Produkte. sitz: Firmensitz des Herstellers (Ort, lat, lon) für die Herkunftskarte; Umrisse in daten/karten.json (werkzeuge/karten_bauen.py).",
  "marken": [
   {
    "hersteller": "T&S",
@@ -13,7 +13,12 @@
     "T&S ist unsere eigene Marke aus Pfungstadt in Südhessen. Unter T&S führen wir Ausstattung für die Profiküche, die wir selbst auswählen und betreuen.",
     "Das Sortiment reicht von Abzugshauben, teils in Südhessen gefertigt, über Arbeitstische, Regale, Schränke und Spültische aus Edelstahl bis zu Kühltischen, Saladetten, Kühlvitrinen, Tellerstaplern, Wärmebrücken und Armaturen.",
     "Bei Fragen zu Maßen, Anschlüssen oder Zubehör beraten wir Sie direkt, denn hinter T&S stehen wir selbst."
-   ]
+   ],
+   "sitz": {
+    "ort": "Pfungstadt",
+    "lat": 49.8058,
+    "lon": 8.6031
+   }
   },
   {
    "hersteller": "Casselin",
@@ -26,7 +31,12 @@
    "lang": [
     "Casselin ist eine französische Marke für Gastronomietechnik. Das Programm deckt fast die ganze Profiküche ab und eignet sich für Restaurants, Imbisse, Cafés und Catering genauso wie für ambitionierte Köche zu Hause.",
     "Bei uns finden Sie von Casselin die Kochlinien 600 und 700, Herde, Fritteusen, Grillplatten und Snackgeräte, Geräte für Ausgabe und Buffet, Wärmelampen, Kühltische, Saladetten und Kühlvitrinen sowie Geschirrspüler und Vorbereitungsgeräte."
-   ]
+   ],
+   "sitz": {
+    "ort": "Corbas bei Lyon",
+    "lat": 45.6676,
+    "lon": 4.9019
+   }
   },
   {
    "hersteller": "Prismafood",
@@ -41,7 +51,12 @@
     "Weil Entwicklung, Metallverarbeitung und Qualitätskontrolle im eigenen Werk liegen, behält Prismafood die Fertigung selbst in der Hand. Die Geräte sind auf den täglichen Profi-Einsatz ausgelegt: robust gebaut, einfach zu bedienen und gut zu reinigen.",
     "Bei uns finden Sie von Prismafood elektrische Pizzaöfen der Serien Profi, Valvasone, Special und Virtuoso (Euronorm), auch mit Vollschamott-Backkammer, die Gas-Pizzaöfen GASLine, Spiral-Teigknetmaschinen mit festem oder abnehmbarem Kessel sowie Teigausroller der Serien Prisma und Roma, teils mit Touch-&-Go-Steuerung.",
     "Prismafood hat ein Lager in Deutschland. Teigknetmaschinen, Teigausroller und ausgewählte Pizzaöfen sind dort laut Hersteller direkt verfügbar."
-   ]
+   ],
+   "sitz": {
+    "ort": "Valvasone (Pordenone)",
+    "lat": 45.996,
+    "lon": 12.866
+   }
   },
   {
    "hersteller": "Lacor",
@@ -54,7 +69,12 @@
    "lang": [
     "Lacor ist ein spanischer Hersteller von Küchengeräten und Ausstattung für Gastronomie und Haushalt.",
     "Bei uns führen wir von Lacor vor allem Mixer und Rührmaschinen, Küchenhelfer und Kleingeräte, Geräte für Bar und Eis, Kaffee und Heißgetränke, Warmhalteplatten und Bain Marie sowie Heizstrahler für Terrasse und Raum."
-   ]
+   ],
+   "sitz": {
+    "ort": "Bergara (Baskenland)",
+    "lat": 43.117,
+    "lon": -2.413
+   }
   },
   {
    "hersteller": "Mediclinics",
@@ -67,7 +87,12 @@
    "lang": [
     "Mediclinics ist ein spanischer Hersteller für Waschraum- und Hygieneausstattung.",
     "Für Gästetoiletten, Personalräume und Küchen führen wir von Mediclinics Händetrockner, Seifen- und Papierspender, Abfallbehälter und weiteres Zubehör für den Waschraum."
-   ]
+   ],
+   "sitz": {
+    "ort": "Barcelona",
+    "lat": 41.3874,
+    "lon": 2.1686
+   }
   },
   {
    "hersteller": "Keenon",
@@ -80,7 +105,12 @@
    "lang": [
     "Keenon Robotics ist ein Hersteller von Servicerobotern aus China. Die Roboter fahren selbstständig durch Gastraum, Flur und Küche.",
     "Wir führen von Keenon Servierroboter, die Speisen und Geschirr zu den Tischen bringen, sowie Liefer-, Hotel- und Transportroboter. Gern beraten wir Sie, welches Modell zu Ihren Räumen passt."
-   ]
+   ],
+   "sitz": {
+    "ort": "Shanghai",
+    "lat": 31.2304,
+    "lon": 121.4737
+   }
   }
  ]
 }

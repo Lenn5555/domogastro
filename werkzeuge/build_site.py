@@ -568,6 +568,27 @@ def flagge(land, titel=""):
     return ""
 
 
+KARTEN = json.loads((ROOT / "daten/karten.json").read_text(encoding="utf-8"))
+
+
+def herkunftskarte(hersteller):
+    """Kleine Landkarte mit Stecknadel auf dem Firmensitz des Herstellers (Lenn 2026-12-02). Nur für Marken mit sitz."""
+    m = next((x for x in MARKEN if x["hersteller"] == hersteller), None)
+    k = m and KARTEN.get(m["land"])
+    if not k or not m.get("sitz"):
+        return ""
+    s = m["sitz"]
+    x = (s["lon"] - k["lon0"]) * k["c"] * k["k"] + k["b"] / 2
+    y = (k["lat0"] - s["lat"]) * k["k"] + k["h"] / 2
+    nadel = (f'<g class="nadel" transform="translate({x:.1f} {y:.1f})"><ellipse cx="0" cy="0" rx="5" ry="2" class="schatten"/>'
+             f'<path d="M0 0C-2-7-9-11-9-18a9 9 0 0 1 18 0c0 7-7 11-9 18z" class="kopf"/><circle cx="0" cy="-18" r="3.4" class="loch"/></g>')
+    ort = f'{s["ort"]}, {m["land_name"]}'
+    return (f'<div class="herkunft"><svg viewBox="0 0 {k["b"]} {k["h"]}" role="img" aria-label="Karte {e(m["land_name"])}, Firmensitz {e(s["ort"])}">'
+            f'<path d="{k["pfad"]}" class="land"/>{nadel}</svg>'
+            f'<div><span class="klein">Firmensitz des Herstellers</span><b>{e(ort)}</b>'
+            f'<a href="{u("/marke/" + m["slug"] + "/")}">Mehr über {e(m["name"])} →</a></div></div>')
+
+
 def marken_logo(m):
     if m.get("logo"):
         return f'<img class="logo-bild" src="{u("/" + m["logo"])}" alt="{e(m["name"])}" loading="lazy">'
@@ -797,7 +818,7 @@ def produktseite(p):
 <div class="status-zeile"><span class="lieferzeit">{e(lz)}</span></div>
 {kauf}{hinweis}
 <ul class="merkmale">{''.join(f'<li>{e(x)}</li>' for x in p['merkmale'])}</ul>
-<table class="tabelle">{tabelle}</table></div>
+<table class="tabelle">{tabelle}</table>{herkunftskarte(p['hersteller'])}</div>
 <div class="beschreibung"><h2 class="titel" style="font-size:28px">Beschreibung</h2>{text}</div>
 <div class="bewertungen" id="bewertungen"><h2 class="titel" style="font-size:28px">Bewertungen <span class="schnitt sterne"></span></h2>
 <div class="liste"></div>
@@ -817,6 +838,27 @@ def produktseite(p):
 <p>Bewerten kann jede Person, ohne Kauf, ohne Kundenkonto und auf Wunsch ohne E-Mail-Adresse. Bewertungen erscheinen sofort. Das Zeichen „Verifizierter Kauf“ erhalten nur Bewertungen, bei denen wir den Kauf dieses Produkts bei uns geprüft haben: über das Kundenkonto, mit dem das Produkt gekauft und bezahlt wurde, oder über den persönlichen Link in unserer E-Mail nach der Lieferung. Bei allen anderen Bewertungen prüfen wir nicht, ob die Person das Produkt gekauft oder genutzt hat. Die E-Mail-Adresse veröffentlichen wir nicht. Wir zeigen positive wie negative Bewertungen und löschen nur Beiträge, die gegen unsere Regeln verstoßen oder erkennbar gefälscht sind. Für Bewertungen gewähren wir keine Gegenleistung; ältere Bewertungen, für die wir uns bis zum 24.11.2026 mit einem Gutschein bedankt haben, sind gekennzeichnet.</p></details></div>
 </article>{empfehlung_html(p)}</div></div>"""
     return seite(f"{p['name']} | Domo Gastro", inhalt, f"/produkt/{p['slug']}/", p["text"][:155], p["kategorie"])
+
+
+def vertrauensleiste():
+    """Schmale Leiste unter dem Startbild (Lenn 2026-12-02). Aussagen geprüft: keine UVP-Streichpreise, Streichpreise nur
+    während einer befristeten Aktion (aktion.json), AT frei außer Skyrainbow-Zuschlag (daher Sternchen)."""
+    ic = lambda d: f'<svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{d}</svg>'
+    marken = ", ".join(f'<a href="{u("/marke/" + m["slug"] + "/")}">{e(m["name"])}</a>' for m in MARKEN[:4])
+    at = any((p.get("versand_zuschlag") or {}).get("AT") for p in PRODUKTE)
+    punkte = [
+        (ic('<path d="M7 4h4l2 6-3 2a13 13 0 0 0 6 6l2-3 6 2v4a2 2 0 0 1-2 2A19 19 0 0 1 5 6a2 2 0 0 1 2-2z"/>'),
+         "Persönliche Beratung aus Deutschland", '<a href="tel:+496157808700">Telefon +49 (0)6157 8087 0</a>'),
+        (ic('<path d="M14 3l3 6.5 7 .8-5.2 4.8 1.4 7L14 18.6 7.8 22l1.4-7L4 10.3l7-.8z"/>'),
+         "Ausgewählte Hersteller", f'{marken} <a href="{u("/marken/")}">und weitere</a>'),
+        (ic('<path d="M4 14V5a1 1 0 0 1 1-1h9l10 10-10 10z"/><circle cx="9.5" cy="9.5" r="1.8"/>'),
+         "Ehrliche Preise", "Keine durchgestrichenen UVPs, keine Dauer-Rabatte"),
+        (ic('<path d="M2 8h14v11H2zM16 12h5l4 4v3h-9z"/><circle cx="7" cy="21" r="2.3"/><circle cx="20" cy="21" r="2.3"/>'),
+         "Versandkostenfrei" + ("*" if at else ""), "in Deutschland und Österreich"),
+    ]
+    html = "".join(f'<li>{i}<div><b>{t}</b><span>{z}</span></div></li>' for i, t, z in punkte)
+    fuss = ('<p class="vl-fuss">* Österreich: Bei einzelnen Artikeln kommt ein Frachtzuschlag hinzu, er steht dann auf der Produktseite.</p>' if at else "")
+    return f'<section class="vertrauen g" aria-label="Darauf können Sie sich verlassen"><div class="in"><ul>{html}</ul>{fuss}</div></section>'
 
 
 def startseite(nach_kat):
@@ -839,6 +881,7 @@ def startseite(nach_kat):
 <div class="domo"><div class="domo-figur" data-ruhe="{u('/bilder/domo-ruhe.mp4')}" data-winken="{u('/bilder/domo-winken.mp4')}" data-lauf-start="{u('/bilder/domo-lauf-start.mp4')}" data-lauf="{u('/bilder/domo-lauf.mp4')}" data-lauf-ende="{u('/bilder/domo-lauf-ende.mp4')}"><img src="{u('/bilder/domo-start.webp')}" alt="Domo, das Erdmännchen von Domo Gastro, als Koch" width="552" height="1000" fetchpriority="high"><canvas width="1700" height="1000" aria-hidden="true"></canvas></div></div>
 <script src="{uv('/domo.js')}" defer></script>
 </div></div>
+{vertrauensleiste()}
 <div class="leiste g"><div class="in"><span>Für Restaurants</span><span>Für Hotels</span><span>Für Cafés</span><span>Für Imbisse</span><span>Für Catering</span><span>Für Zuhause</span></div></div>
 <section class="g" id="auswahl"><div class="in"><div class="sh"><h2>Ausgewählte Produkte</h2></div><div class="raster">{''.join(karte(p) for p in ausgewaehlt[:10])}</div></div></section>
 {markenleiste()}
