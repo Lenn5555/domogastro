@@ -226,12 +226,30 @@
       var rest = Object.keys(nachSlug).filter(function (s) { return !drin[s]; });
       for (var i = rest.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = rest[i]; rest[i] = rest[j]; rest[j] = t; }
       var liste = eigene.concat(rest.slice(0, ANZAHL - eigene.length).map(function (s) { return nachSlug[s]; }));
-      raster.innerHTML = liste.map(function (p) {
+      var reserve = rest.slice(ANZAHL - eigene.length).map(function (s) { return nachSlug[s]; });
+      function kachel(p) {
         var breiten = p.skus && p.skus.length > 1 && /hauben/i.test(p.u) ? " · " + p.skus.length + " Breiten" : "";
         return '<a class="p" href="' + B + "/produkt/" + esc(p.s) + '/"><div class="ph"><img src="' + esc(p.b) + '" alt="" loading="lazy"></div>' +
           '<p class="n">' + esc(p.n) + '</p><span class="t">' + esc(p.h || "") + breiten + "</span>" +
           '<div><span class="pr" data-netto="' + p.p.toFixed(2) + '"' + (p.ab ? " data-ab=1" : "") + (p.oa ? " data-oa=1" : "") + '></span><span class="steuer"></span></div></a>';
-      }).join("");
+      }
+      // Lenn 2026-12-02: keine Produkte ohne Bild. Lädt ein Foto nicht (toter Link beim Lieferanten), rückt ein anderes Produkt nach.
+      function bildPruefen(img) {
+        var erledigt = false;
+        function ersetzen() {
+          if (erledigt) return; erledigt = true;
+          var a = img.closest("a.p"); if (!a || !a.parentNode) return;
+          var p = reserve.shift();
+          if (!p) { a.style.display = "none"; return; }
+          var tmp = document.createElement("div"); tmp.innerHTML = kachel(p);
+          var neu = tmp.firstChild; a.parentNode.replaceChild(neu, a);
+          bildPruefen($("img", neu)); preiseSetzen();
+        }
+        img.addEventListener("error", ersetzen);
+        if (img.complete && !img.naturalWidth && img.getAttribute("src")) ersetzen();
+      }
+      raster.innerHTML = liste.map(kachel).join("");
+      $$("img", raster).forEach(bildPruefen);
       if (eigene.length) {
         titel.innerHTML = 'Für Sie ausgewählt <button type="button" class="verlauf-weg klein">Verlauf löschen</button>';
         $(".verlauf-weg", titel).addEventListener("click", function () {
