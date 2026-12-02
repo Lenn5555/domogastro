@@ -256,6 +256,8 @@ def rechnen_js():
     (ROOT / "seite/rechnen.js").write_text(f"/* erzeugt von build_site.py aus worker/src/steuer.js, nicht von Hand ändern */\nwindow.DGR = (function () {{\n{q}\nreturn {{ {', '.join(namen)} }};\n}})();\n", encoding="utf-8")
 RECHT = ROOT / "daten/rechtstexte"
 BASIS = os.environ.get("SITE_BASIS", "").rstrip("/")
+# Raumplaner vorerst offline (Lenn 2026-12-02): kein Menüpunkt, keine Seite. True = wieder an, Code bleibt vollständig.
+RAUMPLANER = False
 API = (os.environ.get("SITE_API") or CFG.get("api", "")).rstrip("/")
 CNAME = (ROOT / "CNAME").read_text(encoding="utf-8").strip() if (ROOT / "CNAME").exists() else ""
 SITE_URL = f"https://{CNAME}" if CNAME else "https://lenn5555.github.io/domogastro"
@@ -366,7 +368,8 @@ def seite(titel, inhalt, pfad, beschreibung="", aktiv="", index=True):
         SEITEN.append(pfad)
     nav = "".join(f'<a href="{u("/" + slug(k) + "/")}"{" aria-current=page" if k == aktiv else ""}>{e(k)}</a>' for k in kategorien())
     nav += f'<a href="{u("/stellfuesse/")}"{" aria-current=page" if aktiv == BF_TITEL else ""}>{e(BF_TITEL)}</a>'
-    nav += f'<a href="{u("/raumplaner/")}"{" aria-current=page" if aktiv == "Raumplaner" else ""}>Raumplaner</a>'
+    if RAUMPLANER:
+        nav += f'<a href="{u("/raumplaner/")}"{" aria-current=page" if aktiv == "Raumplaner" else ""}>Raumplaner</a>'
     dg = {"mwst": CFG["mwst"], "modus": CFG["standard_modus"], "api": API, "mail": CFG["anfrage_email"], "basis": BASIS, "versand": LAENDER, "ads": CFG.get("google_ads_id", ""), "adsKauf": CFG.get("google_ads_kauf_label", ""), "aktion": AKTION, "v": STAND}
     return f"""<!doctype html>
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -392,7 +395,7 @@ def seite(titel, inhalt, pfad, beschreibung="", aktiv="", index=True):
 <footer class="fuss g"><div class="in">{newsletter_fuss()}<div class="spalten">
 <div><img src="{u('/logo.svg')}" alt="Domo Gastro"><p>Zuhause in der Gastronomie. Profigeräte, Ausstattung und Zubehör für Gastronomie, Hotellerie und alle, die zu Hause wie Profis kochen.</p><p>{e(CFG['betreiber_zeile'])}</p><p class="klein">WEEE-Reg.-Nr. {e(CFG['weee'])}</p></div>
 <div><h3>Shop</h3><ul>{''.join(f'<li><a href="{u("/" + slug(k) + "/")}">{e(k)}</a></li>' for k in kategorien())}</ul></div>
-<div><h3>Service</h3><ul><li><a href="{u('/konto/')}">Kundenkonto</a></li><li><a href="{u('/bestellung/')}">Bestellung verfolgen</a></li><li><a href="{u('/widerrufen/')}">Vertrag widerrufen</a></li><li><a href="{u('/versand/')}">Versand und Zahlung</a></li><li><a href="{u('/kontakt/')}">Kontakt</a></li><li><a href="{u('/newsletter/')}">Newsletter</a></li><li><a href="{u('/raumplaner/')}">Raumplaner</a></li><li><a href="{u('/partnerprogramm/')}">Partnerprogramm</a></li><li><a href="{u('/karriere/')}">Karriere</a></li><li><a href="#" class="einw-oeffnen">Cookie-Einstellungen</a></li></ul></div>
+<div><h3>Service</h3><ul><li><a href="{u('/konto/')}">Kundenkonto</a></li><li><a href="{u('/bestellung/')}">Bestellung verfolgen</a></li><li><a href="{u('/widerrufen/')}">Vertrag widerrufen</a></li><li><a href="{u('/versand/')}">Versand und Zahlung</a></li><li><a href="{u('/kontakt/')}">Kontakt</a></li><li><a href="{u('/newsletter/')}">Newsletter</a></li>{f'<li><a href="{u("/raumplaner/")}">Raumplaner</a></li>' if RAUMPLANER else ""}<li><a href="{u('/partnerprogramm/')}">Partnerprogramm</a></li><li><a href="{u('/karriere/')}">Karriere</a></li><li><a href="#" class="einw-oeffnen">Cookie-Einstellungen</a></li></ul></div>
 <div><h3>Rechtliches</h3><ul><li><a href="{u('/impressum/')}">Impressum</a></li><li><a href="{u('/datenschutz/')}">Datenschutz</a></li><li><a href="{u('/agb/')}">AGB</a></li><li><a href="{u('/widerruf/')}">Widerrufsbelehrung</a></li><li><a href="{u('/entsorgung/')}">Entsorgung und Batterien</a></li></ul></div>
 </div><p class="steuerhinweis"></p></div></footer>
 </body></html>"""
@@ -1018,7 +1021,8 @@ def main():
     schreib("/widerrufen/", seite("Vertrag widerrufen | Domo Gastro", widerrufen(), "/widerrufen/", index=False))
     schreib("/newsletter/", seite(f"Newsletter mit {NEWSLETTER['prozent']} % Willkommensrabatt | Domo Gastro", newsletter_seite(), "/newsletter/",
                                    f"Angebote, Neuheiten und Tipps für die Gastronomie, {NEWSLETTER['haeufigkeit']}. Nach der Anmeldung einmalig {NEWSLETTER['prozent']} % Rabatt."))
-    schreib("/raumplaner/", seite("Raumplaner für Gastroküche und Theke | Domo Gastro", planer_seite(), "/raumplaner/",
+    if RAUMPLANER:
+        schreib("/raumplaner/", seite("Raumplaner für Gastroküche und Theke | Domo Gastro", planer_seite(), "/raumplaner/",
                                    "Gastroküche online planen: Raum anlegen, Geräte maßstabsgetreu platzieren, Liste mit Preisen in den Warenkorb.", "Raumplaner"))
     schreib("/karriere/", seite("Karriere | Domo Gastro", karriere_seite(), "/karriere/",
                                  "Jobs bei Domo Gastro in Pfungstadt: Keine passende Stelle dabei? Bewirb dich trotzdem."))
