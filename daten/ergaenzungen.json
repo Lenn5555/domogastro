@@ -59,46 +59,84 @@
  },
  "7890-CSFRPE432": {
   "name": "Untergestell für Pizzaofen Profi4",
-  "text": "Untergestell aus Stahl, auf das der Pizzaofen Profi4 gestellt wird. Bringt den Ofen auf Arbeitshöhe."
+  "text": "Untergestell aus Stahl, auf das der Pizzaofen Profi4 gestellt wird. Bringt den Ofen auf Arbeitshöhe.",
+  "passt_zu": [
+   "7895-PROFI4"
+  ]
  },
  "7890-CSFRPE2432": {
   "name": "Untergestell für Pizzaofen Profi44",
-  "text": "Untergestell aus Stahl, auf das der Pizzaofen Profi44 gestellt wird. Bringt den Ofen auf Arbeitshöhe (Ausführung für Öfen mit zwei Kammern, niedriger)."
+  "text": "Untergestell aus Stahl, auf das der Pizzaofen Profi44 gestellt wird. Bringt den Ofen auf Arbeitshöhe (Ausführung für Öfen mit zwei Kammern, niedriger).",
+  "passt_zu": [
+   "7895-PROFI44"
+  ]
  },
  "7890-CSFRPE632": {
   "name": "Untergestell für Pizzaofen Profi6",
-  "text": "Untergestell aus Stahl, auf das der Pizzaofen Profi6 gestellt wird. Bringt den Ofen auf Arbeitshöhe."
+  "text": "Untergestell aus Stahl, auf das der Pizzaofen Profi6 gestellt wird. Bringt den Ofen auf Arbeitshöhe.",
+  "passt_zu": [
+   "7895-PROFI6"
+  ]
  },
  "7890-CSFRPE2632": {
   "name": "Untergestell für Pizzaofen Profi66",
-  "text": "Untergestell aus Stahl, auf das der Pizzaofen Profi66 gestellt wird. Bringt den Ofen auf Arbeitshöhe (Ausführung für Öfen mit zwei Kammern, niedriger)."
+  "text": "Untergestell aus Stahl, auf das der Pizzaofen Profi66 gestellt wird. Bringt den Ofen auf Arbeitshöhe (Ausführung für Öfen mit zwei Kammern, niedriger).",
+  "passt_zu": [
+   "7895-PROFI66"
+  ]
  },
  "7890-CSFRPE435G430": {
   "name": "Untergestell für Pizzaofen Special4 und GASLine 4",
-  "text": "Untergestell aus Stahl, auf das der Pizzaofen Special4 und GASLine 4 gestellt wird. Bringt den Ofen auf Arbeitshöhe."
+  "text": "Untergestell aus Stahl, auf das der Pizzaofen Special4 und GASLine 4 gestellt wird. Bringt den Ofen auf Arbeitshöhe.",
+  "passt_zu": [
+   "7895-SPECIAL4",
+   "7895-GASLINE4EG",
+   "7895-GASLINE4FG"
+  ]
  },
  "7890-CSFRPE2435": {
   "name": "Untergestell für Pizzaofen Special44",
-  "text": "Untergestell aus Stahl, auf das der Pizzaofen Special44 gestellt wird. Bringt den Ofen auf Arbeitshöhe (Ausführung für Öfen mit zwei Kammern, niedriger)."
+  "text": "Untergestell aus Stahl, auf das der Pizzaofen Special44 gestellt wird. Bringt den Ofen auf Arbeitshöhe (Ausführung für Öfen mit zwei Kammern, niedriger).",
+  "passt_zu": [
+   "7895-SPECIAL44"
+  ]
  },
  "7890-CSFRPE635G630": {
   "name": "Untergestell für Pizzaofen Special6 und GASLine 6",
-  "text": "Untergestell aus Stahl, auf das der Pizzaofen Special6 und GASLine 6 gestellt wird. Bringt den Ofen auf Arbeitshöhe."
+  "text": "Untergestell aus Stahl, auf das der Pizzaofen Special6 und GASLine 6 gestellt wird. Bringt den Ofen auf Arbeitshöhe.",
+  "passt_zu": [
+   "7895-SPECIAL6",
+   "7895-GASLINE6EG",
+   "7895-GASLINE6FG"
+  ]
  },
  "7890-CSFRPE2635": {
   "name": "Untergestell für Pizzaofen Special66",
-  "text": "Untergestell aus Stahl, auf das der Pizzaofen Special66 gestellt wird. Bringt den Ofen auf Arbeitshöhe (Ausführung für Öfen mit zwei Kammern, niedriger)."
+  "text": "Untergestell aus Stahl, auf das der Pizzaofen Special66 gestellt wird. Bringt den Ofen auf Arbeitshöhe (Ausführung für Öfen mit zwei Kammern, niedriger).",
+  "passt_zu": [
+   "7895-SPECIAL66"
+  ]
  },
  "7890-CSFRPG930": {
   "name": "Untergestell für Pizzaofen GASLine 9",
-  "text": "Untergestell aus Stahl, auf das der Pizzaofen GASLine 9 gestellt wird. Bringt den Ofen auf Arbeitshöhe."
+  "text": "Untergestell aus Stahl, auf das der Pizzaofen GASLine 9 gestellt wird. Bringt den Ofen auf Arbeitshöhe.",
+  "passt_zu": [
+   "7895-GASLINE9EG",
+   "7895-GASLINE9FG"
+  ]
  },
  "7890-CSFRPE440": {
   "name": "Untergestell für Pizzaofen CFRPE440",
-  "text": "Untergestell aus Stahl, auf das der Pizzaofen CFRPE440 gestellt wird. Bringt den Ofen auf Arbeitshöhe."
+  "text": "Untergestell aus Stahl, auf das der Pizzaofen CFRPE440 gestellt wird. Bringt den Ofen auf Arbeitshöhe.",
+  "passt_zu": [
+   "7890-CFRPE440"
+  ]
  },
  "7890-CSFRPE2440": {
   "name": "Untergestell für Pizzaofen CFRPE2440",
-  "text": "Untergestell aus Stahl, auf das der Pizzaofen CFRPE2440 gestellt wird. Bringt den Ofen auf Arbeitshöhe (Ausführung für Öfen mit zwei Kammern, niedriger)."
+  "text": "Untergestell aus Stahl, auf das der Pizzaofen CFRPE2440 gestellt wird. Bringt den Ofen auf Arbeitshöhe (Ausführung für Öfen mit zwei Kammern, niedriger).",
+  "passt_zu": [
+   "7890-CFRPE2440"
+  ]
  }
 }

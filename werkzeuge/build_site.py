@@ -757,6 +757,16 @@ def empfehlungen_berechnen(produkte, anzahl=8):
 
 
 EMPFEHLUNG, PRODUKT_VON = {}, {}
+# „Passendes Zubehör“ auf der Geräteseite (Lenn 2026-12-02): Zubehör nennt seine Geräte im Feld „passt_zu“ (SKUs, z. B. Untergestelle → Pizzaöfen)
+ZUBEHOER_VON = defaultdict(list)
+
+
+def zubehoer_berechnen(produkte):
+    nach_sku = {v["sku"]: q for q in produkte for v in [q] + list(q.get("varianten") or [])}
+    for q in produkte:
+        for s_ in q.get("passt_zu") or []:
+            if s_ in nach_sku and q not in ZUBEHOER_VON[nach_sku[s_]["slug"]]:
+                ZUBEHOER_VON[nach_sku[s_]["slug"]].append(q)
 
 
 # Hinweis auf Stellfüße/Einschlagfüße bei beinundfuss.de (Lenn 2026-12-01): bei Möbeln und Standgeräten, wegklickbar, auch im Warenkorb.
@@ -828,8 +838,17 @@ def fuesse_hinweis(versteckt=False, id_=""):
             f'<button type="button" class="bf-zu" aria-label="Hinweis ausblenden">×</button></div>')
 
 
+def zubehoer_html(p):
+    liste = ZUBEHOER_VON.get(p["slug"], [])
+    if not liste:
+        return ""
+    return (f'<div class="zubehoer"><h2 class="titel" style="font-size:28px">Passendes Zubehör</h2>'
+            f'<div class="z-raster">{"".join(karte(q) for q in liste)}</div></div>')
+
+
 def empfehlung_html(p):
-    liste = [PRODUKT_VON[s] for s in EMPFEHLUNG.get(p["slug"], []) if s in PRODUKT_VON]
+    zu = {q["slug"] for q in ZUBEHOER_VON.get(p["slug"], [])}
+    liste = [PRODUKT_VON[s] for s in EMPFEHLUNG.get(p["slug"], []) if s in PRODUKT_VON and s not in zu]
     hinweis = fuesse_hinweis() if braucht_fuesse(p) else ""
     if not liste:
         return f'<section class="empfehlung">{hinweis}</section>' if hinweis else ""
@@ -887,7 +906,7 @@ def produktseite(p):
 <ul class="merkmale">{''.join(f'<li>{e(x)}</li>' for x in p['merkmale'])}</ul>
 <table class="tabelle">{tabelle}</table></div>
 <div class="beschreibung"><h2 class="titel" style="font-size:28px">Beschreibung</h2>{text}</div>
-<div class="bewertungen" id="bewertungen"><h2 class="titel" style="font-size:28px">Bewertungen <span class="schnitt sterne"></span></h2>
+{zubehoer_html(p)}<div class="bewertungen" id="bewertungen"><h2 class="titel" style="font-size:28px">Bewertungen <span class="schnitt sterne"></span></h2>
 <div class="liste"></div>
 <p class="klein bew-hinweis" style="margin-top:18px"></p>
 <form class="kasten" hidden style="margin-top:18px"><b>Bewertung schreiben</b>
@@ -1152,6 +1171,7 @@ def main():
         schreib(f"/marke/{m['slug']}/", markenseite(m, [p for p in PRODUKTE if p["hersteller"] == m["hersteller"]]))
     EMPFEHLUNG.update(empfehlungen_berechnen(PRODUKTE))
     PRODUKT_VON.update({p["slug"]: p for p in PRODUKTE})
+    zubehoer_berechnen(PRODUKTE)
     for p in PRODUKTE:
         schreib(f"/produkt/{p['slug']}/", produktseite(p))
     schreib("/stellfuesse/", seite(f"{BF_TITEL} | Domo Gastro", stellfuesse(), "/stellfuesse/",
