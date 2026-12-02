@@ -427,23 +427,35 @@
   // Markenband (Lenn 2026-12-02): läuft langsam durch, lässt sich aber jederzeit wischen/scrollen (auch am Handy)
   function markenband() {
     var band = $(".marken .band"); if (!band) return;
+    var spur = $(".spur", band), satz = [].slice.call(spur.children);  // ein Satz Karten (+ Kopie aus dem HTML)
     var ruhig = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
-    var pause = 0, x = 0, letzte = 0;
-    function haelfte() { return band.scrollWidth / 2; }
+    var pause = 0, x = 0, letzte = 0, n = satz.length / 2;
+    // Länge eines Satzes = Abstand von Karte 1 zur ersten Karte der Kopie
+    function periode() { var a = spur.children[0], b = spur.children[n]; return b && a ? b.offsetLeft - a.offsetLeft : 0; }
+    // so viele Kopien anhängen, dass auch breite Bildschirme nie ans Ende kommen (2 Sätze + Bildschirmbreite)
+    function auffuellen() {
+      var p = periode(); if (!p) return;
+      while (spur.scrollWidth < 2 * p + band.clientWidth + 50) {
+        satz.slice(0, n).forEach(function (k) { var c = k.cloneNode(true); c.setAttribute("aria-hidden", "true"); c.tabIndex = -1; spur.appendChild(c); });
+      }
+    }
+    auffuellen(); window.addEventListener("resize", auffuellen);
+    function wickeln() {
+      var p = periode(); if (!p) return;
+      if (x >= p) { x -= p; band.scrollLeft = x; }                    // endlos: einen Satz zurück, sieht gleich aus
+      else if (x < 1 && Date.now() < pause) { x += p; band.scrollLeft = x; }
+    }
     function anhalten() { pause = Date.now() + 2500; }
     ["pointerdown", "touchstart", "wheel", "focusin"].forEach(function (e) { band.addEventListener(e, anhalten, { passive: true }); });
-    band.addEventListener("mouseenter", function () { pause = Infinity; });
+    band.addEventListener("mouseenter", function (ev) { if (ev.pointerType !== "touch") pause = Infinity; });
     band.addEventListener("mouseleave", function () { pause = Date.now() + 800; });
     band.addEventListener("scroll", function () {
-      var h = haelfte();
-      if (Math.abs(band.scrollLeft - x) > 2) x = band.scrollLeft;    // jemand hat selbst gewischt/gescrollt
-      if (h && x >= h) { x -= h; band.scrollLeft = x; }              // endlos: nach der Kopie wieder vorn
-      else if (h && band.scrollLeft <= 0 && Date.now() < pause) { x += h; band.scrollLeft = x; }
+      if (Math.abs(band.scrollLeft - x) > 2) { x = band.scrollLeft; wickeln(); }  // selbst gewischt/gescrollt
     }, { passive: true });
     if (ruhig) return;
     function schritt(t) {
       var dt = letzte ? Math.min(64, t - letzte) : 16; letzte = t;
-      if (Date.now() > pause && band.getBoundingClientRect().bottom > 0) { x += dt * 0.04; band.scrollLeft = x; if (Math.abs(band.scrollLeft - x) > 2) x = band.scrollLeft; }
+      if (Date.now() > pause) { x += dt * 0.04; wickeln(); band.scrollLeft = x; }
       requestAnimationFrame(schritt);
     }
     requestAnimationFrame(schritt);
