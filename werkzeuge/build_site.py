@@ -518,7 +518,7 @@ def flagge(land, titel=""):
     t = f"<title>{e(titel)}</title>" if titel else ""
     if land == "de":
         inhalt = '<rect width="5" height="1" fill="#000"/><rect y="1" width="5" height="1" fill="#DD0000"/><rect y="2" width="5" height="1" fill="#FFCE00"/>'
-        return f'<svg class="flagge" viewBox="0 0 5 3" role="img" aria-label="{e(titel)}">{t}{inhalt}</svg>'
+        return f'<svg class="flagge" viewBox="0 0 5 3" preserveAspectRatio="xMidYMid slice" role="img" aria-label="{e(titel)}">{t}{inhalt}</svg>'
     if land == "fr":
         inhalt = '<rect width="1" height="2" fill="#002395"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#ED2939"/>'
         return f'<svg class="flagge" viewBox="0 0 3 2" role="img" aria-label="{e(titel)}">{t}{inhalt}</svg>'
@@ -539,15 +539,34 @@ def marken_logo(m):
     return f'<span class="schriftzug">{e(m["name"])}</span>'
 
 
-def markenleiste():
-    karten = "".join(
+def marken_karten():
+    return "".join(
         f'<a class="marke-karte" href="{u("/marke/" + m["slug"] + "/")}">{flagge(m["land"], m["land_name"])}'
         f'<span class="logo">{marken_logo(m)}</span><span class="kurz">{e(m["kurz"])}</span><span class="mehr">Zur Marke →</span></a>'
         for m in MARKEN)
+
+
+def markenuebersicht():
+    """Lenn 2026-12-02: Seite „Alle Marken“."""
+    anzahl = Counter(p["hersteller"] for p in PRODUKTE)
+    karten = "".join(
+        f'<a class="marke-karte" href="{u("/marke/" + m["slug"] + "/")}">{flagge(m["land"], m["land_name"])}'
+        f'<span class="logo">{marken_logo(m)}</span><span class="kurz">{e(m["kurz"])}</span>'
+        f'<span class="klein">Herkunft: {e(m["land_name"])} · {anzahl.get(m["hersteller"], 0)} Produkte</span><span class="mehr">Zur Marke →</span></a>'
+        for m in MARKEN)
+    return f"""<div class="seite g"><div class="in">
+<nav class="pfad"><a href="{u('/')}">Start</a> › Unsere Marken</nav><h1 class="titel">Unsere Marken</h1>
+<p class="klein">Diese Hersteller führen wir. Ein Klick auf eine Marke zeigt alle ihre Produkte, nach Kategorie sortierbar.</p>
+<div class="marken-raster">{karten}</div></div></div>"""
+
+
+def markenleiste():
+    karten = marken_karten()
     # zweimal hintereinander, damit das Band ohne Sprung durchläuft; die Kopie ist für Screenreader und Tastatur unsichtbar
     kopie = karten.replace('<a class="marke-karte"', '<a class="marke-karte" tabindex="-1" aria-hidden="true"')
     return (f'<section class="marken g" id="marken" aria-labelledby="marken-titel"><div class="in"><div class="sh"><h2 id="marken-titel">Unsere Marken</h2></div></div>'
-            f'<div class="band"><div class="spur">{karten}{kopie}</div></div></section>')
+            f'<div class="band" tabindex="0" aria-label="Marken, zum Blättern wischen oder scrollen"><div class="spur">{karten}{kopie}</div></div>'
+            f'<div class="in marken-alle"><a class="btn sec" href="{u("/marken/")}">Alle Marken ansehen</a></div></section>')
 
 
 def markenseite(m, produkte):
@@ -557,7 +576,7 @@ def markenseite(m, produkte):
         f'<button type="button" data-unter="{e(k)}">{e(k)} ({n})</button>' for k, n in sorted(kats.items(), key=lambda x: -x[1]))
     lang = "".join(f"<p>{e(z)}</p>" for z in m["lang"])
     inhalt = f"""<div class="seite g"><div class="in">
-<nav class="pfad"><a href="{u('/')}">Start</a> › <a href="{u('/#marken')}">Unsere Marken</a> › {e(m['name'])}</nav>
+<nav class="pfad"><a href="{u('/')}">Start</a> › <a href="{u('/marken/')}">Unsere Marken</a> › {e(m['name'])}</nav>
 <div class="marke-kopf">{flagge(m['land'], m['land_name'])}<div>{f"<span class=logo>{marken_logo(m)}</span>" if m.get("logo") else ""}<h1 class="titel">{e(m['name'])}</h1><p class="klein">Herkunft: {e(m['land_name'])}</p></div></div>
 <div class="marke-text">{lang}</div>
 <div class="werkzeug"><div class="chips">{chips}</div>
@@ -981,6 +1000,8 @@ def main():
     (OUT / "index.html").write_text(startseite(nach_kat), encoding="utf-8")
     for k in kategorien():
         schreib(f"/{slug(k)}/", kategorieseite(k, nach_kat[k]))
+    schreib("/marken/", seite("Unsere Marken | Domo Gastro", markenuebersicht(), "/marken/",
+                               "Alle Marken bei Domo Gastro: " + ", ".join(m["name"] for m in MARKEN) + ". Mit allen Produkten je Marke."))
     for m in MARKEN:
         schreib(f"/marke/{m['slug']}/", markenseite(m, [p for p in PRODUKTE if p["hersteller"] == m["hersteller"]]))
     EMPFEHLUNG.update(empfehlungen_berechnen(PRODUKTE))

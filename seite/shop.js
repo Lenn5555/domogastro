@@ -424,6 +424,30 @@
     if (bf) bf.hidden = fuesseWeg() || !ix.produkte.some(function (p) { return p.f && imKorb[p.s]; });
   }
   // Stellfüße-Hinweis wegklicken: gilt bis zum Schließen des Browsers (sessionStorage, nur Bedienkomfort)
+  // Markenband (Lenn 2026-12-02): läuft langsam durch, lässt sich aber jederzeit wischen/scrollen (auch am Handy)
+  function markenband() {
+    var band = $(".marken .band"); if (!band) return;
+    var ruhig = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var pause = 0, x = 0, letzte = 0;
+    function haelfte() { return band.scrollWidth / 2; }
+    function anhalten() { pause = Date.now() + 2500; }
+    ["pointerdown", "touchstart", "wheel", "focusin"].forEach(function (e) { band.addEventListener(e, anhalten, { passive: true }); });
+    band.addEventListener("mouseenter", function () { pause = Infinity; });
+    band.addEventListener("mouseleave", function () { pause = Date.now() + 800; });
+    band.addEventListener("scroll", function () {
+      var h = haelfte();
+      if (Math.abs(band.scrollLeft - x) > 2) x = band.scrollLeft;    // jemand hat selbst gewischt/gescrollt
+      if (h && x >= h) { x -= h; band.scrollLeft = x; }              // endlos: nach der Kopie wieder vorn
+      else if (h && band.scrollLeft <= 0 && Date.now() < pause) { x += h; band.scrollLeft = x; }
+    }, { passive: true });
+    if (ruhig) return;
+    function schritt(t) {
+      var dt = letzte ? Math.min(64, t - letzte) : 16; letzte = t;
+      if (Date.now() > pause && band.getBoundingClientRect().bottom > 0) { x += dt * 0.04; band.scrollLeft = x; if (Math.abs(band.scrollLeft - x) > 2) x = band.scrollLeft; }
+      requestAnimationFrame(schritt);
+    }
+    requestAnimationFrame(schritt);
+  }
   function fuesseWeg() { try { return sessionStorage.getItem("dg-bf-weg") === "1"; } catch (e) { return false; } }
   function fuesseHinweis() {
     $$("[data-bf-hinweis]").forEach(function (h) {
@@ -1086,5 +1110,5 @@
   if (!einwilligung()) banner(false);
   else { googleLaden(); if (partnerAusLink && einwilligung().partner === undefined) banner(true); else partnerMerken(); }
   besuchZaehlen();
-  fuesseHinweis(); produktseite(); startseiteAuswahl(); kategorieseite(); suchseite(); kasse(); bestellseite(); widerrufseite(); kontoseite(); berater(); newsletter();
+  fuesseHinweis(); markenband(); produktseite(); startseiteAuswahl(); kategorieseite(); suchseite(); kasse(); bestellseite(); widerrufseite(); kontoseite(); berater(); newsletter();
 })();
