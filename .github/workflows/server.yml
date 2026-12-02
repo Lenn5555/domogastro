@@ -5,6 +5,7 @@
 #   datenbank-anlegen  legt die D1-Datenbank "domogastro" an (falls noch nicht da) und zeigt ihre ID im Protokoll
 #   veroeffentlichen   Tests, Datenbank-Tabellen anlegen, Server veröffentlichen, Secrets übertragen
 #   testmail           schickt eine Muster-Bestellbestätigung + Zahlungsmail an "an" (leer = Bestell-Adresse)
+#   bestellungen       nur lesen: Liste aller Bestellungen OHNE Namen/Adressen/E-Mails (Repo ist öffentlich), nur Nr., Datum, Status, Zahlart, Betrag, Artikel
 # Braucht die GitHub-Secrets CLOUDFLARE_API_TOKEN und VERWALTUNG_SCHLUESSEL,
 # optional RESEND_API_KEY, PAYPAL_CLIENT_ID, PAYPAL_SECRET. Account-ID steht in worker/wrangler.toml.
 name: Shop-Server
@@ -14,7 +15,7 @@ on:
   workflow_dispatch:
     inputs:
       aktion:
-        description: "pruefen / datenbank-anlegen / veroeffentlichen / testmail"
+        description: "pruefen / datenbank-anlegen / veroeffentlichen / testmail / bestellungen"
         default: "pruefen"
       an:
         description: "nur für testmail: Empfänger (leer = Bestell-Adresse aus wrangler.toml)"
@@ -79,3 +80,9 @@ jobs:
         run: |
           if [ -n "$TESTMAIL_AN" ]; then echo "::add-mask::$TESTMAIL_AN"; fi
           node werkzeuge/testmail.mjs
+
+      - name: Bestellungen anzeigen (ohne persönliche Daten)
+        if: env.AKTION == 'bestellungen'
+        run: |
+          npx wrangler d1 execute domogastro --remote --json --command "SELECT nr, substr(datum,1,16) AS datum, status, zahlart, modus, round(netto,2) AS netto, CASE WHEN email LIKE '%ts-sys%' THEN 'intern' ELSE '' END AS test, (SELECT group_concat(json_extract(j.value,'$.menge') || ' x ' || json_extract(j.value,'$.sku'), ', ') FROM json_each(positionen) j) AS artikel FROM bestellungen ORDER BY datum" \
+            | node -e 'const r=JSON.parse(require("fs").readFileSync(0))[0].results;console.log("ANZAHL: "+r.length);for(const x of r)console.log([x.nr,x.datum,x.status,x.zahlart,x.modus,x.netto+" € netto",x.test,x.artikel].join(" | "))'
