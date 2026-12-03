@@ -709,7 +709,20 @@ def markenuebersicht():
     return f"""<div class="seite g"><div class="in">
 <nav class="pfad"><a href="{u('/')}">Start</a> › Unsere Marken</nav><h1 class="titel">Unsere Marken</h1>
 <p class="klein">Diese Hersteller führen wir. Ein Klick auf eine Marke zeigt alle ihre Produkte, nach Kategorie sortierbar.</p>
+{globus_html()}
 <div class="marken-raster">{karten}</div></div></div>"""
+
+
+def globus_html():
+    """Drehbarer Globus mit den Firmensitzen aller Marken (Lenn 2026-12-03), seite/3d/globus.js."""
+    daten = [{"name": m["name"], "ort": f'{m["sitz"]["ort"]}, {m["land_name"]}', "lat": m["sitz"]["lat"], "lon": m["sitz"]["lon"],
+              "land": m["land"], "url": u("/marke/" + m["slug"] + "/")} for m in MARKEN if m.get("sitz")]
+    j = json.dumps(daten, ensure_ascii=False).replace("</", "<\\/")
+    return (f'<figure class="globus" data-welt="{u("/bilder/welt.json")}" aria-label="Weltkugel mit den Firmensitzen unserer Marken">'
+            f'<script type="application/json">{j}</script><div class="globus-flaeche"></div>'
+            '<svg class="globus-linien" aria-hidden="true"></svg><div class="globus-schilder"></div>'
+            '<figcaption class="klein">Ziehen zum Drehen. Klick auf eine Nadel öffnet die Marke. Kartendaten: Natural Earth.</figcaption></figure>'
+            f'<script type="module" src="{u("/3d/globus.js")}"></script>')
 
 
 def markenleiste():
