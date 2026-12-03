@@ -34,6 +34,10 @@ PRODUKTE += json.loads((ROOT / "daten/skyrainbow.json").read_text(encoding="utf-
 _ERG = {k: v for k, v in json.loads((ROOT / "daten/ergaenzungen.json").read_text(encoding="utf-8")).items() if not k.startswith("_")}
 for _p in PRODUKTE:
     _p.update(_ERG.get(_p["sku"], {}))
+# Tellerwärmer und Tellerstapler (T&S-Artikel) kommen von Mobile Containing (Lenn 2026-12-03); Casselin-Tellerwärmer bleiben Casselin
+for _p in PRODUKTE:
+    if _p.get("hersteller") not in ("Casselin", "Prismafood") and re.search(r"Tellerw[äa]rmer|Tellerstapler", _p["name"], re.I):
+        _p["hersteller"] = "Mobile Containing"
 # Artikel, die ganz aus dem Shop sollen (Lenn 2026-12-01, daten/entfernt.txt; Daten bleiben, Zeile löschen holt sie zurück)
 _WEG = {z.split("#")[0].strip() for z in (ROOT / "daten/entfernt.txt").read_text(encoding="utf-8").splitlines()} - {""}
 PRODUKTE = [_p for _p in PRODUKTE if _p["sku"] not in _WEG]
