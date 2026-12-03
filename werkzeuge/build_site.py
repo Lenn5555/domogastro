@@ -7,7 +7,9 @@ Konto, Bestellung, Bewertungen laufen über den Worker (worker/), Adresse in dat
 
 Aufruf: python3 werkzeuge/build_site.py  ->  site/
 """
+import csv
 import html
+import io
 import json
 import os
 import re
@@ -219,6 +221,9 @@ def laender_tabelle():
 
 
 
+VERGLEICH = []
+
+
 def shopping_feed():
     """Produktdaten für Google Merchant Center (Google Shopping), Lenn 2026-11-20: site/google-shopping.xml.
     Preise brutto inkl. 19 % (Deutschland), während einer Preisaktion zusätzlich sale_price mit Zeitraum.
@@ -273,6 +278,17 @@ def shopping_feed():
             t.append(f"<g:item_group_id>{x(gruppe)}</g:item_group_id>")
         if p.get("spedition"):
             t.append("<g:shipping_label>spedition</g:shipping_label>")
+        if not p.get("ausverkauft") and netto >= CFG.get("vergleich_ab_netto", 0):
+            lzt = lz if isinstance(lz, list) and lz and lz[0] else [5, 10]
+            VERGLEICH.append({
+                "sku": sku, "title": name[:255], "brand": marke(p["hersteller"]), "url": link,
+                "price": f"{brutto_wirksam(netto, sku):.2f}", "eans": "" if not gtin or str(gtin) == "None" else str(gtin),
+                "hans": p.get("hersteller_nr") or "", "categoryPath": p["kategorie"] + " > " + p["unterkategorie"],
+                "description": textfeld(p.get("text"))[:1000], "imageUrls": ";".join(bilder[:10]),
+                "delivery": f"Lieferung in {lzt[0]}-{lzt[1]} Werktagen" if lzt[1] and lzt[1] != lzt[0] else f"Lieferung in {lzt[0]} Werktagen",
+                "fulfillmentType": "Spedition" if p.get("spedition") else "Paketdienst",
+                "deliveryCosts_spedition" if p.get("spedition") else "deliveryCosts_dhl": "0.00",
+                "paymentCosts_paypal": "0.00", "paymentCosts_cash_in_advance": "0.00", "conditionType": "NEW"})
         return "<item>" + "".join(t) + "</item>"
 
     items = []
@@ -293,6 +309,18 @@ def shopping_feed():
            f'<title>{x(CFG["name"])}</title><link>{SITE_URL}/</link><description>{x(CFG["claim"])}</description>\n'
            + "\n".join(items) + "\n</channel></rss>\n")
     (OUT / "google-shopping.xml").write_text(xml, encoding="utf-8")
+    # Preisvergleichsportale (Lenn 2026-12-03): idealo-CSV-Format (UTF-8, Komma, Punkt als Dezimalzeichen), wird bei jedem Bauen neu erzeugt
+    spalten = ["sku", "title", "brand", "url", "price", "eans", "hans", "categoryPath", "description", "imageUrls", "delivery",
+               "fulfillmentType", "deliveryCosts_dhl", "deliveryCosts_spedition", "paymentCosts_paypal", "paymentCosts_cash_in_advance", "conditionType"]
+    puf = io.StringIO()
+    w = csv.DictWriter(puf, fieldnames=spalten, lineterminator="\n")
+    w.writeheader()
+    gesehen = set()
+    for z in VERGLEICH:
+        if z["sku"] not in gesehen:
+            gesehen.add(z["sku"]); w.writerow(z)
+    (OUT / "preisvergleich.csv").write_text(puf.getvalue(), encoding="utf-8")
+    print(f"preisvergleich.csv: {len(gesehen)} Artikel")
     return len(items)
 
 def rechnen_js():
@@ -368,6 +396,25 @@ def lieferzeit(lz, bestand=None):
 def masse(m):
     teile = [f"{n} {m[k]} mm" for k, n in (("breite", "B"), ("tiefe", "T"), ("hoehe", "H")) if m.get(k)]
     return " × ".join(teile)
+
+
+def aktion_laeuft():
+    bis, von = AKTION.get("bis"), AKTION.get("von")
+    jetzt = datetime.now(timezone.utc)
+    return bool(AKTION.get("prozent") and bis and datetime.fromisoformat(bis.replace("Z", "+00:00")) > jetzt
+                and (not von or datetime.fromisoformat(von.replace("Z", "+00:00")) <= jetzt))
+
+
+def brutto_wirksam(netto, sku):
+    """Bruttopreis, den Privatkunden beim Bauen sehen (inkl. laufender Preisaktion), gerundet wie im Browser."""
+    n = netto
+    if aktion_laeuft() and not ohne_aktion(sku):
+        n = float(f"{netto * (100 - AKTION['prozent']) / 100 + 1e-9:.2f}")
+    return float(f"{n * (1 + CFG['mwst']) + 1e-9:.2f}")
+
+
+def eur_de(v):
+    return f"{v:,.2f}".replace(",", "X").replace(".", ",").replace("X", ".") + " €"
 
 
 def ohne_aktion(sku):
@@ -885,7 +932,7 @@ def produktseite(p):
         netto, m, sku, lz = start["preis_netto"], masse(start["masse_mm"]), start["sku"], lieferzeit(start.get("lieferzeit_tage"), start.get("bestand"))
     else:
         wahl, netto, m, sku, lz = "", p.get("preis_netto"), masse(p["masse_mm"]), p["sku"], lieferzeit(p.get("lieferzeit_tage"), p.get("bestand"))
-    preis = (f'<div class="preis-gross"><span class="pr" data-netto="{netto or 0:.2f}"{"" if netto else " hidden"}{" data-oa=1" if ohne_aktion(sku) else ""}></span><span class="steuer" data-zusatz=", versandkostenfrei (DE)"{"" if netto else " hidden"}></span>'
+    preis = (f'<div class="preis-gross"><span class="pr" data-netto="{netto or 0:.2f}"{"" if netto else " hidden"}{" data-oa=1" if ohne_aktion(sku) else ""}>{eur_de(brutto_wirksam(netto, sku)) if netto else ""}</span><span class="steuer" data-zusatz=", versandkostenfrei (DE)"{"" if netto else " hidden"}>{"inkl. 19 % MwSt., versandkostenfrei (DE)" if netto else ""}</span>'
              f'<span class="anfrage"{" hidden" if netto else ""}>Preis auf Anfrage</span></div><p class="klein aktion-hinweis"{" data-oa=1" if ohne_aktion(sku) else ""} hidden></p>')
     kauf = (f'<div class="kauf"><label class="sr" for="menge">Menge</label><input id="menge" type="number" min="1" max="99" value="1">'
             + (f'<button class="btn pri kaufen" type="button" disabled>Derzeit ausverkauft</button>' if p.get("ausverkauft") else
@@ -940,6 +987,15 @@ def produktseite(p):
 <details class="klein bew-echtheit" style="margin-top:14px"><summary>Wie prüfen wir Bewertungen?</summary>
 <p>Bewerten kann jede Person, ohne Kauf, ohne Kundenkonto und auf Wunsch ohne E-Mail-Adresse. Bewertungen erscheinen sofort. Das Zeichen „Verifizierter Kauf“ erhalten nur Bewertungen, bei denen wir den Kauf dieses Produkts bei uns geprüft haben: über das Kundenkonto, mit dem das Produkt gekauft und bezahlt wurde, oder über den persönlichen Link in unserer E-Mail nach der Lieferung. Bei allen anderen Bewertungen prüfen wir nicht, ob die Person das Produkt gekauft oder genutzt hat. Die E-Mail-Adresse veröffentlichen wir nicht. Wir zeigen positive wie negative Bewertungen und löschen nur Beiträge, die gegen unsere Regeln verstoßen oder erkennbar gefälscht sind. Für Bewertungen gewähren wir keine Gegenleistung; ältere Bewertungen, für die wir uns bis zum 24.11.2026 mit einem Gutschein bedankt haben, sind gekennzeichnet.</p></details></div>
 </article>{empfehlung_html(p)}</div></div>"""
+    if netto:
+        ld = {"@context": "https://schema.org", "@type": "Product", "name": p["name"], "sku": sku,
+              "image": [b for b in p["bilder"] if b][:5], "brand": {"@type": "Brand", "name": p["hersteller"]},
+              "offers": {"@type": "Offer", "price": f"{brutto_wirksam(netto, sku):.2f}", "priceCurrency": "EUR",
+                         "availability": "https://schema.org/" + ("OutOfStock" if p.get("ausverkauft") else "InStock"),
+                         "url": f"{SITE_URL}/produkt/{p['slug']}/", "itemCondition": "https://schema.org/NewCondition"}}
+        if p.get("gtin") and str(p["gtin"]) not in ("None", ""):
+            ld["gtin"] = str(p["gtin"])
+        inhalt += '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False).replace("</", "<\\/") + "</script>"
     return seite(f"{p['name']} | Domo Gastro", inhalt, f"/produkt/{p['slug']}/", p["text"][:155], p["kategorie"])
 
 
@@ -1168,6 +1224,12 @@ def schreib(pfad, text):
 
 
 def main():
+    # Gleiche (abgeschnittene) Adressen bei Varianten von Skyrainbow-Theken: sonst überschreibt eine Seite die andere (2026-12-03)
+    _belegt = set()
+    for _p in PRODUKTE:
+        if _p["slug"] in _belegt:
+            _p["slug"] = _p["slug"].rstrip("-") + "-" + slug(_p["sku"].split("-", 1)[-1])
+        _belegt.add(_p["slug"])
     if OUT.exists():
         shutil.rmtree(OUT)
     rechnen_js()
