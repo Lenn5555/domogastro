@@ -34,6 +34,16 @@ PRODUKTE += json.loads((ROOT / "daten/skyrainbow.json").read_text(encoding="utf-
 _ERG = {k: v for k, v in json.loads((ROOT / "daten/ergaenzungen.json").read_text(encoding="utf-8")).items() if not k.startswith("_")}
 for _p in PRODUKTE:
     _p.update(_ERG.get(_p["sku"], {}))
+# Preisanpassungen nach Google-Preisvergleich (Lenn 2026-12-03, daten/preis-anpassung.csv): gehen vor allen Importpreisen
+_PREIS = {}
+for _z in (ROOT / "daten/preis-anpassung.csv").read_text(encoding="utf-8").splitlines():
+    _z = _z.split("#")[0].strip()
+    if _z:
+        _k, _v = _z.split(";")
+        _PREIS[_k.strip()] = float(_v.replace(",", "."))
+for _p in PRODUKTE:
+    if _p["sku"] in _PREIS and not _p.get("varianten"):
+        _p["preis_netto"] = _PREIS[_p["sku"]]
 # Tellerwärmer und Tellerstapler (T&S-Artikel) kommen von Mobile Containing (Lenn 2026-12-03); Casselin-Tellerwärmer bleiben Casselin
 for _p in PRODUKTE:
     if _p.get("hersteller") not in ("Casselin", "Prismafood") and re.search(r"Tellerw[äa]rmer|Tellerstapler", _p["name"], re.I):
