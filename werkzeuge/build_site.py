@@ -287,7 +287,7 @@ def shopping_feed():
                 "description": textfeld(p.get("text"))[:1000], "imageUrls": ";".join(bilder[:10]),
                 "delivery": f"Lieferung in {lzt[0]}-{lzt[1]} Werktagen" if lzt[1] and lzt[1] != lzt[0] else f"Lieferung in {lzt[0]} Werktagen",
                 "fulfillmentType": "Spedition" if p.get("spedition") else "Paketdienst",
-                "deliveryCosts_spedition" if p.get("spedition") else "deliveryCosts_dhl": "0.00",
+                "deliveryCosts_spedition" if p.get("spedition") else "deliveryCosts_gls": "0.00",
                 "paymentCosts_paypal": "0.00", "paymentCosts_cash_in_advance": "0.00", "conditionType": "NEW"})
         return "<item>" + "".join(t) + "</item>"
 
@@ -311,7 +311,7 @@ def shopping_feed():
     (OUT / "google-shopping.xml").write_text(xml, encoding="utf-8")
     # Preisvergleichsportale (Lenn 2026-12-03): idealo-CSV-Format (UTF-8, Komma, Punkt als Dezimalzeichen), wird bei jedem Bauen neu erzeugt
     spalten = ["sku", "title", "brand", "url", "price", "eans", "hans", "categoryPath", "description", "imageUrls", "delivery",
-               "fulfillmentType", "deliveryCosts_dhl", "deliveryCosts_spedition", "paymentCosts_paypal", "paymentCosts_cash_in_advance", "conditionType"]
+               "fulfillmentType", "deliveryCosts_gls", "deliveryCosts_spedition", "paymentCosts_paypal", "paymentCosts_cash_in_advance", "conditionType"]
     puf = io.StringIO()
     w = csv.DictWriter(puf, fieldnames=spalten, lineterminator="\n")
     w.writeheader()
