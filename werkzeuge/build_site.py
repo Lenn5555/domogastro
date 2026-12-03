@@ -30,6 +30,8 @@ PRODUKTE += json.loads((ROOT / "daten/prisma.json").read_text(encoding="utf-8"))
 PRODUKTE += json.loads((ROOT / "daten/roboter.json").read_text(encoding="utf-8"))["produkte"]
 # Mischbatterien, die im Metro-Export fehlten (Lenn 2026-12-01, von ts-systemtechnik.de übernommen)
 PRODUKTE += json.loads((ROOT / "daten/ts-armaturen.json").read_text(encoding="utf-8"))["produkte"]
+# CanCan (Türkei): Saftpressen, Schneidgeräte, Spülbrausen (Lenn 2026-12-03). Werden je Auftrag von Hand gefertigt („auf_auftrag“)
+PRODUKTE += json.loads((ROOT / "daten/cancan.json").read_text(encoding="utf-8"))["produkte"]
 # Skyrainbow-Artikel mit Lagerbestand (Lenn 2026-12-01, aus werkzeuge/import_skyrainbow.py)
 PRODUKTE += json.loads((ROOT / "daten/skyrainbow.json").read_text(encoding="utf-8"))["produkte"]
 # Ergänzungen zu einzelnen Artikeln (Preis, Texte, Bilder …), gehen vor den Importdaten (Lenn 2026-12-01)
@@ -385,11 +387,18 @@ def ab_preis(p):
     return min(w) if w else None
 
 
+AUFTRAG_HINWEIS = ('<p class="klein auftrag-hinweis"><b>Wird für Sie gefertigt:</b> Dieses Gerät wird erst nach Ihrer Bestellung beim Hersteller '
+                   'von Hand gebaut. Fertigung und Versand dauern zusammen 2–4 Wochen.</p>')
+
+
 def lieferzeit(lz, bestand=None):
     if not lz or not lz[0]:
         return "Lieferzeit auf Anfrage"
     a, b = lz
-    t = f"Lieferzeit {a}–{b} Werktage" if b and b != a else f"Lieferzeit {a} Werktage"
+    if a >= 10 and a % 5 == 0 and b and b % 5 == 0:  # lange Lieferzeiten in Wochen (z. B. CanCan, Fertigung auf Auftrag)
+        t = f"Lieferzeit {a // 5}–{b // 5} Wochen" if b != a else f"Lieferzeit {a // 5} Wochen"
+    else:
+        t = f"Lieferzeit {a}–{b} Werktage" if b and b != a else f"Lieferzeit {a} Werktage"
     return t if bestand != 0 else t + " (derzeit nicht vorrätig, ggf. länger)"
 
 
@@ -660,6 +669,10 @@ def flagge(land, titel=""):
         inhalt = '<rect width="30" height="20" fill="#EE1C25"/>' + _stern(5, 5, 3)
         for x, y in [(10, 2), (12, 4), (12, 7), (10, 9)]:  # kleine Sterne zeigen mit einer Spitze zum großen Stern
             inhalt += _stern(x, y, 1, math.degrees(math.atan2(5 - y, 5 - x)))
+        return f'<svg class="flagge" viewBox="0 0 30 20" role="img" aria-label="{e(titel)}">{t}{inhalt}</svg>'
+    if land == "tr":
+        inhalt = ('<rect width="30" height="20" fill="#E30A17"/><circle cx="10.625" cy="10" r="5" fill="#fff"/>'
+                  '<circle cx="11.875" cy="10" r="4" fill="#E30A17"/>' + _stern(14.58, 10, 2.5, 180).replace("#FFDE00", "#fff"))
         return f'<svg class="flagge" viewBox="0 0 30 20" role="img" aria-label="{e(titel)}">{t}{inhalt}</svg>'
     return ""
 
@@ -978,7 +991,7 @@ def produktseite(p):
 <div class="bilder"><div class="gross">{f'<img src="{e(bilder[0])}" alt="{e(p["name"])}">' if bilder[0] else ''}</div><div class="daumen">{daumen}</div></div>
 <div class="info"><h1>{e(p['name'])}</h1><p class="marke">{marke_link(p['hersteller'])}</p>
 {wahl}{preis}
-<div class="status-zeile"><span class="lieferzeit">{e(lz)}</span></div>
+<div class="status-zeile"><span class="lieferzeit">{e(lz)}</span></div>{AUFTRAG_HINWEIS if p.get("auf_auftrag") else ""}
 {kauf}{hinweis}
 <ul class="merkmale">{''.join(f'<li>{e(x)}</li>' for x in p['merkmale'])}</ul>
 <table class="tabelle">{tabelle}</table></div>

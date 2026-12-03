@@ -133,6 +133,25 @@
     "lat": 51.8133,
     "lon": 4.6901
    }
+  },
+  {
+   "hersteller": "CanCan",
+   "name": "CanCan",
+   "slug": "cancan",
+   "land": "tr",
+   "land_name": "Türkei",
+   "logo": "bilder/marken/cancan.png",
+   "kurz": "Saftpressen und Küchengeräte aus der Türkei, von Hand gefertigt je Auftrag.",
+   "lang": [
+    "CanCan ist ein türkischer Familienbetrieb, gegründet 1958 und heute in dritter Generation. Gefertigt wird nach eigenen Angaben auf 6.500 m² im Werk in Erenler (Provinz Sakarya), exportiert wird in mehr als 60 Länder.",
+    "Die Geräte werden nicht auf Lager produziert: Erst wenn eine Bestellung eingeht, beginnt CanCan mit dem Bau, und zwar größtenteils von Hand. Deshalb beträgt die Lieferzeit bei allen CanCan-Artikeln 2–4 Wochen. Dafür kommt jedes Gerät frisch aus der Werkstatt zu Ihnen.",
+    "Bei uns finden Sie von CanCan manuelle und automatische Zitrus- und Granatapfelpressen, Untergestelle und Zubehör für die Saftpressen, Schneidgeräte für Obst, Gemüse, Pommes und Käse, Dosenöffner sowie Spülbrausen, Schlauchtrommeln und weitere Helfer für die Gastroküche."
+   ],
+   "sitz": {
+    "ort": "Erenler",
+    "lat": 40.7517,
+    "lon": 30.4153
+   }
   }
  ]
 }

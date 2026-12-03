@@ -554,3 +554,5 @@ footer .steuerhinweis{margin-top:24px;font-size:12px;color:var(--mute)}
 .globus-schild:hover,.globus-schild:focus-visible{border-color:#00B4D8;outline:none}
 .globus figcaption{position:absolute;left:14px;right:14px;bottom:8px;margin:0;pointer-events:none;text-align:center}
 @media (max-width:640px){.globus{height:430px;min-height:0;margin:16px -16px 8px;border-radius:0}.globus-schild{padding:3px 7px}.globus-schild b{font-size:12px}.globus-schild span{display:none}}
+.auftrag-hinweis{margin:8px 0 0;padding:9px 13px;border-left:3px solid #00B4D8;background:rgba(0,180,216,.1);border-radius:0 8px 8px 0;color:inherit}
+.auftrag-hinweis b{color:#00B4D8}

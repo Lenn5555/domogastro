@@ -1,0 +1,3134 @@
+{
+ "_hinweis": "CanCan (Erenler, Sakarya, Türkei), aus Katalog 2026 (Lenn 2026-12-03). Fertigung von Hand je Auftrag, Lieferzeit 2–4 Wochen. Erzeugt mit dem Importskript in /mnt/project-files/domogastro/cancan/.",
+ "produkte": [
+  {
+   "sku": "7896-0102",
+   "gtin": null,
+   "name": "CanCan Manuelle Zitruspresse Profi",
+   "kategorie": "Bar & Getränke",
+   "unterkategorie": "Saftpressen",
+   "text": "Hebelpresse für Cafés, Buffets und Restaurants. Presst Orangen, Grapefruits, Granatäpfel und Zitronen mit bis zu 90 kg Presskraft in zwei Stufen. Sieb und Schale aus Edelstahl lassen sich verriegeln und sind spülmaschinenfest, die Tropfschale fängt Saft zwischen zwei Pressvorgängen auf.",
+   "merkmale": [
+    "Presskraft 90 kg, zweistufiges Pressen",
+    "Verriegelbares Sieb aus Edelstahl, spülmaschinenfest",
+    "Tropfschale",
+    "Höhe einstellbar",
+    "Rutschfester Fuß",
+    "NSF-zertifiziert",
+    "Für Orangen, Grapefruits, Granatäpfel und Zitronen"
+   ],
+   "masse_mm": {
+    "breite": 180,
+    "tiefe": 300,
+    "hoehe": 650
+   },
+   "gewicht_kg": 4.5,
+   "bilder": [
+    "https://domogastro.de/bilder/cancan/0102.webp"
+   ],
+   "preis_netto": 226.0,
+   "bestand": null,
+   "lieferzeit_tage": [
+    10,
+    20
+   ],
+   "spedition": false,
+   "hersteller": "CanCan",
+   "staffel_netto": null,
+   "sicherheit": null,
+   "energie": null,
+   "varianten": [],
+   "slug": "cancan-manuelle-zitruspresse-profi",
+   "ausverkauft": false,
+   "hersteller_nr": "0102",
+   "quelle": "cancan",
+   "auf_auftrag": true
+  },
+  {
+   "sku": "7896-0103",
+   "gtin": null,
+   "name": "CanCan Manuelle Granatapfelpresse",
+   "kategorie": "Bar & Getränke",
+   "unterkategorie": "Saftpressen",
+   "text": "Hebelpresse mit größerem Pressoberteil (11,5 cm Durchmesser), damit auch große Granatäpfel gut hineinpassen. 90 kg Presskraft, verriegelbares Edelstahlsieb, Tropfschale und Haltegriff. Für Cafés, Buffets und Restaurants, presst auch Orangen, Grapefruits und Zitronen.",
+   "merkmale": [
+    "Pressoberteil 11,5 cm Durchmesser",
+    "Presskraft 90 kg, zweistufiges Pressen",
+    "Verriegelbares Sieb aus Edelstahl, spülmaschinenfest",
+    "Tropfschale und Haltegriff",
+    "Höhe einstellbar",
+    "NSF-zertifiziert"
+   ],
+   "masse_mm": {
+    "breite": 200,
+    "tiefe": 300,
+    "hoehe": 650
+   },
+   "gewicht_kg": 4.75,
+   "bilder": [
+    "https://domogastro.de/bilder/cancan/0103.webp"
+   ],
+   "preis_netto": 264.0,
+   "bestand": null,
+   "lieferzeit_tage": [
+    10,
+    20
+   ],
+   "spedition": false,
+   "hersteller": "CanCan",
+   "staffel_netto": null,
+   "sicherheit": null,
+   "energie": null,
+   "varianten": [],
+   "slug": "cancan-manuelle-granatapfelpresse",
+   "ausverkauft": false,
+   "hersteller_nr": "0103",
+   "quelle": "cancan",
+   "auf_auftrag": true
+  },
+  {
+   "sku": "7896-0206",
+   "gtin": null,
+   "name": "CanCan Automatische Orangenpresse 28 Café",
+   "kategorie": "Bar & Getränke",
+   "unterkategorie": "Saftpressen",
+   "text": "Kompakte automatische Orangenpresse für Cafés, Hotels und Kantinen. Die Früchte werden von Hand in die Zuführung (bis 9 Orangen) gelegt, die Maschine presst rund 28 Orangen pro Minute. Je nach Zuführung reicht das für bis zu 100 Gläser am Tag.",
+   "merkmale": [
+    "Leistung ca. 28 Orangen pro Minute",
+    "Fruchtbehälter 7 kg, Handzuführung für 9 Orangen",
+    "Orangen 6–8 cm Durchmesser",
+    "Frontabdeckung mit Sicherheitsschalter",
+    "Teile abnehmbar und spülmaschinenfest",
+    "Zitronen-Set als Zubehör erhältlich",
+    "0,25 kW, 220–240 V, 50/60 Hz"
+   ],
+   "masse_mm": {
+    "breite": 720,
+    "tiefe": 415,
+    "hoehe": 865
+   },
+   "gewicht_kg": 45.2,
+   "bilder": [
+    "https://domogastro.de/bilder/cancan/0206.webp"
+   ],
+   "preis_netto": 2500.0,
+   "bestand": null,
+   "lieferzeit_tage": [
+    10,
+    20
+   ],
+   "spedition": true,
+   "hersteller": "CanCan",
+   "staffel_netto": null,
+   "sicherheit": null,
+   "energie": null,
+   "varianten": [],
+   "slug": "cancan-automatische-orangenpresse-28-cafe",
+   "ausverkauft": false,
+   "hersteller_nr": "0206",
+   "quelle": "cancan",
+   "auf_auftrag": true
+  },
+  {
+   "sku": "7896-0203",
+   "gtin": null,
+   "name": "CanCan Automatische Orangenpresse 38 mit Glasauslauf",
+   "kategorie": "Bar & Getränke",
+   "unterkategorie": "Saftpressen",
+   "text": "Tischgerät für Restaurants und Bars: Auf Knopfdruck führt die Maschine die Orangen selbst zu, schneidet und presst sie, rund 38 pro Minute. Saft und Schale kommen nicht in Berührung, so gelangen keine Schalenöle in den Saft. Edelstahlgehäuse, Drehscheibe, Reinigungsleitung und 15-kg-Fruchtbehälter.",
+   "merkmale": [
+    "Leistung ca. 38 Orangen pro Minute",
+    "Automatische Zuführung, Fruchtbehälter 15 kg (28 kg optional)",
+    "Orangen 6–8 cm Durchmesser",
+    "Tischgerät",
+    "Frontabdeckung mit Sicherheitsschalter",
+    "Teile abnehmbar und spülmaschinenfest",
+    "Reinigungsleitung",
+    "Zitronen-Set als Zubehör erhältlich",
+    "0,37 kW, 220–240 V, 50/60 Hz"
+   ],
+   "masse_mm": {
+    "breite": 750,
+    "tiefe": 580,
+    "hoehe": 980
+   },
+   "gewicht_kg": 76,
+   "bilder": [
+    "https://domogastro.de/bilder/cancan/0203.webp"
+   ],
+   "preis_netto": 5250.0,
+   "bestand": null,
+   "lieferzeit_tage": [
+    10,
+    20
+   ],
+   "spedition": true,
+   "hersteller": "CanCan",
+   "staffel_netto": null,
+   "sicherheit": null,
+   "energie": null,
+   "varianten": [],
+   "slug": "cancan-automatische-orangenpresse-38-mit-glasauslauf",
+   "ausverkauft": false,
+   "hersteller_nr": "0203",
+   "quelle": "cancan",
+   "auf_auftrag": true
+  },
+  {
+   "sku": "7896-0204-1101",
+   "gtin": null,
+   "name": "CanCan Automatische Orangenpresse 38 mit Saftbehälter und Untergestell",
+   "kategorie": "Bar & Getränke",
+   "unterkategorie": "Saftpressen",
+   "text": "Für Betriebe mit viel Saft: Die automatische Orangenpresse 38 sammelt den Saft in einem 5-Liter-Behälter, die Schalen fallen in einen großen Abfallbehälter. Auf Knopfdruck führt sie die Orangen zu, schneidet und presst rund 38 pro Minute. Geliefert als Set mit fahrbarem Edelstahl-Untergestell (1101) und Flaschenhalter.",
+   "merkmale": [
+    "Leistung ca. 38 Orangen pro Minute",
+    "Saftbehälter 5 l",
+    "Abfallbehälter für ca. 70 kg Schalen",
+    "Fruchtbehälter 15 kg (28 kg optional)",
+    "Orangen 6–8 cm Durchmesser",
+    "Fahrbares Untergestell aus Edelstahl (im Set)",
+    "Frontabdeckung mit Sicherheitsschalter",
+    "Teile abnehmbar und spülmaschinenfest",
+    "0,37 kW, 220–240 V, 50/60 Hz"
+   ],
+   "masse_mm": {
+    "breite": 690,
+    "tiefe": 700,
+    "hoehe": 1810
+   },
+   "gewicht_kg": 117,
+   "bilder": [
+    "https://domogastro.de/bilder/cancan/0204.webp"
+   ],
+   "preis_netto": 6814.0,
+   "bestand": null,
+   "lieferzeit_tage": [
+    10,
+    20
+   ],
+   "spedition": true,
+   "hersteller": "CanCan",
+   "staffel_netto": null,
+   "sicherheit": null,
+   "energie": null,
+   "varianten": [],
+   "slug": "cancan-automatische-orangenpresse-38-mit-saftbehaelter-und-untergestell",
+   "ausverkauft": false,
+   "hersteller_nr": "0204-1101",
+   "quelle": "cancan",
+   "auf_auftrag": true
+  },
+  {
+   "sku": "7896-0205-1101",
+   "gtin": null,
+   "name": "CanCan Automatische Orangenpresse 38 Fresh mit Zapfhahn und Untergestell",
+   "kategorie": "Bar & Getränke",
+   "unterkategorie": "Saftpressen",
+   "text": "Zur Selbstbedienung in Märkten, Kantinen, Cafés und Hochschulen: Die Gäste zapfen den frisch gepressten Saft selbst am Hahn. Die Maschine führt die Orangen auf Knopfdruck zu, schneidet und presst rund 38 pro Minute, für über 100 Gläser am Tag. Aus Edelstahl 304, geliefert als Set mit fahrbarem Untergestell (1101).",
+   "merkmale": [
+    "Leistung ca. 38 Orangen pro Minute",
+    "Zapfhahn zur Selbstbedienung",
+    "Abfallbehälter für ca. 70 kg Schalen",
+    "Fruchtbehälter 15 kg (28 kg optional)",
+    "Orangen 6–8 cm Durchmesser",
+    "Edelstahl 304",
+    "Fahrbares Untergestell (im Set)",
+    "Frontabdeckung mit Sicherheitsschalter",
+    "0,37 kW, 220–240 V, 50/60 Hz"
+   ],
+   "masse_mm": {
+    "breite": 690,
+    "tiefe": 700,
+    "hoehe": 1810
+   },
+   "gewicht_kg": 117,
+   "bilder": [
+    "https://domogastro.de/bilder/cancan/0205.webp"
+   ],
+   "preis_netto": 8190.0,
+   "bestand": null,
+   "lieferzeit_tage": [
+    10,
+    20
+   ],
+   "spedition": true,
+   "hersteller": "CanCan",
+   "staffel_netto": null,
+   "sicherheit": null,
+   "energie": null,
+   "varianten": [],
+   "slug": "cancan-automatische-orangenpresse-38-fresh-mit-zapfhahn-und-untergestell",
+   "ausverkauft": false,
+   "hersteller_nr": "0205-1101",
+   "quelle": "cancan",
+   "auf_auftrag": true
+  },
+  {
+   "sku": "7896-0205-1107",
+   "gtin": null,
+   "name": "CanCan Automatische Orangenpresse 38 Fresh mit Zapfhahn und Doppel-Abfallbehälter",
+   "kategorie": "Bar & Getränke",
+   "unterkategorie": "Saftpressen",
+   "text": "Die Selbstbedienungs-Saftpresse für viel Betrieb: Zapfhahn für die Gäste, 28-kg-Fruchtbehälter und ein Untergestell mit zwei Abfallbehältern (1107) für zusammen ca. 150 kg Schalen. Presst auf Knopfdruck rund 38 Orangen pro Minute, ganz aus Edelstahl 304, auf Rollen.",
+   "merkmale": [
+    "Leistung ca. 38 Orangen pro Minute",
+    "Zapfhahn zur Selbstbedienung",
+    "Zwei Abfallbehälter für ca. 150 kg Schalen",
+    "Fruchtbehälter 28 kg",
+    "Orangen 6–8 cm Durchmesser",
+    "Untergestell mit Doppel-Abfallbehälter (im Set)",
+    "0,37 kW, 220–240 V, 50/60 Hz"
+   ],
+   "masse_mm": {
+    "breite": 1060,
+    "tiefe": 700,
+    "hoehe": 1990
+   },
+   "gewicht_kg": 137,
+   "bilder": [
+    "https://domogastro.de/bilder/cancan/0205-1107.webp"
+   ],
+   "preis_netto": 8752.0,
+   "bestand": null,
+   "lieferzeit_tage": [
+    10,
+    20
+   ],
+   "spedition": true,
+   "hersteller": "CanCan",
+   "staffel_netto": null,
+   "sicherheit": null,
+   "energie": null,
+   "varianten": [],
+   "slug": "cancan-automatische-orangenpresse-38-fresh-mit-zapfhahn-und-doppel-abfallbehaelter",
+   "ausverkauft": false,
+   "hersteller_nr": "0205-1107",
+   "quelle": "cancan",
+   "auf_auftrag": true
+  },
+  {
+   "sku": "7896-0208",
+   "gtin": null,
+   "name": "CanCan Automatische Orangenpresse 38 mit Kühlung",
+   "kategorie": "Bar & Getränke",
+   "unterkategorie": "Saftpressen",
+   "text": "Für Supermärkte und Hotels: Die Orangenpresse 38 mit Kühlung im Unterbau hält den Saft bis zum letzten Tropfen gleichmäßig kühl. Saft kommt nur mit Edelstahl in Berührung, die Schalen landen direkt im großen Abfallbehälter. Fahrbares Gestell mit feststellbaren Rollen.",
+   "merkmale": [
+    "Leistung ca. 38 Orangen pro Minute",
+    "Kühlsystem im Unterbau",
+    "Abfallbehälter für ca. 150 kg Schalen",
+    "Fruchtbehälter 15 kg (28 kg optional)",
+    "Orangen 6–8 cm Durchmesser",
+    "Fahrbar, Rollen feststellbar",
+    "0,37 kW, 220–240 V, 50/60 Hz"
+   ],
+   "masse_mm": {
+    "breite": 850,
+    "tiefe": 820,
+    "hoehe": 1810
+   },
+   "gewicht_kg": 149,
+   "bilder": [
+    "https://domogastro.de/bilder/cancan/0208.webp"
+   ],
+   "preis_netto": 9500.0,
+   "bestand": null,
+   "lieferzeit_tage": [
+    10,
+    20
+   ],
+   "spedition": true,
+   "hersteller": "CanCan",
+   "staffel_netto": null,
+   "sicherheit": null,
+   "energie": null,
+   "varianten": [],
+   "slug": "cancan-automatische-orangenpresse-38-mit-kuehlung",
+   "ausverkauft": false,
+   "hersteller_nr": "0208",
+   "quelle": "cancan",
+   "auf_auftrag": true
+  },
+  {
+   "sku": "7896-0603",
+   "gtin": null,
+   "name": "CanCan Automatische Granatapfelpresse, hydraulisch",
+   "kategorie": "Bar & Getränke",
+   "unterkategorie": "Saftpressen",
+   "text": "Hydraulische Presse mit 1.000 kg Presskraft: In rund 8 Sekunden ist ein Pressvorgang durch, Granatäpfel, Orangen, Grapefruits und Zitronen gehen in einer Maschine. Der doppelte Filter hält Fruchtfleisch zurück. Kompaktes Edelstahlgehäuse, Teile leicht abnehmbar. Für Hotels, Restaurants und Saftbars.",
+   "merkmale": [
+    "Presskraft 1.000 kg (hydraulisch)",
+    "Ca. 6 Früchte pro Minute, 8 Sekunden je Pressvorgang",
+    "Früchte bis 13 cm Durchmesser",
+    "Fruchtbehälter 7 kg",
+    "Pressplatte 13 × 24 cm, Becherhöhe 17 cm",
+    "Doppelter Filter für wenig Fruchtfleisch",
+    "Abdeckung mit Sicherheitsschalter, Ersatz-Obersieb",
+    "0,55 kW, 4,5 A, 220–240 V, 50/60 Hz"
+   ],
+   "masse_mm": {
+    "breite": 310,
+    "tiefe": 420,
+    "hoehe": 680
+   },
+   "gewicht_kg": 50,
+   "bilder": [
+    "https://domogastro.de/bilder/cancan/0603.webp"
+   ],
+   "preis_netto": 3750.0,
+   "bestand": null,
+   "lieferzeit_tage": [
+    10,
+    20
+   ],
+   "spedition": true,
+   "hersteller": "CanCan",
+   "staffel_netto": null,
+   "sicherheit": null,
+   "energie": null,
+   "varianten": [],
+   "slug": "cancan-automatische-granatapfelpresse-hydraulisch",
+   "ausverkauft": false,
+   "hersteller_nr": "0603",
+   "quelle": "cancan",
+   "auf_auftrag": true
+  },
+  {
+   "sku": "7896-1101",
+   "gtin": null,
+   "name": "CanCan Fahrbares Untergestell für Orangenpresse 38",
+   "kategorie": "Bar & Getränke",
+   "unterkategorie": "Saftpressen",
+   "text": "Fahrbares Edelstahl-Untergestell für die CanCan-Orangenpressen der Serie 38. Bringt die Presse auf Arbeitshöhe und nimmt die Schalen im Unterbau auf.",
+   "merkmale": [
+    "Edelstahl",
+    "Auf Rollen",
+    "Passend für CanCan-Orangenpressen 38"
+   ],
+   "masse_mm": {},
+   "gewicht_kg": null,
+   "bilder": [
+    "https://domogastro.de/bilder/cancan/1101.webp"
+   ],
+   "preis_netto": 1314.0,
+   "bestand": null,
+   "lieferzeit_tage": [
+    10,
+    20
+   ],
+   "spedition": true,
+   "hersteller": "CanCan",
+   "staffel_netto": null,
+   "sicherheit": null,
+   "energie": null,
+   "varianten": [],
+   "slug": "cancan-fahrbares-untergestell-fuer-orangenpresse-38",
+   "ausverkauft": false,
+   "hersteller_nr": "1101",
+   "quelle": "cancan",
+   "auf_auftrag": true,
+   "passt_zu": [
+    "7896-0203",
+    "7896-0204-1101",
+    "7896-0205-1101",
+    "7896-0205-1107"
+   ]
+  },
+  {
+   "sku": "7896-1107",
+   "gtin": null,
+   "name": "CanCan Untergestell mit Doppel-Abfallbehälter für Orangenpresse 38",
+   "kategorie": "Bar & Getränke",
+   "unterkategorie": "Saftpressen",
+   "text": "Fahrbares Edelstahl-Untergestell mit zwei Abfallbehältern für die CanCan-Orangenpressen der Serie 38, für ca. 150 kg Schalen. Für Betriebe mit hohem Saftverbrauch.",
+   "merkmale": [
+    "Edelstahl",
+    "Zwei Abfallbehälter, zusammen ca. 150 kg Schalen",
+    "Auf Rollen",
+    "Passend für CanCan-Orangenpressen 38"
+   ],
+   "masse_mm": {
+    "breite": 1060,
+    "tiefe": 700
+   },
+   "gewicht_kg": null,
+   "bilder": [
+    "https://domogastro.de/bilder/cancan/1107.webp"
+   ],
+   "preis_netto": 1876.0,
+   "bestand": null,
+   "lieferzeit_tage": [
+    10,
+    20
+   ],
+   "spedition": true,
+   "hersteller": "CanCan",
+   "staffel_netto": null,
+   "sicherheit": null,
+   "energie": null,
+   "varianten": [],
+   "slug": "cancan-untergestell-mit-doppel-abfallbehaelter-fuer-orangenpresse-38",
+   "ausverkauft": false,
+   "hersteller_nr": "1107",
+   "quelle": "cancan",
+   "auf_auftrag": true,
+   "passt_zu": [
+    "7896-0203",
+    "7896-0204-1101",
+    "7896-0205-1101",
+    "7896-0205-1107"
+   ]
+  },
+  {
+   "sku": "7896-1117",
+   "gtin": null,
+   "name": "CanCan Flaschenregal für Orangenpresse 38",
+   "kategorie": "Bar & Getränke",
+   "unterkategorie": "Saftpressen",
+   "text": "Regal mit Böden für abgefüllte Saftflaschen, wird seitlich an der CanCan-Orangenpresse 38 befestigt. So stehen die Flaschen direkt neben der Presse bereit.",
+   "merkmale": [
+    "Edelstahl",
+    "Mehrere Böden für Flaschen",
+    "Passend für CanCan-Orangenpressen 38"
+   ],
+   "masse_mm": {},
+   "gewicht_kg": null,
+   "bilder": [
+    "https://domogastro.de/bilder/cancan/1117.webp"
+   ],
+   "preis_netto": 1050.0,
+   "bestand": null,
+   "lieferzeit_tage": [
+    10,
+    20
+   ],
+   "spedition": false,
+   "hersteller": "CanCan",
+   "staffel_netto": null,
+   "sicherheit": null,
+   "energie": null,
+   "varianten": [],
+   "slug": "cancan-flaschenregal-fuer-orangenpresse-38",
+   "ausverkauft": false,
+   "hersteller_nr": "1117",
+   "quelle": "cancan",
+   "auf_auftrag": true,
+   "passt_zu": [
+    "7896-0203",
+    "7896-0204-1101",
+    "7896-0205-1101",
+    "7896-0205-1107"
+   ]
+  },
+  {
+   "sku": "7896-0402",
+   "gtin": null,
+   "name": "CanCan Orangen-Förderband für Orangenpresse 38",
+   "kategorie": "Bar & Getränke",
+   "unterkategorie": "Saftpressen",
+   "text": "Senkrechtes Förderband, das die Orangen aus einem großen Vorratsbehälter automatisch in die CanCan-Orangenpresse 38 befördert. Für Märkte und Betriebe, in denen die Presse lange ohne Nachfüllen laufen soll.",
+   "merkmale": [
+    "Vorratsbehälter unten, Förderung nach oben in die Presse",
+    "Edelstahl, auf Rollen",
+    "Passend für CanCan-Orangenpressen 38"
+   ],
+   "masse_mm": {},
+   "gewicht_kg": null,
+   "bilder": [
+    "https://domogastro.de/bilder/cancan/0402.webp"
+   ],
+   "preis_netto": 3500.0,
+   "bestand": null,
+   "lieferzeit_tage": [
+    10,
+    20
+   ],
+   "spedition": true,
+   "hersteller": "CanCan",
+   "staffel_netto": null,
+   "sicherheit": null,
+   "energie": null,
+   "varianten": [],
+   "slug": "cancan-orangen-foerderband-fuer-orangenpresse-38",
+   "ausverkauft": false,
+   "hersteller_nr": "0402",
+   "quelle": "cancan",
+   "auf_auftrag": true,
+   "passt_zu": [
+    "7896-0203",
+    "7896-0204-1101",
+    "7896-0205-1101",
+    "7896-0205-1107"
+   ]
+  },
+  {
+   "sku": "7896-1301",
+   "gtin": null,
+   "name": "CanCan Gemüse- und Obstwürfler",
+   "kategorie": "Vorbereitung",
+   "unterkategorie": "Schneidgeräte",
+   "text": "Würfelt und schneidet Salat, Kohl, Auberginen, Mango oder gegartes Hähnchen schnell und gleichmäßig. Der Hebel braucht wenig Kraft, der Drückblock zerdrückt nichts. Messereinsätze wechselbar, Sicherungsstift gegen versehentliches Auslösen.",
+   "merkmale": [
+    "Produkte bis 17 cm Durchmesser",
+    "Messereinsätze: 12,5 × 12,5 mm, 25 × 25 mm, 25 × 50 mm",
+    "Messer aus Edelstahl, wechselbar",
+    "Sicherungsstift",
+    "Schräge Gummifüße"
+   ],
+   "masse_mm": {
+    "breite": 320,
+    "tiefe": 450,
+    "hoehe": 740
+   },
+   "gewicht_kg": 9.5,
+   "bilder": [
+    "https://domogastro.de/bilder/cancan/1301.webp"
+   ],
+   "preis_netto": 876.0,
+   "bestand": null,
+   "lieferzeit_tage": [
+    10,
+    20
+   ],
+   "spedition": false,
+   "hersteller": "CanCan",
+   "staffel_netto": null,
+   "sicherheit": null,
+   "energie": null,
+   "varianten": [],
+   "slug": "cancan-gemuese-und-obstwuerfler",
+   "ausverkauft": false,
+   "hersteller_nr": "1301",
+   "quelle": "cancan",
+   "auf_auftrag": true
+  },
+  {
+   "sku": "7896-1302",
+   "gtin": null,
+   "name": "CanCan Tomatenschneider",
+   "kategorie": "Vorbereitung",
+   "unterkategorie": "Schneidgeräte",
+   "text": "Robuster Tomatenschneider aus Edelstahl für den Dauereinsatz. Die Wellenschliff-Messer schneiden auch feste und unreife Tomaten sauber in Scheiben. Saugfüße und abnehmbare Tischstütze halten ihn sicher auf der Arbeitsfläche, ein Handschutz schützt die Finger.",
+   "merkmale": [
+    "Tomaten bis 9 cm Durchmesser",
+    "Scheibendicke je nach Messerkassette 5, 7 oder 10 mm",
+    "Wellenschliff-Messer in Kassette",
+    "Saugfüße und Tischstütze",
+    "Handschutz",
+    "Edelstahl"
+   ],
+   "masse_mm": {
+    "breite": 500,
+    "tiefe": 220,
+    "hoehe": 300
+   },
+   "gewicht_kg": 9,
+   "bilder": [
+    "https://domogastro.de/bilder/cancan/1302.webp"
+   ],
+   "preis_netto": 800.0,
+   "bestand": null,
+   "lieferzeit_tage": [
+    10,
+    20
+   ],
+   "spedition": false,
+   "hersteller": "CanCan",
+   "staffel_netto": null,
+   "sicherheit": null,
+   "energie": null,
+   "varianten": [],
+   "slug": "cancan-tomatenschneider",
+   "ausverkauft": false,
+   "hersteller_nr": "1302",
+   "quelle": "cancan",
+   "auf_auftrag": true
+  },
+  {
+   "sku": "7896-1308",
+   "gtin": null,
+   "name": "CanCan Tomatenschneider, klein",
+   "kategorie": "Vorbereitung",
+   "unterkategorie": "Schneidgeräte",
+   "text": "Kleinere Ausführung des CanCan-Tomatenschneiders für weniger Platz auf der Arbeitsfläche. Wellenschliff-Messer, schneidet Tomaten in gleichmäßige Scheiben.",
+   "merkmale": [
+    "Wellenschliff-Messer",
+    "Kompakte Bauform",
+    "Saugfüße"
+   ],
+   "masse_mm": {},
+   "gewicht_kg": null,
+   "bilder": [
+    "https://domogastro.de/bilder/cancan/1308.webp"
+   ],
+   "preis_netto": 626.0,
+   "bestand": null,
+   "lieferzeit_tage": [
+    10,
+    20
+   ],
+   "spedition": false,
+   "hersteller": "CanCan",
+   "staffel_netto": null,
+   "sicherheit": null,
+   "energie": null,
+   "varianten": [],
+   "slug": "cancan-tomatenschneider-klein",
+   "ausverkauft": false,
+   "hersteller_nr": "1308",
+   "quelle": "cancan",
+   "auf_auftrag": true
+  },
+  {
+   "sku": "7896-1306",
+   "gtin": null,
+   "name": "CanCan Strunkentferner",
+   "kategorie": "Küchenhelfer",
+   "unterkategorie": "Küchenhelfer & Kleingeräte",
+   "text": "Entfernt mit einer Bewegung den Strunk von Tomaten oder das Grün von Erdbeeren. Aus Edelstahl, liegt gut in der Hand.",
+   "merkmale": [
+    "Edelstahl",
+    "Für Tomaten und Erdbeeren"
+   ],
+   "masse_mm": {
+    "breite": 25,
+    "tiefe": 15,
+    "hoehe": 120
+   },
+   "gewicht_kg": 0.01,
+   "bilder": [
+    "https://domogastro.de/bilder/cancan/1306.webp"
+   ],
+   "preis_netto": 6.0,
+   "bestand": null,
+   "lieferzeit_tage": [
+    10,
+    20
+   ],
+   "spedition": false,
+   "hersteller": "CanCan",
+   "staffel_netto": null,
+   "sicherheit": null,
+   "energie": null,
+   "varianten": [],
+   "slug": "cancan-strunkentferner",
+   "ausverkauft": false,
+   "hersteller_nr": "1306",
+   "quelle": "cancan",
+   "auf_auftrag": true
+  },
+  {
+   "sku": "7896-1307",
+   "gtin": null,
+   "name": "CanCan Walnussknacker Eichhörnchen",
+   "kategorie": "Küchenhelfer",
+   "unterkategorie": "Küchenhelfer & Kleingeräte",
+   "text": "Flacher Walnussknacker aus Edelstahl in Eichhörnchen-Form. Knackt die Schale, ohne den Kern zu zerdrücken, passt für alle Walnussgrößen.",
+   "merkmale": [
+    "Edelstahl",
+    "Für alle Walnussgrößen"
+   ],
+   "masse_mm": {
+    "breite": 50,
+    "tiefe": 1,
+    "hoehe": 50
+   },
+   "gewicht_kg": 0.01,
+   "bilder": [
+    "https://domogastro.de/bilder/cancan/1307.webp"
+   ],
+   "preis_netto": 6.0,
+   "bestand": null,
+   "lieferzeit_tage": [
+    10,
+    20
+   ],
+   "spedition": false,
+   "hersteller": "CanCan",
+   "staffel_netto": null,
+   "sicherheit": null,
+   "energie": null,
+   "varianten": [],
+   "slug": "cancan-walnussknacker-eichhoernchen",
+   "ausverkauft": false,
+   "hersteller_nr": "1307",
+   "quelle": "cancan",
+   "auf_auftrag": true
+  },
+  {
+   "sku": "7896-1313",
+   "gtin": null,
+   "name": "CanCan Käse- und Eierschneider",
+   "kategorie": "Vorbereitung",
+   "unterkategorie": "Schneidgeräte",
+   "text": "Schneidet Käse und Eier mit gespannten Drähten in gleichmäßige Scheiben. Drei Schnittstärken, Schneidkassette und Arbeitsplatte abnehmbar zum Reinigen.",
+   "merkmale": [
+    "Schnittstärke 5, 7 oder 10 mm",
+    "Arbeitsfläche 16,5 × 9,1 cm",
+    "Schneidkassette abnehmbar",
+    "Saugfüße",
+    "Edelstahl"
+   ],
+   "masse_mm": {
+    "breite": 230,
+    "tiefe": 480,
+    "hoehe": 400
+   },
+   "gewicht_kg": 3.9,
+   "bilder": [
+    "https://domogastro.de/bilder/cancan/1313.webp"
+   ],
+   "preis_netto": 376.0,
+   "bestand": null,
+   "lieferzeit_tage": [
+    10,
+    20
+   ],
+   "spedition": false,
+   "hersteller": "CanCan",
+   "staffel_netto": null,
+   "sicherheit": null,
+   "energie": null,
+   "varianten": [],
+   "slug": "cancan-kaese-und-eierschneider",
+   "ausverkauft": false,
+   "hersteller_nr": "1313",
+   "quelle": "cancan",
+   "auf_auftrag": true
+  },
+  {
+   "sku": "7896-1319",
+   "gtin": null,
+   "name": "CanCan Zwiebelblüten-Schneider",
+   "kategorie": "Vorbereitung",
+   "unterkategorie": "Schneidgeräte",
+   "text": "Schneidet Zwiebeln mit einem Hub zur Blüte, für frittierte Zwiebelblüten als Vorspeise oder Snack. Patentiertes Design, gleichmäßige Schnitte, Höhe verstellbar.",
+   "merkmale": [
+    "Zwiebeln bis 10 cm Durchmesser",
+    "Geschliffene Präzisionsmesser",
+    "Sicherungsstift, Höhenverstellung",
+    "Saugfüße",
+    "Edelstahl",
+    "Patentiertes Design"
+   ],
+   "masse_mm": {
+    "breite": 350,
+    "tiefe": 260,
+    "hoehe": 830
+   },
+   "gewicht_kg": 9.3,
+   "bilder": [
+    "https://domogastro.de/bilder/cancan/1319.webp"
+   ],
+   "preis_netto": 950.0,
+   "bestand": null,
+   "lieferzeit_tage": [
+    10,
+    20
+   ],
+   "spedition": false,
+   "hersteller": "CanCan",
+   "staffel_netto": null,
+   "sicherheit": null,
+   "energie": null,
+   "varianten": [],
+   "slug": "cancan-zwiebelblueten-schneider",
+   "ausverkauft": false,
+   "hersteller_nr": "1319",
+   "quelle": "cancan",
+   "auf_auftrag": true
+  },
+  {
+   "sku": "7896-1320",
+   "gtin": null,
+   "name": "CanCan Gemüsehobel (Mandoline)",
+   "kategorie": "Vorbereitung",
+   "unterkategorie": "Schneidgeräte",
+   "text": "Profi-Mandoline mit beidseitig gezahntem Messer, schneidet Gemüse und Obst in gleichmäßige Scheiben. Schnittstärke von 1,5 bis 6,5 mm einstellbar.",
+   "merkmale": [
+    "Schnittstärke 1,5–6,5 mm einstellbar",
+    "Produkte bis 8 cm Durchmesser",
+    "Große Kammer, Griff und Fingerschutz",
+    "Rutschfeste Füße, Tischauflage"
+   ],
+   "masse_mm": {
+    "breite": 245,
+    "tiefe": 480,
+    "hoehe": 500
+   },
+   "gewicht_kg": 4,
+   "bilder": [
+    "https://domogastro.de/bilder/cancan/1320.webp"
+   ],
+   "preis_netto": 376.0,
+   "bestand": null,
+   "lieferzeit_tage": [
+    10,
+    20
+   ],
+   "spedition": false,
+   "hersteller": "CanCan",
+   "staffel_netto": null,
+   "sicherheit": null,
+   "energie": null,
+   "varianten": [],
+   "slug": "cancan-gemuesehobel-mandoline",
+   "ausverkauft": false,
+   "hersteller_nr": "1320",
+   "quelle": "cancan",
+   "auf_auftrag": true
+  },
+  {
+   "sku": "7896-1321",
+   "gtin": null,
+   "name": "CanCan Pommes-Schneider, manuell",
+   "kategorie": "Vorbereitung",
+   "unterkategorie": "Schneidgeräte",
+   "text": "Schneidet Kartoffeln mit einem Hebelzug in gleichmäßige Pommes. Lässt sich auf der Arbeitsplatte oder an der Wand befestigen.",
+   "merkmale": [
+    "Kartoffeln bis 8 cm Durchmesser",
+    "Messereinsätze: 6 × 6, 10 × 10 oder 13 × 13 mm",
+    "Wand- oder Tischbefestigung",
+    "Saugfüße",
+    "Edelstahl"
+   ],
+   "masse_mm": {
+    "breite": 200,
+    "tiefe": 430,
+    "hoehe": 410
+   },
+   "gewicht_kg": 4.7,
+   "bilder": [
+    "https://domogastro.de/bilder/cancan/1321.webp"
+   ],
+   "preis_netto": 550.0,
+   "bestand": null,
+   "lieferzeit_tage": [
+    10,
+    20
+   ],
+   "spedition": false,
+   "hersteller": "CanCan",
+   "staffel_netto": null,
+   "sicherheit": null,
+   "energie": null,
+   "varianten": [],
+   "slug": "cancan-pommes-schneider-manuell",
+   "ausverkauft": false,
+   "hersteller_nr": "1321",
+   "quelle": "cancan",
+   "auf_auftrag": true
+  },
+  {
+   "sku": "7896-1323",
+   "gtin": null,
+   "name": "CanCan Schälmaschine für Obst und Gemüse",
+   "kategorie": "Vorbereitung",
+   "unterkategorie": "Schneidgeräte",
+   "text": "Schält Orangen, Grapefruits, Zitronen, Äpfel, Birnen oder Tomaten automatisch, bis zu 8 Stück pro Minute. Zwei Modi: dünn oder dick schälen.",
+   "merkmale": [
+    "Dünn schälen: 8 Stück/Min., dick schälen: 4 Stück/Min.",
+    "Messer einstellbar",
+    "Edelstahl",
+    "35 W, 220–240 V, 50/60 Hz, IPX4"
+   ],
+   "masse_mm": {
+    "breite": 240,
+    "tiefe": 330,
+    "hoehe": 450
+   },
+   "gewicht_kg": 11.3,
+   "bilder": [
+    "https://domogastro.de/bilder/cancan/1323.webp"
+   ],
+   "preis_netto": 2000.0,
+   "bestand": null,
+   "lieferzeit_tage": [
+    10,
+    20
+   ],
+   "spedition": false,
+   "hersteller": "CanCan",
+   "staffel_netto": null,
+   "sicherheit": null,
+   "energie": null,
+   "varianten": [],
+   "slug": "cancan-schaelmaschine-fuer-obst-und-gemuese",
+   "ausverkauft": false,
+   "hersteller_nr": "1323",
+   "quelle": "cancan",
+   "auf_auftrag": true
+  },
+  {
+   "sku": "7896-1324",
+   "gtin": null,
+   "name": "CanCan Melonenteiler, manuell",
+   "kategorie": "Vorbereitung",
+   "unterkategorie": "Schneidgeräte",
+   "text": "Teilt Melonen mit einem Druck in gleich große Spalten. Für Küchen, Märkte und Obsthändler.",
+   "merkmale": [
+    "Melonen bis 15 cm Durchmesser",
+    "Messereinsätze für 4, 6 oder 8 Spalten",
+    "Edelstahl-Messer",
+    "Leicht zu reinigen"
+   ],
+   "masse_mm": {
+    "breite": 300,
+    "tiefe": 200,
+    "hoehe": 420
+   },
+   "gewicht_kg": 2.5,
+   "bilder": [
+    "https://domogastro.de/bilder/cancan/1324.webp"
+   ],
+   "preis_netto": 276.0,
+   "bestand": null,
+   "lieferzeit_tage": [
+    10,
+    20
+   ],
+   "spedition": false,
+   "hersteller": "CanCan",
+   "staffel_netto": null,
+   "sicherheit": null,
+   "energie": null,
+   "varianten": [],
+   "slug": "cancan-melonenteiler-manuell",
+   "ausverkauft": false,
+   "hersteller_nr": "1324",
+   "quelle": "cancan",
+   "auf_auftrag": true
+  },
+  {
+   "sku": "7896-1332",
+   "gtin": null,
+   "name": "CanCan Wassermelonenteiler, manuell",
+   "kategorie": "Vorbereitung",
+   "unterkategorie": "Schneidgeräte",
+   "text": "Teilt Wassermelonen mit einem Druck in gleich große Spalten. Für Küchen, Märkte und Obsthändler.",
+   "merkmale": [
+    "Wassermelonen bis 28 cm Durchmesser",
+    "Messereinsätze für 4, 6 oder 8 Spalten",
+    "Edelstahl-Messer",
+    "Leicht zu reinigen"
+   ],
+   "masse_mm": {
+    "breite": 400,
+    "tiefe": 280,
+    "hoehe": 520
+   },
+   "gewicht_kg": 4.5,
+   "bilder": [
+    "https://domogastro.de/bilder/cancan/1332.webp"
+   ],
+   "preis_netto": 500.0,
+   "bestand": null,
+   "lieferzeit_tage": [
+    10,
+    20
+   ],
+   "spedition": false,
+   "hersteller": "CanCan",
+   "staffel_netto": null,
+   "sicherheit": null,
+   "energie": null,
+   "varianten": [],
+   "slug": "cancan-wassermelonenteiler-manuell",
+   "ausverkauft": false,
+   "hersteller_nr": "1332",
+   "quelle": "cancan",
+   "auf_auftrag": true
+  },
+  {
+   "sku": "7896-1327",
+   "gtin": null,
+   "name": "CanCan Wassermelonen-Schneider",
+   "kategorie": "Vorbereitung",
+   "unterkategorie": "Schneidgeräte",
+   "text": "Schneidet Wasser- und Honigmelonen in gleichmäßige Scheiben von 15 mm, schön für Buffet und Obsttheke.",
+   "merkmale": [
+    "Scheiben 15 mm",
+    "Früchte bis 37,5 × 7,5 cm",
+    "Rutschfeste Füße",
+    "Edelstahl"
+   ],
+   "masse_mm": {
+    "breite": 490,
+    "tiefe": 450,
+    "hoehe": 580
+   },
+   "gewicht_kg": 16.7,
+   "bilder": [
+    "https://domogastro.de/bilder/cancan/1327.webp"
+   ],
+   "preis_netto": 626.0,
+   "bestand": null,
+   "lieferzeit_tage": [
+    10,
+    20
+   ],
+   "spedition": true,
+   "hersteller": "CanCan",
+   "staffel_netto": null,
+   "sicherheit": null,
+   "energie": null,
+   "varianten": [],
+   "slug": "cancan-wassermelonen-schneider",
+   "ausverkauft": false,
+   "hersteller_nr": "1327",
+   "quelle": "cancan",
+   "auf_auftrag": true
+  },
+  {
+   "sku": "7896-1325",
+   "gtin": null,
+   "name": "CanCan Spiralschneider Blattschnitt",
+   "kategorie": "Vorbereitung",
+   "unterkategorie": "Schneidgeräte",
+   "text": "Schneidet Kartoffeln, Rettich, Zucchini oder Äpfel mit der Kurbel in hauchdünne Blätter von 1,5 mm, für schöne Garnituren.",
+   "merkmale": [
+    "Schnittstärke 1,5 mm",
+    "Produkte bis 15 cm Durchmesser und 12 cm Länge",
+    "Kurbel, Saugfüße",
+    "Edelstahl"
+   ],
+   "masse_mm": {
+    "breite": 290,
+    "tiefe": 210,
+    "hoehe": 200
+   },
+   "gewicht_kg": 2.3,
+   "bilder": [
+    "https://domogastro.de/bilder/cancan/1325.webp"
+   ],
+   "preis_netto": 300.0,
+   "bestand": null,
+   "lieferzeit_tage": [
+    10,
+    20
+   ],
+   "spedition": false,
+   "hersteller": "CanCan",
+   "staffel_netto": null,
+   "sicherheit": null,
+   "energie": null,
+   "varianten": [],
+   "slug": "cancan-spiralschneider-blattschnitt",
+   "ausverkauft": false,
+   "hersteller_nr": "1325",
+   "quelle": "cancan",
+   "auf_auftrag": true
+  },
+  {
+   "sku": "7896-0810",
+   "gtin": null,
+   "name": "CanCan Ananas-Guillotine",
+   "kategorie": "Vorbereitung",
+   "unterkategorie": "Schneidgeräte",
+   "text": "Schneidet die harten Enden der Ananas sauber ab. Messerabstand einstellbar, passt für jede Ananasgröße.",
+   "merkmale": [
+    "Ananas bis 15 cm Durchmesser",
+    "Messerabstand einstellbar",
+    "Sicherungsstift, Saugfüße",
+    "Edelstahl"
+   ],
+   "masse_mm": {
+    "breite": 260,
+    "tiefe": 400,
+    "hoehe": 440
+   },
+   "gewicht_kg": 5.8,
+   "bilder": [
+    "https://domogastro.de/bilder/cancan/0810.webp"
+   ],
+   "preis_netto": 476.0,
+   "bestand": null,
+   "lieferzeit_tage": [
+    10,
+    20
+   ],
+   "spedition": false,
+   "hersteller": "CanCan",
+   "staffel_netto": null,
+   "sicherheit": null,
+   "energie": null,
+   "varianten": [],
+   "slug": "cancan-ananas-guillotine",
+   "ausverkauft": false,
+   "hersteller_nr": "0810",
+   "quelle": "cancan",
+   "auf_auftrag": true
+  },
+  {
+   "sku": "7896-0801",
+   "gtin": null,
+   "name": "CanCan Ananasschäler",
+   "kategorie": "Vorbereitung",
+   "unterkategorie": "Schneidgeräte",
+   "text": "Schält und entkernt Ananas in einem Zug. Alle Teile mit Lebensmittelkontakt aus Edelstahl, leicht abnehmbar.",
+   "merkmale": [
+    "Ananas bis 15 cm Durchmesser",
+    "Schälmesser 74, 89, 95 oder 102 mm",
+    "Drückblock mit Sicherungsstift",
+    "Füße aus Polyethylen",
+    "Untergestell als Zubehör erhältlich"
+   ],
+   "masse_mm": {
+    "breite": 400,
+    "tiefe": 250,
+    "hoehe": 1100
+   },
+   "gewicht_kg": 12.2,
+   "bilder": [
+    "https://domogastro.de/bilder/cancan/0801.webp"
+   ],
+   "preis_netto": 550.0,
+   "bestand": null,
+   "lieferzeit_tage": [
+    10,
+    20
+   ],
+   "spedition": false,
+   "hersteller": "CanCan",
+   "staffel_netto": null,
+   "sicherheit": null,
+   "energie": null,
+   "varianten": [],
+   "slug": "cancan-ananasschaeler",
+   "ausverkauft": false,
+   "hersteller_nr": "0801",
+   "quelle": "cancan",
+   "auf_auftrag": true
+  },
+  {
+   "sku": "7896-1326",
+   "gtin": null,
+   "name": "CanCan Ananasschneider, manuell",
+   "kategorie": "Vorbereitung",
+   "unterkategorie": "Schneidgeräte",
+   "text": "Schneidet geschälte Ananas in gleich große Scheiben. Für Supermärkte, Hotels, Restaurants und Obsthändler.",
+   "merkmale": [
+    "Ananas bis 12 cm Durchmesser",
+    "Gummifüße",
+    "Edelstahl"
+   ],
+   "masse_mm": {
+    "breite": 270,
+    "tiefe": 560,
+    "hoehe": 370
+   },
+   "gewicht_kg": 8.4,
+   "bilder": [
+    "https://domogastro.de/bilder/cancan/1326.webp"
+   ],
+   "preis_netto": 500.0,
+   "bestand": null,
+   "lieferzeit_tage": [
+    10,
+    20
+   ],
+   "spedition": false,
+   "hersteller": "CanCan",
+   "staffel_netto": null,
+   "sicherheit": null,
+   "energie": null,
+   "varianten": [],
+   "slug": "cancan-ananasschneider-manuell",
+   "ausverkauft": false,
+   "hersteller_nr": "1326",
+   "quelle": "cancan",
+   "auf_auftrag": true
+  },
+  {
+   "sku": "7896-1315",
+   "gtin": null,
+   "name": "CanCan Obstspalter",
+   "kategorie": "Vorbereitung",
+   "unterkategorie": "Schneidgeräte",
+   "text": "Teilt Äpfel, Orangen, Zitronen, Limetten, Kiwis oder Tomaten mit einem Druck in Spalten, auch mit Entkerner.",
+   "merkmale": [
+    "Früchte bis 8,5 cm Durchmesser",
+    "Messer für 4, 6, 8 oder 12 Spalten, auch mit Entkerner",
+    "Saugfüße",
+    "Edelstahl"
+   ],
+   "masse_mm": {
+    "breite": 470,
+    "tiefe": 350,
+    "hoehe": 650
+   },
+   "gewicht_kg": 4.9,
+   "bilder": [
+    "https://domogastro.de/bilder/cancan/1315.webp"
+   ],
+   "preis_netto": 326.0,
+   "bestand": null,
+   "lieferzeit_tage": [
+    10,
+    20
+   ],
+   "spedition": false,
+   "hersteller": "CanCan",
+   "staffel_netto": null,
+   "sicherheit": null,
+   "energie": null,
+   "varianten": [],
+   "slug": "cancan-obstspalter",
+   "ausverkauft": false,
+   "hersteller_nr": "1315",
+   "quelle": "cancan",
+   "auf_auftrag": true
+  },
+  {
+   "sku": "7896-1316",
+   "gtin": null,
+   "name": "CanCan Zitronenspalter",
+   "kategorie": "Vorbereitung",
+   "unterkategorie": "Schneidgeräte",
+   "text": "Teilt Zitronen und Limetten mit einem Druck in gleich große Spalten, für Bar, Buffet und Küche.",
+   "merkmale": [
+    "Für Zitronen und Limetten",
+    "Saugfüße",
+    "Edelstahl"
+   ],
+   "masse_mm": {},
+   "gewicht_kg": null,
+   "bilder": [
+    "https://domogastro.de/bilder/cancan/1316.webp"
+   ],
+   "preis_netto": 326.0,
+   "bestand": null,
+   "lieferzeit_tage": [
+    10,
+    20
+   ],
+   "spedition": false,
+   "hersteller": "CanCan",
+   "staffel_netto": null,
+   "sicherheit": null,
+   "energie": null,
+   "varianten": [],
+   "slug": "cancan-zitronenspalter",
+   "ausverkauft": false,
+   "hersteller_nr": "1316",
+   "quelle": "cancan",
+   "auf_auftrag": true
+  },
+  {
+   "sku": "7896-1317",
+   "gtin": null,
+   "name": "CanCan Kombischneider mit Auffangschale",
+   "kategorie": "Vorbereitung",
+   "unterkategorie": "Schneidgeräte",
+   "text": "Schneidet Obst und Gemüse mit einem Druck in Scheiben oder Spalten, das Schnittgut fällt direkt in die Auffangschale.",
+   "merkmale": [
+    "Mit Auffangschale",
+    "Edelstahl"
+   ],
+   "masse_mm": {},
+   "gewicht_kg": null,
+   "bilder": [
+    "https://domogastro.de/bilder/cancan/1317.webp"
+   ],
+   "preis_netto": 326.0,
+   "bestand": null,
+   "lieferzeit_tage": [
+    10,
+    20
+   ],
+   "spedition": false,
+   "hersteller": "CanCan",
+   "staffel_netto": null,
+   "sicherheit": null,
+   "energie": null,
+   "varianten": [],
+   "slug": "cancan-kombischneider-mit-auffangschale",
+   "ausverkauft": false,
+   "hersteller_nr": "1317",
+   "quelle": "cancan",
+   "auf_auftrag": true
+  },
+  {
+   "sku": "7896-1318",
+   "gtin": null,
+   "name": "CanCan Tomatenschneider, senkrecht",
+   "kategorie": "Vorbereitung",
+   "unterkategorie": "Schneidgeräte",
+   "text": "Schneidet Tomaten, Kirschtomaten, Zitrusfrüchte, Kiwis, Äpfel, Erdbeeren oder Champignons mit einem Druck in gleichmäßige Scheiben.",
+   "merkmale": [
+    "Produkte bis 8,5 cm Durchmesser",
+    "Messer für 5, 7 oder 10 mm Scheiben",
+    "Saugfüße",
+    "Edelstahl"
+   ],
+   "masse_mm": {
+    "breite": 470,
+    "tiefe": 350,
+    "hoehe": 660
+   },
+   "gewicht_kg": 5.45,
+   "bilder": [
+    "https://domogastro.de/bilder/cancan/1318.webp"
+   ],
+   "preis_netto": 326.0,
+   "bestand": null,
+   "lieferzeit_tage": [
+    10,
+    20
+   ],
+   "spedition": false,
+   "hersteller": "CanCan",
+   "staffel_netto": null,
+   "sicherheit": null,
+   "energie": null,
+   "varianten": [],
+   "slug": "cancan-tomatenschneider-senkrecht",
+   "ausverkauft": false,
+   "hersteller_nr": "1318",
+   "quelle": "cancan",
+   "auf_auftrag": true
+  },
+  {
+   "sku": "7896-1330",
+   "gtin": null,
+   "name": "CanCan Pizzaschneider",
+   "kategorie": "Vorbereitung",
+   "unterkategorie": "Schneidgeräte",
+   "text": "Teilt Pizzen bis 55 cm mit einem Hebelzug in 4 oder 8 gleich große Stücke. Schnell, sauber und hygienisch.",
+   "merkmale": [
+    "Pizza bis 55 cm Durchmesser",
+    "4 oder 8 Stücke",
+    "Edelstahl"
+   ],
+   "masse_mm": {
+    "breite": 600,
+    "tiefe": 850,
+    "hoehe": 570
+   },
+   "gewicht_kg": 39,
+   "bilder": [
+    "https://domogastro.de/bilder/cancan/1330.webp"
+   ],
+   "preis_netto": 1750.0,
+   "bestand": null,
+   "lieferzeit_tage": [
+    10,
+    20
+   ],
+   "spedition": true,
+   "hersteller": "CanCan",
+   "staffel_netto": null,
+   "sicherheit": null,
+   "energie": null,
+   "varianten": [],
+   "slug": "cancan-pizzaschneider",
+   "ausverkauft": false,
+   "hersteller_nr": "1330",
+   "quelle": "cancan",
+   "auf_auftrag": true
+  },
+  {
+   "sku": "7896-1333-6",
+   "gtin": null,
+   "name": "CanCan Wurstschneider 6 mm",
+   "kategorie": "Vorbereitung",
+   "unterkategorie": "Schneidgeräte",
+   "text": "Schneidet Würstchen mit einem Druck in 6 mm dicke Scheiben, auch Bananen, Erdbeeren oder Champignons. Messer und Auffangschale aus Edelstahl, spülmaschinenfest.",
+   "merkmale": [
+    "Scheibendicke 6 mm",
+    "Messer und Schale spülmaschinenfest",
+    "Saugfüße",
+    "Edelstahl"
+   ],
+   "masse_mm": {
+    "breite": 255,
+    "tiefe": 200,
+    "hoehe": 310
+   },
+   "gewicht_kg": 3,
+   "bilder": [
+    "https://domogastro.de/bilder/cancan/1333.webp"
+   ],
+   "preis_netto": 726.0,
+   "bestand": null,
+   "lieferzeit_tage": [
+    10,
+    20
+   ],
+   "spedition": false,
+   "hersteller": "CanCan",
+   "staffel_netto": null,
+   "sicherheit": null,
+   "energie": null,
+   "varianten": [],
+   "slug": "cancan-wurstschneider-6-mm",
+   "ausverkauft": false,
+   "hersteller_nr": "1333",
+   "quelle": "cancan",
+   "auf_auftrag": true
+  },
+  {
+   "sku": "7896-1333-12",
+   "gtin": null,
+   "name": "CanCan Wurstschneider 12 mm",
+   "kategorie": "Vorbereitung",
+   "unterkategorie": "Schneidgeräte",
+   "text": "Schneidet Würstchen mit einem Druck in 12 mm dicke Scheiben, auch Bananen, Erdbeeren oder Champignons. Messer und Auffangschale aus Edelstahl, spülmaschinenfest.",
+   "merkmale": [
+    "Scheibendicke 12 mm",
+    "Messer und Schale spülmaschinenfest",
+    "Saugfüße",
+    "Edelstahl"
+   ],
+   "masse_mm": {
+    "breite": 255,
+    "tiefe": 200,
+    "hoehe": 310
+   },
+   "gewicht_kg": 3,
+   "bilder": [
+    "https://domogastro.de/bilder/cancan/1333.webp"
+   ],
+   "preis_netto": 576.0,
+   "bestand": null,
+   "lieferzeit_tage": [
+    10,
+    20
+   ],
+   "spedition": false,
+   "hersteller": "CanCan",
+   "staffel_netto": null,
+   "sicherheit": null,
+   "energie": null,
+   "varianten": [],
+   "slug": "cancan-wurstschneider-12-mm",
+   "ausverkauft": false,
+   "hersteller_nr": "1333",
+   "quelle": "cancan",
+   "auf_auftrag": true
+  },
+  {
+   "sku": "7896-1338",
+   "gtin": null,
+   "name": "CanCan Wurstschneider Julienne",
+   "kategorie": "Vorbereitung",
+   "unterkategorie": "Schneidgeräte",
+   "text": "Schneidet Würstchen der Länge nach in feine Streifen, für Frühstück, Imbiss und Fast Food. Kompakt, Teile abnehmbar.",
+   "merkmale": [
+    "Julienne-Schnitt",
+    "Teile abnehmbar",
+    "Edelstahl"
+   ],
+   "masse_mm": {
+    "breite": 170,
+    "tiefe": 220,
+    "hoehe": 350
+   },
+   "gewicht_kg": 1.5,
+   "bilder": [
+    "https://domogastro.de/bilder/cancan/1338.webp"
+   ],
+   "preis_netto": 64.0,
+   "bestand": null,
+   "lieferzeit_tage": [
+    10,
+    20
+   ],
+   "spedition": false,
+   "hersteller": "CanCan",
+   "staffel_netto": null,
+   "sicherheit": null,
+   "energie": null,
+   "varianten": [],
+   "slug": "cancan-wurstschneider-julienne",
+   "ausverkauft": false,
+   "hersteller_nr": "1338",
+   "quelle": "cancan",
+   "auf_auftrag": true
+  },
+  {
+   "sku": "7896-1335",
+   "gtin": null,
+   "name": "CanCan Blockkäse-Schneider",
+   "kategorie": "Vorbereitung",
+   "unterkategorie": "Schneidgeräte",
+   "text": "Schneidet Schnitt- und Weißkäse oder Butter mit einem Draht in gleich dicke Scheiben. Ganz aus Edelstahl, kompakt.",
+   "merkmale": [
+    "Drahtschnitt",
+    "Scheibendicke frei wählbar",
+    "Rutschfeste Füße",
+    "Edelstahl"
+   ],
+   "masse_mm": {
+    "breite": 340,
+    "tiefe": 170,
+    "hoehe": 240
+   },
+   "gewicht_kg": 1.6,
+   "bilder": [
+    "https://domogastro.de/bilder/cancan/1335.webp"
+   ],
+   "preis_netto": 126.0,
+   "bestand": null,
+   "lieferzeit_tage": [
+    10,
+    20
+   ],
+   "spedition": false,
+   "hersteller": "CanCan",
+   "staffel_netto": null,
+   "sicherheit": null,
+   "energie": null,
+   "varianten": [],
+   "slug": "cancan-blockkaese-schneider",
+   "ausverkauft": false,
+   "hersteller_nr": "1335",
+   "quelle": "cancan",
+   "auf_auftrag": true
+  },
+  {
+   "sku": "7896-1336",
+   "gtin": null,
+   "name": "CanCan Käseschneider mit Schiene",
+   "kategorie": "Vorbereitung",
+   "unterkategorie": "Schneidgeräte",
+   "text": "Schneidet auch große und harte Käseblöcke sauber mit dem Draht. Eine Feder nimmt die Kraft ab, Gummifüße halten das Gerät fest.",
+   "merkmale": [
+    "Drahtschnitt mit Federunterstützung",
+    "Für harte und große Käseblöcke",
+    "Rutschfeste Füße",
+    "Edelstahl"
+   ],
+   "masse_mm": {
+    "breite": 300,
+    "tiefe": 400,
+    "hoehe": 150
+   },
+   "gewicht_kg": 5.1,
+   "bilder": [
+    "https://domogastro.de/bilder/cancan/1336.webp"
+   ],
+   "preis_netto": 200.0,
+   "bestand": null,
+   "lieferzeit_tage": [
+    10,
+    20
+   ],
+   "spedition": false,
+   "hersteller": "CanCan",
+   "staffel_netto": null,
+   "sicherheit": null,
+   "energie": null,
+   "varianten": [],
+   "slug": "cancan-kaeseschneider-mit-schiene",
+   "ausverkauft": false,
+   "hersteller_nr": "1336",
+   "quelle": "cancan",
+   "auf_auftrag": true
+  },
+  {
+   "sku": "7896-1337",
+   "gtin": null,
+   "name": "CanCan Blockkäse-Schneider XL",
+   "kategorie": "Vorbereitung",
+   "unterkategorie": "Schneidgeräte",
+   "text": "Der Draht wird von oben nach unten durch den Käse geführt und schneidet auch harten Käse sauber, ohne ihn zu brechen. Für Profiküche und Theke.",
+   "merkmale": [
+    "Drahtschnitt von oben",
+    "Für harte und große Käse, auch Butter",
+    "Rutschfeste Füße",
+    "Edelstahl"
+   ],
+   "masse_mm": {
+    "breite": 480,
+    "tiefe": 450,
+    "hoehe": 490
+   },
+   "gewicht_kg": 4.2,
+   "bilder": [
+    "https://domogastro.de/bilder/cancan/1337.webp"
+   ],
+   "preis_netto": 176.0,
+   "bestand": null,
+   "lieferzeit_tage": [
+    10,
+    20
+   ],
+   "spedition": false,
+   "hersteller": "CanCan",
+   "staffel_netto": null,
+   "sicherheit": null,
+   "energie": null,
+   "varianten": [],
+   "slug": "cancan-blockkaese-schneider-xl",
+   "ausverkauft": false,
+   "hersteller_nr": "1337",
+   "quelle": "cancan",
+   "auf_auftrag": true
+  },
+  {
+   "sku": "7896-1334",
+   "gtin": null,
+   "name": "CanCan Spiralkartoffel-Schneider (Twister)",
+   "kategorie": "Vorbereitung",
+   "unterkategorie": "Schneidgeräte",
+   "text": "Schneidet Kartoffeln als Spirale direkt auf den Spieß, für Tornado-Kartoffeln an Imbiss, Food-Truck und Festständen. Auch für Gurken und Rettich.",
+   "merkmale": [
+    "Kartoffelhalter",
+    "Saugfüße",
+    "Edelstahl"
+   ],
+   "masse_mm": {
+    "breite": 120,
+    "tiefe": 500,
+    "hoehe": 225
+   },
+   "gewicht_kg": 1.74,
+   "bilder": [
+    "https://domogastro.de/bilder/cancan/1334.webp"
+   ],
+   "preis_netto": 200.0,
+   "bestand": null,
+   "lieferzeit_tage": [
+    10,
+    20
+   ],
+   "spedition": false,
+   "hersteller": "CanCan",
+   "staffel_netto": null,
+   "sicherheit": null,
+   "energie": null,
+   "varianten": [],
+   "slug": "cancan-spiralkartoffel-schneider-twister",
+   "ausverkauft": false,
+   "hersteller_nr": "1334",
+   "quelle": "cancan",
+   "auf_auftrag": true
+  },
+  {
+   "sku": "7896-1340",
+   "gtin": null,
+   "name": "CanCan Curly-Fries-Schneider",
+   "kategorie": "Vorbereitung",
+   "unterkategorie": "Schneidgeräte",
+   "text": "Schneidet Kartoffeln mit Kurbel und Gewindestange zu Spiral-Pommes. Der Schneidkopf ist abnehmbar und spülmaschinenfest, die Grundplatte lässt sich abnehmen.",
+   "merkmale": [
+    "Kurbel mit Gewindestange und Schnellrücklauf",
+    "Kartoffelhalter",
+    "Schneidkopf spülmaschinenfest",
+    "Edelstahl"
+   ],
+   "masse_mm": {
+    "breite": 200,
+    "tiefe": 500,
+    "hoehe": 260
+   },
+   "gewicht_kg": 3.17,
+   "bilder": [
+    "https://domogastro.de/bilder/cancan/1340.webp"
+   ],
+   "preis_netto": 200.0,
+   "bestand": null,
+   "lieferzeit_tage": [
+    10,
+    20
+   ],
+   "spedition": false,
+   "hersteller": "CanCan",
+   "staffel_netto": null,
+   "sicherheit": null,
+   "energie": null,
+   "varianten": [],
+   "slug": "cancan-curly-fries-schneider",
+   "ausverkauft": false,
+   "hersteller_nr": "1340",
+   "quelle": "cancan",
+   "auf_auftrag": true
+  },
+  {
+   "sku": "7896-1305",
+   "gtin": null,
+   "name": "CanCan Pneumatischer Pommes-Schneider",
+   "kategorie": "Vorbereitung",
+   "unterkategorie": "Schneidgeräte",
+   "text": "Schneidet Kartoffeln mit Druckluft in gleichmäßige Pommes, ohne Kraftaufwand. Deckel mit Sicherheitsschalter. Benötigt Druckluftanschluss (6–8 bar).",
+   "merkmale": [
+    "Kartoffeln bis 8 cm Durchmesser und 19 cm Länge",
+    "Messer 6 × 6, 10 × 10 oder 13 × 13 mm",
+    "Druckluft 6–8 bar, Schneidkraft 1.500 N",
+    "Deckel mit Sicherheitsschalter",
+    "Rutschfeste Füße"
+   ],
+   "masse_mm": {
+    "breite": 700,
+    "tiefe": 270,
+    "hoehe": 280
+   },
+   "gewicht_kg": 19.2,
+   "bilder": [
+    "https://domogastro.de/bilder/cancan/1305.webp"
+   ],
+   "preis_netto": 2376.0,
+   "bestand": null,
+   "lieferzeit_tage": [
+    10,
+    20
+   ],
+   "spedition": false,
+   "hersteller": "CanCan",
+   "staffel_netto": null,
+   "sicherheit": null,
+   "energie": null,
+   "varianten": [],
+   "slug": "cancan-pneumatischer-pommes-schneider",
+   "ausverkauft": false,
+   "hersteller_nr": "1305",
+   "quelle": "cancan",
+   "auf_auftrag": true
+  },
+  {
+   "sku": "7896-1342",
+   "gtin": null,
+   "name": "CanCan Elektrischer Pommes-Schneider",
+   "kategorie": "Vorbereitung",
+   "unterkategorie": "Schneidgeräte",
+   "text": "Schneidet Kartoffeln mit Elektromotor schnell und gleichmäßig in Pommes, ganz ohne Druckluft. Bis zu 75 kg pro Stunde, patentiertes Design.",
+   "merkmale": [
+    "Bis 960 Kartoffeln bzw. 75 kg pro Stunde",
+    "Kartoffeln bis 8 cm Durchmesser und 19 cm Länge",
+    "Messer 6 × 6, 10 × 10 oder 13 × 13 mm",
+    "Start-/Stopp- und Sicherheitstaster",
+    "Deckel mit Sicherheitsschalter",
+    "220–230 V, 50/60 Hz"
+   ],
+   "masse_mm": {
+    "breite": 940,
+    "tiefe": 300,
+    "hoehe": 440
+   },
+   "gewicht_kg": 44.5,
+   "bilder": [
+    "https://domogastro.de/bilder/cancan/1342.webp"
+   ],
+   "preis_netto": 2500.0,
+   "bestand": null,
+   "lieferzeit_tage": [
+    10,
+    20
+   ],
+   "spedition": true,
+   "hersteller": "CanCan",
+   "staffel_netto": null,
+   "sicherheit": null,
+   "energie": null,
+   "varianten": [],
+   "slug": "cancan-elektrischer-pommes-schneider",
+   "ausverkauft": false,
+   "hersteller_nr": "1342",
+   "quelle": "cancan",
+   "auf_auftrag": true
+  },
+  {
+   "sku": "7896-1701",
+   "gtin": null,
+   "name": "CanCan Butterroller",
+   "kategorie": "Küchenhelfer",
+   "unterkategorie": "Küchenhelfer & Kleingeräte",
+   "text": "Streicht Butter, Olivenöl oder Würzsauce dosiert aufs Brot, spart Fett und Zeit. 18 cm breit, passend für ein Burgerbrötchen oder Toast.",
+   "merkmale": [
+    "Breite 18 cm",
+    "Edelstahl",
+    "Leicht zu reinigen"
+   ],
+   "masse_mm": {
+    "breite": 180,
+    "tiefe": 160,
+    "hoehe": 110
+   },
+   "gewicht_kg": 0.55,
+   "bilder": [
+    "https://domogastro.de/bilder/cancan/1701.webp"
+   ],
+   "preis_netto": 50.0,
+   "bestand": null,
+   "lieferzeit_tage": [
+    10,
+    20
+   ],
+   "spedition": false,
+   "hersteller": "CanCan",
+   "staffel_netto": null,
+   "sicherheit": null,
+   "energie": null,
+   "varianten": [],
+   "slug": "cancan-butterroller",
+   "ausverkauft": false,
+   "hersteller_nr": "1701",
+   "quelle": "cancan",
+   "auf_auftrag": true
+  },
+  {
+   "sku": "7896-1705",
+   "gtin": null,
+   "name": "CanCan Butterroller XL",
+   "kategorie": "Küchenhelfer",
+   "unterkategorie": "Küchenhelfer & Kleingeräte",
+   "text": "Die breite Ausführung des Butterrollers: 38 cm, Platz für zwei Brote nebeneinander. Für Butter, Olivenöl und Würzsaucen.",
+   "merkmale": [
+    "Breite 38 cm",
+    "Edelstahl",
+    "Leicht zu reinigen"
+   ],
+   "masse_mm": {
+    "breite": 325,
+    "tiefe": 180,
+    "hoehe": 120
+   },
+   "gewicht_kg": 1.23,
+   "bilder": [
+    "https://domogastro.de/bilder/cancan/1705.webp"
+   ],
+   "preis_netto": 76.0,
+   "bestand": null,
+   "lieferzeit_tage": [
+    10,
+    20
+   ],
+   "spedition": false,
+   "hersteller": "CanCan",
+   "staffel_netto": null,
+   "sicherheit": null,
+   "energie": null,
+   "varianten": [],
+   "slug": "cancan-butterroller-xl",
+   "ausverkauft": false,
+   "hersteller_nr": "1705",
+   "quelle": "cancan",
+   "auf_auftrag": true
+  },
+  {
+   "sku": "7896-1706-12",
+   "gtin": null,
+   "name": "CanCan Smash-Burger-Presse rund, 12 cm",
+   "kategorie": "Küchenhelfer",
+   "unterkategorie": "Küchenhelfer & Kleingeräte",
+   "text": "Drückt Burger-Pattys mit einem Druck flach auf die Grillplatte, für schnelle Röstaromen und gleichmäßiges Garen. Edelstahlboden, ergonomischer Griff, hitzefest.",
+   "merkmale": [
+    "Pressfläche rund, 12 cm",
+    "Edelstahlboden, hitzefest",
+    "Ergonomischer Griff"
+   ],
+   "masse_mm": {
+    "breite": 125,
+    "tiefe": 120,
+    "hoehe": 80
+   },
+   "gewicht_kg": 0.45,
+   "bilder": [
+    "https://domogastro.de/bilder/cancan/1706.webp"
+   ],
+   "preis_netto": 34.0,
+   "bestand": null,
+   "lieferzeit_tage": [
+    10,
+    20
+   ],
+   "spedition": false,
+   "hersteller": "CanCan",
+   "staffel_netto": null,
+   "sicherheit": null,
+   "energie": null,
+   "varianten": [],
+   "slug": "cancan-smash-burger-presse-rund-12-cm",
+   "ausverkauft": false,
+   "hersteller_nr": "1706",
+   "quelle": "cancan",
+   "auf_auftrag": true
+  },
+  {
+   "sku": "7896-1706-14",
+   "gtin": null,
+   "name": "CanCan Smash-Burger-Presse rund, 14 cm",
+   "kategorie": "Küchenhelfer",
+   "unterkategorie": "Küchenhelfer & Kleingeräte",
+   "text": "Drückt Burger-Pattys mit einem Druck flach auf die Grillplatte, für schnelle Röstaromen und gleichmäßiges Garen. Edelstahlboden, ergonomischer Griff, hitzefest.",
+   "merkmale": [
+    "Pressfläche rund, 14 cm",
+    "Edelstahlboden, hitzefest",
+    "Ergonomischer Griff"
+   ],
+   "masse_mm": {},
+   "gewicht_kg": 0.45,
+   "bilder": [
+    "https://domogastro.de/bilder/cancan/1706.webp"
+   ],
+   "preis_netto": 34.0,
+   "bestand": null,
+   "lieferzeit_tage": [
+    10,
+    20
+   ],
+   "spedition": false,
+   "hersteller": "CanCan",
+   "staffel_netto": null,
+   "sicherheit": null,
+   "energie": null,
+   "varianten": [],
+   "slug": "cancan-smash-burger-presse-rund-14-cm",
+   "ausverkauft": false,
+   "hersteller_nr": "1706",
+   "quelle": "cancan",
+   "auf_auftrag": true
+  },
+  {
+   "sku": "7896-1706-16",
+   "gtin": null,
+   "name": "CanCan Smash-Burger-Presse rund, 16 cm",
+   "kategorie": "Küchenhelfer",
+   "unterkategorie": "Küchenhelfer & Kleingeräte",
+   "text": "Drückt Burger-Pattys mit einem Druck flach auf die Grillplatte, für schnelle Röstaromen und gleichmäßiges Garen. Edelstahlboden, ergonomischer Griff, hitzefest.",
+   "merkmale": [
+    "Pressfläche rund, 16 cm",
+    "Edelstahlboden, hitzefest",
+    "Ergonomischer Griff"
+   ],
+   "masse_mm": {},
+   "gewicht_kg": 0.45,
+   "bilder": [
+    "https://domogastro.de/bilder/cancan/1706.webp"
+   ],
+   "preis_netto": 34.0,
+   "bestand": null,
+   "lieferzeit_tage": [
+    10,
+    20
+   ],
+   "spedition": false,
+   "hersteller": "CanCan",
+   "staffel_netto": null,
+   "sicherheit": null,
+   "energie": null,
+   "varianten": [],
+   "slug": "cancan-smash-burger-presse-rund-16-cm",
+   "ausverkauft": false,
+   "hersteller_nr": "1706",
+   "quelle": "cancan",
+   "auf_auftrag": true
+  },
+  {
+   "sku": "7896-1707",
+   "gtin": null,
+   "name": "CanCan Smash-Burger-Presse eckig",
+   "kategorie": "Küchenhelfer",
+   "unterkategorie": "Küchenhelfer & Kleingeräte",
+   "text": "Breite Burgerpresse mit 16 × 14 cm Pressfläche aus Edelstahl, drückt Pattys gleichmäßig flach. Hitzefest, ergonomischer Griff.",
+   "merkmale": [
+    "Pressfläche 16 × 14 cm",
+    "Edelstahlboden, hitzefest",
+    "Ergonomischer Griff"
+   ],
+   "masse_mm": {
+    "breite": 160,
+    "tiefe": 140,
+    "hoehe": 80
+   },
+   "gewicht_kg": 0.67,
+   "bilder": [
+    "https://domogastro.de/bilder/cancan/1707.webp"
+   ],
+   "preis_netto": 34.0,
+   "bestand": null,
+   "lieferzeit_tage": [
+    10,
+    20
+   ],
+   "spedition": false,
+   "hersteller": "CanCan",
+   "staffel_netto": null,
+   "sicherheit": null,
+   "energie": null,
+   "varianten": [],
+   "slug": "cancan-smash-burger-presse-eckig",
+   "ausverkauft": false,
+   "hersteller_nr": "1707",
+   "quelle": "cancan",
+   "auf_auftrag": true
+  },
+  {
+   "sku": "7896-1708-51",
+   "gtin": null,
+   "name": "CanCan Kaffee-Tamper 51 mm",
+   "kategorie": "Bar & Getränke",
+   "unterkategorie": "Kaffee & Heißgetränke",
+   "text": "Tamper für ein ebenes, gleichmäßiges Kaffeebett im Siebträger. Edelstahlboden, ergonomischer Griff, ausgewogenes Gewicht.",
+   "merkmale": [
+    "Durchmesser 51 mm",
+    "Edelstahlboden, glatte Oberfläche",
+    "Ergonomischer Griff"
+   ],
+   "masse_mm": {},
+   "gewicht_kg": 0.31,
+   "bilder": [
+    "https://domogastro.de/bilder/cancan/1708.webp"
+   ],
+   "preis_netto": 26.0,
+   "bestand": null,
+   "lieferzeit_tage": [
+    10,
+    20
+   ],
+   "spedition": false,
+   "hersteller": "CanCan",
+   "staffel_netto": null,
+   "sicherheit": null,
+   "energie": null,
+   "varianten": [],
+   "slug": "cancan-kaffee-tamper-51-mm",
+   "ausverkauft": false,
+   "hersteller_nr": "1708",
+   "quelle": "cancan",
+   "auf_auftrag": true
+  },
+  {
+   "sku": "7896-1708-53",
+   "gtin": null,
+   "name": "CanCan Kaffee-Tamper 53 mm",
+   "kategorie": "Bar & Getränke",
+   "unterkategorie": "Kaffee & Heißgetränke",
+   "text": "Tamper für ein ebenes, gleichmäßiges Kaffeebett im Siebträger. Edelstahlboden, ergonomischer Griff, ausgewogenes Gewicht.",
+   "merkmale": [
+    "Durchmesser 53 mm",
+    "Edelstahlboden, glatte Oberfläche",
+    "Ergonomischer Griff"
+   ],
+   "masse_mm": {},
+   "gewicht_kg": 0.31,
+   "bilder": [
+    "https://domogastro.de/bilder/cancan/1708.webp"
+   ],
+   "preis_netto": 26.0,
+   "bestand": null,
+   "lieferzeit_tage": [
+    10,
+    20
+   ],
+   "spedition": false,
+   "hersteller": "CanCan",
+   "staffel_netto": null,
+   "sicherheit": null,
+   "energie": null,
+   "varianten": [],
+   "slug": "cancan-kaffee-tamper-53-mm",
+   "ausverkauft": false,
+   "hersteller_nr": "1708",
+   "quelle": "cancan",
+   "auf_auftrag": true
+  },
+  {
+   "sku": "7896-1708-55",
+   "gtin": null,
+   "name": "CanCan Kaffee-Tamper 55 mm",
+   "kategorie": "Bar & Getränke",
+   "unterkategorie": "Kaffee & Heißgetränke",
+   "text": "Tamper für ein ebenes, gleichmäßiges Kaffeebett im Siebträger. Edelstahlboden, ergonomischer Griff, ausgewogenes Gewicht.",
+   "merkmale": [
+    "Durchmesser 55 mm",
+    "Edelstahlboden, glatte Oberfläche",
+    "Ergonomischer Griff"
+   ],
+   "masse_mm": {},
+   "gewicht_kg": 0.31,
+   "bilder": [
+    "https://domogastro.de/bilder/cancan/1708.webp"
+   ],
+   "preis_netto": 26.0,
+   "bestand": null,
+   "lieferzeit_tage": [
+    10,
+    20
+   ],
+   "spedition": false,
+   "hersteller": "CanCan",
+   "staffel_netto": null,
+   "sicherheit": null,
+   "energie": null,
+   "varianten": [],
+   "slug": "cancan-kaffee-tamper-55-mm",
+   "ausverkauft": false,
+   "hersteller_nr": "1708",
+   "quelle": "cancan",
+   "auf_auftrag": true
+  },
+  {
+   "sku": "7896-1708-58",
+   "gtin": null,
+   "name": "CanCan Kaffee-Tamper 58 mm",
+   "kategorie": "Bar & Getränke",
+   "unterkategorie": "Kaffee & Heißgetränke",
+   "text": "Tamper für ein ebenes, gleichmäßiges Kaffeebett im Siebträger. Edelstahlboden, ergonomischer Griff, ausgewogenes Gewicht.",
+   "merkmale": [
+    "Durchmesser 58 mm",
+    "Edelstahlboden, glatte Oberfläche",
+    "Ergonomischer Griff"
+   ],
+   "masse_mm": {},
+   "gewicht_kg": 0.31,
+   "bilder": [
+    "https://domogastro.de/bilder/cancan/1708.webp"
+   ],
+   "preis_netto": 26.0,
+   "bestand": null,
+   "lieferzeit_tage": [
+    10,
+    20
+   ],
+   "spedition": false,
+   "hersteller": "CanCan",
+   "staffel_netto": null,
+   "sicherheit": null,
+   "energie": null,
+   "varianten": [],
+   "slug": "cancan-kaffee-tamper-58-mm",
+   "ausverkauft": false,
+   "hersteller_nr": "1708",
+   "quelle": "cancan",
+   "auf_auftrag": true
+  },
+  {
+   "sku": "7896-0302",
+   "gtin": null,
+   "name": "CanCan Dosenöffner Profi, manuell",
+   "kategorie": "Vorbereitung",
+   "unterkategorie": "Dosenöffner",
+   "text": "Tisch-Dosenöffner mit Kurbel für Großküchen, Kantinen und Krankenhäuser. Öffnet kleine und große Dosen bis 55 cm Höhe sicher und hygienisch.",
+   "merkmale": [
+    "Für Dosen bis 55 cm Höhe",
+    "Ca. 40–65 Dosen am Tag",
+    "Profilhöhe 63 cm",
+    "Messer, Zahnrad und Befestigung aus Edelstahl",
+    "NSF-zertifiziert"
+   ],
+   "masse_mm": {},
+   "gewicht_kg": 2,
+   "bilder": [
+    "https://domogastro.de/bilder/cancan/0302.webp"
+   ],
+   "preis_netto": 196.0,
+   "bestand": null,
+   "lieferzeit_tage": [
+    10,
+    20
+   ],
+   "spedition": false,
+   "hersteller": "CanCan",
+   "staffel_netto": null,
+   "sicherheit": null,
+   "energie": null,
+   "varianten": [],
+   "slug": "cancan-dosenoeffner-profi-manuell",
+   "ausverkauft": false,
+   "hersteller_nr": "0302",
+   "quelle": "cancan",
+   "auf_auftrag": true
+  },
+  {
+   "sku": "7896-0303",
+   "gtin": null,
+   "name": "CanCan Dosenöffner Edelstahl, manuell",
+   "kategorie": "Vorbereitung",
+   "unterkategorie": "Dosenöffner",
+   "text": "Tisch-Dosenöffner mit Kurbel ganz aus Edelstahl, für den täglichen Einsatz in Großküchen. Öffnet Dosen bis 55 cm Höhe.",
+   "merkmale": [
+    "Für Dosen bis 55 cm Höhe",
+    "Ca. 65–100 Dosen am Tag",
+    "Profilhöhe 63 cm",
+    "Edelstahl",
+    "NSF-zertifiziert"
+   ],
+   "masse_mm": {},
+   "gewicht_kg": 3,
+   "bilder": [
+    "https://domogastro.de/bilder/cancan/0303.webp"
+   ],
+   "preis_netto": 288.0,
+   "bestand": null,
+   "lieferzeit_tage": [
+    10,
+    20
+   ],
+   "spedition": false,
+   "hersteller": "CanCan",
+   "staffel_netto": null,
+   "sicherheit": null,
+   "energie": null,
+   "varianten": [],
+   "slug": "cancan-dosenoeffner-edelstahl-manuell",
+   "ausverkauft": false,
+   "hersteller_nr": "0303",
+   "quelle": "cancan",
+   "auf_auftrag": true
+  },
+  {
+   "sku": "7896-0702",
+   "gtin": null,
+   "name": "CanCan Elektrischer Dosenöffner, Rundschnitt",
+   "kategorie": "Vorbereitung",
+   "unterkategorie": "Dosenöffner",
+   "text": "Elektrischer Dosenöffner ganz aus Edelstahl für Großgebinde wie Käse-, Oliven- oder Tomatendosen. Das Zahnrad rutscht nicht, das senkt die Unfallgefahr beim Öffnen großer Dosen.",
+   "merkmale": [
+    "Dosen 6–35 cm Durchmesser, Rundschnitt",
+    "3–8 Dosen pro Minute",
+    "Drehteller, Magnethalter, Bremshebel",
+    "0,18 kW, 220–240 V, 50/60 Hz"
+   ],
+   "masse_mm": {
+    "breite": 300,
+    "tiefe": 490,
+    "hoehe": 820
+   },
+   "gewicht_kg": 30,
+   "bilder": [
+    "https://domogastro.de/bilder/cancan/0702.webp"
+   ],
+   "preis_netto": 2700.0,
+   "bestand": null,
+   "lieferzeit_tage": [
+    10,
+    20
+   ],
+   "spedition": true,
+   "hersteller": "CanCan",
+   "staffel_netto": null,
+   "sicherheit": null,
+   "energie": null,
+   "varianten": [],
+   "slug": "cancan-elektrischer-dosenoeffner-rundschnitt",
+   "ausverkauft": false,
+   "hersteller_nr": "0702",
+   "quelle": "cancan",
+   "auf_auftrag": true
+  },
+  {
+   "sku": "7896-0703",
+   "gtin": null,
+   "name": "CanCan Elektrischer Dosenöffner, Rund- und Eckschnitt",
+   "kategorie": "Vorbereitung",
+   "unterkategorie": "Dosenöffner",
+   "text": "Wie der Rundschnitt-Öffner, aber mit verschiebbarem Tisch: öffnet auch eckige Großgebinde wie Käse- und Ölkanister.",
+   "merkmale": [
+    "Dosen 6–35 cm, rund und eckig",
+    "3–8 Dosen pro Minute",
+    "Dreh- und Verschiebetisch, Magnethalter, Bremshebel",
+    "0,18 kW, 220–240 V, 50/60 Hz"
+   ],
+   "masse_mm": {
+    "breite": 490,
+    "tiefe": 590,
+    "hoehe": 820
+   },
+   "gewicht_kg": 30,
+   "bilder": [
+    "https://domogastro.de/bilder/cancan/0703.webp"
+   ],
+   "preis_netto": 3000.0,
+   "bestand": null,
+   "lieferzeit_tage": [
+    10,
+    20
+   ],
+   "spedition": true,
+   "hersteller": "CanCan",
+   "staffel_netto": null,
+   "sicherheit": null,
+   "energie": null,
+   "varianten": [],
+   "slug": "cancan-elektrischer-dosenoeffner-rund-und-eckschnitt",
+   "ausverkauft": false,
+   "hersteller_nr": "0703",
+   "quelle": "cancan",
+   "auf_auftrag": true
+  },
+  {
+   "sku": "7896-0501",
+   "gtin": null,
+   "name": "CanCan Spülbrause Pro+ MT01, Standmontage",
+   "kategorie": "Spülen & Wasser",
+   "unterkategorie": "Armaturen & Füller",
+   "text": "Spülbrause der Pro+-Serie von CanCan für die Vorspülung an Spülmaschinen, Spülbecken und Gemüsewaschplätzen in der Profiküche. Messing verchromt, Rohre aus Edelstahl, kataphoretisch beschichtete Feder und Brausekopf um 360° drehbar.",
+   "merkmale": [
+    "Standmontage (Beckenrand)",
+    "Messing verchromt, Rohre aus Edelstahl",
+    "Brausekopf um 360° drehbar",
+    "Sieb am Wasserauslass",
+    "Anschluss für Warm- und Kaltwasser",
+    "Wasserdruck einstellbar",
+    "Spart Wasser und Spülmittel"
+   ],
+   "masse_mm": {
+    "breite": 160,
+    "tiefe": 550,
+    "hoehe": 1140
+   },
+   "gewicht_kg": 4.4,
+   "bilder": [
+    "https://domogastro.de/bilder/cancan/0501.webp"
+   ],
+   "preis_netto": 230.0,
+   "bestand": null,
+   "lieferzeit_tage": [
+    10,
+    20
+   ],
+   "spedition": false,
+   "hersteller": "CanCan",
+   "staffel_netto": null,
+   "sicherheit": null,
+   "energie": null,
+   "varianten": [],
+   "slug": "cancan-spuelbrause-pro-mt01-standmontage",
+   "ausverkauft": false,
+   "hersteller_nr": "0501",
+   "quelle": "cancan",
+   "auf_auftrag": true
+  },
+  {
+   "sku": "7896-0502",
+   "gtin": null,
+   "name": "CanCan Spülbrause Pro+ MT02, Standmontage mit Zwischenauslauf",
+   "kategorie": "Spülen & Wasser",
+   "unterkategorie": "Armaturen & Füller",
+   "text": "Spülbrause der Pro+-Serie von CanCan für die Vorspülung an Spülmaschinen, Spülbecken und Gemüsewaschplätzen in der Profiküche. Messing verchromt, Rohre aus Edelstahl, kataphoretisch beschichtete Feder und Brausekopf um 360° drehbar.",
+   "merkmale": [
+    "Standmontage (Beckenrand)",
+    "Mit Zwischenauslauf (Füllhahn)",
+    "Messing verchromt, Rohre aus Edelstahl",
+    "Brausekopf um 360° drehbar",
+    "Sieb am Wasserauslass",
+    "Anschluss für Warm- und Kaltwasser",
+    "Wasserdruck einstellbar",
+    "Spart Wasser und Spülmittel"
+   ],
+   "masse_mm": {
+    "breite": 160,
+    "tiefe": 560,
+    "hoehe": 1140
+   },
+   "gewicht_kg": 4.8,
+   "bilder": [
+    "https://domogastro.de/bilder/cancan/0502.webp"
+   ],
+   "preis_netto": 264.0,
+   "bestand": null,
+   "lieferzeit_tage": [
+    10,
+    20
+   ],
+   "spedition": false,
+   "hersteller": "CanCan",
+   "staffel_netto": null,
+   "sicherheit": null,
+   "energie": null,
+   "varianten": [],
+   "slug": "cancan-spuelbrause-pro-mt02-standmontage-mit-zwischenauslauf",
+   "ausverkauft": false,
+   "hersteller_nr": "0502",
+   "quelle": "cancan",
+   "auf_auftrag": true
+  },
+  {
+   "sku": "7896-0503",
+   "gtin": null,
+   "name": "CanCan Spülbrause Pro+ MT03, Wandmontage",
+   "kategorie": "Spülen & Wasser",
+   "unterkategorie": "Armaturen & Füller",
+   "text": "Spülbrause der Pro+-Serie von CanCan für die Vorspülung an Spülmaschinen, Spülbecken und Gemüsewaschplätzen in der Profiküche. Messing verchromt, Rohre aus Edelstahl, kataphoretisch beschichtete Feder und Brausekopf um 360° drehbar.",
+   "merkmale": [
+    "Wandmontage",
+    "Messing verchromt, Rohre aus Edelstahl",
+    "Brausekopf um 360° drehbar",
+    "Sieb am Wasserauslass",
+    "Anschluss für Warm- und Kaltwasser",
+    "Wasserdruck einstellbar",
+    "Spart Wasser und Spülmittel"
+   ],
+   "masse_mm": {
+    "breite": 220,
+    "tiefe": 510,
+    "hoehe": 1140
+   },
+   "gewicht_kg": 4.2,
+   "bilder": [
+    "https://domogastro.de/bilder/cancan/0503.webp"
+   ],
+   "preis_netto": 230.0,
+   "bestand": null,
+   "lieferzeit_tage": [
+    10,
+    20
+   ],
+   "spedition": false,
+   "hersteller": "CanCan",
+   "staffel_netto": null,
+   "sicherheit": null,
+   "energie": null,
+   "varianten": [],
+   "slug": "cancan-spuelbrause-pro-mt03-wandmontage",
+   "ausverkauft": false,
+   "hersteller_nr": "0503",
+   "quelle": "cancan",
+   "auf_auftrag": true
+  },
+  {
+   "sku": "7896-0504",
+   "gtin": null,
+   "name": "CanCan Spülbrause Pro+ MT04, Wandmontage mit Zwischenauslauf",
+   "kategorie": "Spülen & Wasser",
+   "unterkategorie": "Armaturen & Füller",
+   "text": "Spülbrause der Pro+-Serie von CanCan für die Vorspülung an Spülmaschinen, Spülbecken und Gemüsewaschplätzen in der Profiküche. Messing verchromt, Rohre aus Edelstahl, kataphoretisch beschichtete Feder und Brausekopf um 360° drehbar.",
+   "merkmale": [
+    "Wandmontage",
+    "Mit Zwischenauslauf (Füllhahn)",
+    "Messing verchromt, Rohre aus Edelstahl",
+    "Brausekopf um 360° drehbar",
+    "Sieb am Wasserauslass",
+    "Anschluss für Warm- und Kaltwasser",
+    "Wasserdruck einstellbar",
+    "Spart Wasser und Spülmittel"
+   ],
+   "masse_mm": {
+    "breite": 220,
+    "tiefe": 510,
+    "hoehe": 1140
+   },
+   "gewicht_kg": 4.9,
+   "bilder": [
+    "https://domogastro.de/bilder/cancan/0504.webp"
+   ],
+   "preis_netto": 264.0,
+   "bestand": null,
+   "lieferzeit_tage": [
+    10,
+    20
+   ],
+   "spedition": false,
+   "hersteller": "CanCan",
+   "staffel_netto": null,
+   "sicherheit": null,
+   "energie": null,
+   "varianten": [],
+   "slug": "cancan-spuelbrause-pro-mt04-wandmontage-mit-zwischenauslauf",
+   "ausverkauft": false,
+   "hersteller_nr": "0504",
+   "quelle": "cancan",
+   "auf_auftrag": true
+  },
+  {
+   "sku": "7896-0505",
+   "gtin": null,
+   "name": "CanCan Spülbrause Pro+ MT05 Mini, Standmontage",
+   "kategorie": "Spülen & Wasser",
+   "unterkategorie": "Armaturen & Füller",
+   "text": "Spülbrause der Pro+-Serie von CanCan für die Vorspülung an Spülmaschinen, Spülbecken und Gemüsewaschplätzen in der Profiküche. Messing verchromt, Rohre aus Edelstahl, kataphoretisch beschichtete Feder und Brausekopf um 360° drehbar.",
+   "merkmale": [
+    "Kurze Bauform (58 cm), auch für die Küche zu Hause",
+    "Standmontage",
+    "Messing verchromt, Rohre aus Edelstahl",
+    "Brausekopf um 360° drehbar",
+    "Sieb am Wasserauslass",
+    "Anschluss für Warm- und Kaltwasser",
+    "Wasserdruck einstellbar",
+    "Spart Wasser und Spülmittel"
+   ],
+   "masse_mm": {
+    "breite": 160,
+    "tiefe": 450,
+    "hoehe": 580
+   },
+   "gewicht_kg": 3.2,
+   "bilder": [
+    "https://domogastro.de/bilder/cancan/0505.webp"
+   ],
+   "preis_netto": 218.0,
+   "bestand": null,
+   "lieferzeit_tage": [
+    10,
+    20
+   ],
+   "spedition": false,
+   "hersteller": "CanCan",
+   "staffel_netto": null,
+   "sicherheit": null,
+   "energie": null,
+   "varianten": [],
+   "slug": "cancan-spuelbrause-pro-mt05-mini-standmontage",
+   "ausverkauft": false,
+   "hersteller_nr": "0505",
+   "quelle": "cancan",
+   "auf_auftrag": true
+  },
+  {
+   "sku": "7896-0506",
+   "gtin": null,
+   "name": "CanCan Spülbrause Pro+ MT06 Mini, Standmontage mit Zwischenauslauf",
+   "kategorie": "Spülen & Wasser",
+   "unterkategorie": "Armaturen & Füller",
+   "text": "Spülbrause der Pro+-Serie von CanCan für die Vorspülung an Spülmaschinen, Spülbecken und Gemüsewaschplätzen in der Profiküche. Messing verchromt, Rohre aus Edelstahl, kataphoretisch beschichtete Feder und Brausekopf um 360° drehbar.",
+   "merkmale": [
+    "Kurze Bauform (58 cm)",
+    "Standmontage",
+    "Mit Zwischenauslauf (Füllhahn)",
+    "Messing verchromt, Rohre aus Edelstahl",
+    "Brausekopf um 360° drehbar",
+    "Sieb am Wasserauslass",
+    "Anschluss für Warm- und Kaltwasser",
+    "Wasserdruck einstellbar",
+    "Spart Wasser und Spülmittel"
+   ],
+   "masse_mm": {
+    "breite": 200,
+    "tiefe": 450,
+    "hoehe": 580
+   },
+   "gewicht_kg": 3.8,
+   "bilder": [
+    "https://domogastro.de/bilder/cancan/0506.webp"
+   ],
+   "preis_netto": 246.0,
+   "bestand": null,
+   "lieferzeit_tage": [
+    10,
+    20
+   ],
+   "spedition": false,
+   "hersteller": "CanCan",
+   "staffel_netto": null,
+   "sicherheit": null,
+   "energie": null,
+   "varianten": [],
+   "slug": "cancan-spuelbrause-pro-mt06-mini-standmontage-mit-zwischenauslauf",
+   "ausverkauft": false,
+   "hersteller_nr": "0506",
+   "quelle": "cancan",
+   "auf_auftrag": true
+  },
+  {
+   "sku": "7896-0507",
+   "gtin": null,
+   "name": "CanCan Spülbrause Deluxe MT01, Standmontage",
+   "kategorie": "Spülen & Wasser",
+   "unterkategorie": "Armaturen & Füller",
+   "text": "Spülbrause der Deluxe-Serie von CanCan für die Vorspülung an Spülmaschinen, Spülbecken und Gemüsewaschplätzen in der Profiküche. Messing verchromt, Rohre und Feder aus Edelstahl, Brausekopf um 360° drehbar.",
+   "merkmale": [
+    "Standmontage (Beckenrand)",
+    "Feder aus Edelstahl",
+    "Messing verchromt, Rohre aus Edelstahl",
+    "Brausekopf um 360° drehbar",
+    "Sieb am Wasserauslass",
+    "Anschluss für Warm- und Kaltwasser",
+    "Wasserdruck einstellbar",
+    "Spart Wasser und Spülmittel"
+   ],
+   "masse_mm": {
+    "breite": 160,
+    "tiefe": 560,
+    "hoehe": 1130
+   },
+   "gewicht_kg": 4.7,
+   "bilder": [
+    "https://domogastro.de/bilder/cancan/0507.webp"
+   ],
+   "preis_netto": 246.0,
+   "bestand": null,
+   "lieferzeit_tage": [
+    10,
+    20
+   ],
+   "spedition": false,
+   "hersteller": "CanCan",
+   "staffel_netto": null,
+   "sicherheit": null,
+   "energie": null,
+   "varianten": [],
+   "slug": "cancan-spuelbrause-deluxe-mt01-standmontage",
+   "ausverkauft": false,
+   "hersteller_nr": "0507",
+   "quelle": "cancan",
+   "auf_auftrag": true
+  },
+  {
+   "sku": "7896-0508",
+   "gtin": null,
+   "name": "CanCan Spülbrause Deluxe MT02, Standmontage mit Zwischenauslauf",
+   "kategorie": "Spülen & Wasser",
+   "unterkategorie": "Armaturen & Füller",
+   "text": "Spülbrause der Deluxe-Serie von CanCan für die Vorspülung an Spülmaschinen, Spülbecken und Gemüsewaschplätzen in der Profiküche. Messing verchromt, Rohre und Feder aus Edelstahl, Brausekopf um 360° drehbar.",
+   "merkmale": [
+    "Standmontage (Beckenrand)",
+    "Mit Zwischenauslauf (Füllhahn)",
+    "Feder aus Edelstahl",
+    "Messing verchromt, Rohre aus Edelstahl",
+    "Brausekopf um 360° drehbar",
+    "Sieb am Wasserauslass",
+    "Anschluss für Warm- und Kaltwasser",
+    "Wasserdruck einstellbar",
+    "Spart Wasser und Spülmittel"
+   ],
+   "masse_mm": {
+    "breite": 160,
+    "tiefe": 560,
+    "hoehe": 1130
+   },
+   "gewicht_kg": 5.4,
+   "bilder": [
+    "https://domogastro.de/bilder/cancan/0508.webp"
+   ],
+   "preis_netto": 288.0,
+   "bestand": null,
+   "lieferzeit_tage": [
+    10,
+    20
+   ],
+   "spedition": false,
+   "hersteller": "CanCan",
+   "staffel_netto": null,
+   "sicherheit": null,
+   "energie": null,
+   "varianten": [],
+   "slug": "cancan-spuelbrause-deluxe-mt02-standmontage-mit-zwischenauslauf",
+   "ausverkauft": false,
+   "hersteller_nr": "0508",
+   "quelle": "cancan",
+   "auf_auftrag": true
+  },
+  {
+   "sku": "7896-0512",
+   "gtin": null,
+   "name": "CanCan Spülbrause Deluxe MT03, Wandmontage",
+   "kategorie": "Spülen & Wasser",
+   "unterkategorie": "Armaturen & Füller",
+   "text": "Spülbrause der Deluxe-Serie von CanCan für die Vorspülung an Spülmaschinen, Spülbecken und Gemüsewaschplätzen in der Profiküche. Messing verchromt, Rohre und Feder aus Edelstahl, Brausekopf um 360° drehbar.",
+   "merkmale": [
+    "Wandmontage",
+    "Feder aus Edelstahl",
+    "Messing verchromt, Rohre aus Edelstahl",
+    "Brausekopf um 360° drehbar",
+    "Sieb am Wasserauslass",
+    "Anschluss für Warm- und Kaltwasser",
+    "Wasserdruck einstellbar",
+    "Spart Wasser und Spülmittel"
+   ],
+   "masse_mm": {
+    "breite": 220,
+    "tiefe": 500,
+    "hoehe": 1130
+   },
+   "gewicht_kg": 4,
+   "bilder": [
+    "https://domogastro.de/bilder/cancan/0512.webp"
+   ],
+   "preis_netto": 250.0,
+   "bestand": null,
+   "lieferzeit_tage": [
+    10,
+    20
+   ],
+   "spedition": false,
+   "hersteller": "CanCan",
+   "staffel_netto": null,
+   "sicherheit": null,
+   "energie": null,
+   "varianten": [],
+   "slug": "cancan-spuelbrause-deluxe-mt03-wandmontage",
+   "ausverkauft": false,
+   "hersteller_nr": "0512",
+   "quelle": "cancan",
+   "auf_auftrag": true
+  },
+  {
+   "sku": "7896-0513",
+   "gtin": null,
+   "name": "CanCan Spülbrause Deluxe MT04, Wandmontage mit Zwischenauslauf",
+   "kategorie": "Spülen & Wasser",
+   "unterkategorie": "Armaturen & Füller",
+   "text": "Spülbrause der Deluxe-Serie von CanCan für die Vorspülung an Spülmaschinen, Spülbecken und Gemüsewaschplätzen in der Profiküche. Messing verchromt, Rohre und Feder aus Edelstahl, Brausekopf um 360° drehbar.",
+   "merkmale": [
+    "Wandmontage",
+    "Mit Zwischenauslauf (Füllhahn)",
+    "Feder aus Edelstahl",
+    "Messing verchromt, Rohre aus Edelstahl",
+    "Brausekopf um 360° drehbar",
+    "Sieb am Wasserauslass",
+    "Anschluss für Warm- und Kaltwasser",
+    "Wasserdruck einstellbar",
+    "Spart Wasser und Spülmittel"
+   ],
+   "masse_mm": {
+    "breite": 220,
+    "tiefe": 500,
+    "hoehe": 1130
+   },
+   "gewicht_kg": 5,
+   "bilder": [
+    "https://domogastro.de/bilder/cancan/0513.webp"
+   ],
+   "preis_netto": 276.0,
+   "bestand": null,
+   "lieferzeit_tage": [
+    10,
+    20
+   ],
+   "spedition": false,
+   "hersteller": "CanCan",
+   "staffel_netto": null,
+   "sicherheit": null,
+   "energie": null,
+   "varianten": [],
+   "slug": "cancan-spuelbrause-deluxe-mt04-wandmontage-mit-zwischenauslauf",
+   "ausverkauft": false,
+   "hersteller_nr": "0513",
+   "quelle": "cancan",
+   "auf_auftrag": true
+  },
+  {
+   "sku": "7896-0509",
+   "gtin": null,
+   "name": "CanCan Spülbrause Deluxe MT05 Mini, Standmontage",
+   "kategorie": "Spülen & Wasser",
+   "unterkategorie": "Armaturen & Füller",
+   "text": "Spülbrause der Deluxe-Serie von CanCan für die Vorspülung an Spülmaschinen, Spülbecken und Gemüsewaschplätzen in der Profiküche. Messing verchromt, Rohre und Feder aus Edelstahl, Brausekopf um 360° drehbar.",
+   "merkmale": [
+    "Kurze Bauform (56,5 cm)",
+    "Standmontage",
+    "Feder aus Edelstahl",
+    "Messing verchromt, Rohre aus Edelstahl",
+    "Brausekopf um 360° drehbar",
+    "Sieb am Wasserauslass",
+    "Anschluss für Warm- und Kaltwasser",
+    "Wasserdruck einstellbar",
+    "Spart Wasser und Spülmittel"
+   ],
+   "masse_mm": {
+    "breite": 160,
+    "tiefe": 450,
+    "hoehe": 565
+   },
+   "gewicht_kg": 3.5,
+   "bilder": [
+    "https://domogastro.de/bilder/cancan/0509.webp"
+   ],
+   "preis_netto": 234.0,
+   "bestand": null,
+   "lieferzeit_tage": [
+    10,
+    20
+   ],
+   "spedition": false,
+   "hersteller": "CanCan",
+   "staffel_netto": null,
+   "sicherheit": null,
+   "energie": null,
+   "varianten": [],
+   "slug": "cancan-spuelbrause-deluxe-mt05-mini-standmontage",
+   "ausverkauft": false,
+   "hersteller_nr": "0509",
+   "quelle": "cancan",
+   "auf_auftrag": true
+  },
+  {
+   "sku": "7896-0510",
+   "gtin": null,
+   "name": "CanCan Spülbrause Deluxe MT06 Mini, Standmontage mit Zwischenauslauf",
+   "kategorie": "Spülen & Wasser",
+   "unterkategorie": "Armaturen & Füller",
+   "text": "Spülbrause der Deluxe-Serie von CanCan für die Vorspülung an Spülmaschinen, Spülbecken und Gemüsewaschplätzen in der Profiküche. Messing verchromt, Rohre und Feder aus Edelstahl, Brausekopf um 360° drehbar.",
+   "merkmale": [
+    "Kurze Bauform (56,5 cm)",
+    "Standmontage",
+    "Mit Zwischenauslauf (Füllhahn)",
+    "Feder aus Edelstahl",
+    "Messing verchromt, Rohre aus Edelstahl",
+    "Brausekopf um 360° drehbar",
+    "Sieb am Wasserauslass",
+    "Anschluss für Warm- und Kaltwasser",
+    "Wasserdruck einstellbar",
+    "Spart Wasser und Spülmittel"
+   ],
+   "masse_mm": {
+    "breite": 180,
+    "tiefe": 450,
+    "hoehe": 565
+   },
+   "gewicht_kg": 4.2,
+   "bilder": [
+    "https://domogastro.de/bilder/cancan/0510.webp"
+   ],
+   "preis_netto": 264.0,
+   "bestand": null,
+   "lieferzeit_tage": [
+    10,
+    20
+   ],
+   "spedition": false,
+   "hersteller": "CanCan",
+   "staffel_netto": null,
+   "sicherheit": null,
+   "energie": null,
+   "varianten": [],
+   "slug": "cancan-spuelbrause-deluxe-mt06-mini-standmontage-mit-zwischenauslauf",
+   "ausverkauft": false,
+   "hersteller_nr": "0510",
+   "quelle": "cancan",
+   "auf_auftrag": true
+  },
+  {
+   "sku": "7896-0511",
+   "gtin": null,
+   "name": "CanCan Topffüller für Beckenmontage",
+   "kategorie": "Spülen & Wasser",
+   "unterkategorie": "Armaturen & Füller",
+   "text": "Füllt große Töpfe direkt am Spülbecken, ohne sie anheben zu müssen. Edelstahl 304, doppelt gelenkiger Schwenkarm (180°), Keramikkartusche mit Vierteldrehung. Nur Kaltwasseranschluss.",
+   "merkmale": [
+    "Edelstahl 304",
+    "Schwenkarm 180°, doppelt gelenkig",
+    "Keramikkartusche, Vierteldrehung auf/zu",
+    "Hoher Durchfluss",
+    "Kaltwasseranschluss"
+   ],
+   "masse_mm": {
+    "breite": 65,
+    "tiefe": 780,
+    "hoehe": 930
+   },
+   "gewicht_kg": 2.8,
+   "bilder": [
+    "https://domogastro.de/bilder/cancan/0511.webp"
+   ],
+   "preis_netto": 264.0,
+   "bestand": null,
+   "lieferzeit_tage": [
+    10,
+    20
+   ],
+   "spedition": false,
+   "hersteller": "CanCan",
+   "staffel_netto": null,
+   "sicherheit": null,
+   "energie": null,
+   "varianten": [],
+   "slug": "cancan-topffueller-fuer-beckenmontage",
+   "ausverkauft": false,
+   "hersteller_nr": "0511",
+   "quelle": "cancan",
+   "auf_auftrag": true
+  },
+  {
+   "sku": "7896-0905",
+   "gtin": null,
+   "name": "CanCan Schlauchtrommel mit Spülbrause, 2 m",
+   "kategorie": "Spülen & Wasser",
+   "unterkategorie": "Armaturen & Füller",
+   "text": "Kleine Schlauchtrommel mit 2 m Schlauch, gedacht für den Anschluss an Kombidämpfer und Backöfen: zum Abspülen im und am Garraum. Wandmontage, Edelstahlgehäuse.",
+   "merkmale": [
+    "Schlauchlänge 2 m",
+    "Wandmontage",
+    "Schlauchauslass einstellbar",
+    "Trommelnabe mit Polyamidlager",
+    "Gehäuse aus Edelstahl",
+    "Schlauch druckfest von 10 bis 30 bar"
+   ],
+   "masse_mm": {
+    "breite": 100,
+    "tiefe": 230,
+    "hoehe": 230
+   },
+   "gewicht_kg": 3,
+   "bilder": [
+    "https://domogastro.de/bilder/cancan/0905.webp"
+   ],
+   "preis_netto": 326.0,
+   "bestand": null,
+   "lieferzeit_tage": [
+    10,
+    20
+   ],
+   "spedition": false,
+   "hersteller": "CanCan",
+   "staffel_netto": null,
+   "sicherheit": null,
+   "energie": null,
+   "varianten": [],
+   "slug": "cancan-schlauchtrommel-mit-spuelbrause-2-m",
+   "ausverkauft": false,
+   "hersteller_nr": "0905",
+   "quelle": "cancan",
+   "auf_auftrag": true
+  },
+  {
+   "sku": "7896-0901",
+   "gtin": null,
+   "name": "CanCan Schlauchtrommel mit Spülbrause, 6 m",
+   "kategorie": "Spülen & Wasser",
+   "unterkategorie": "Armaturen & Füller",
+   "text": "Wandmontierte Schlauchtrommel mit Spülbrause von CanCan. Der Schlauch zieht sich nach dem Gebrauch selbst wieder ein. Für Profiküchen, Vorbereitungsbereiche, Großküchen, Spülstraßen, Gemüsewaschplätze und Kombidämpfer.",
+   "merkmale": [
+    "Schlauchlänge 6 m",
+    "Wandmontage",
+    "Schlauchauslass einstellbar",
+    "Trommelnabe mit Polyamidlager",
+    "Gehäuse aus Edelstahl",
+    "Schlauch druckfest von 10 bis 30 bar"
+   ],
+   "masse_mm": {
+    "breite": 120,
+    "tiefe": 400,
+    "hoehe": 400
+   },
+   "gewicht_kg": 10,
+   "bilder": [
+    "https://domogastro.de/bilder/cancan/0901.webp"
+   ],
+   "preis_netto": 876.0,
+   "bestand": null,
+   "lieferzeit_tage": [
+    10,
+    20
+   ],
+   "spedition": false,
+   "hersteller": "CanCan",
+   "staffel_netto": null,
+   "sicherheit": null,
+   "energie": null,
+   "varianten": [],
+   "slug": "cancan-schlauchtrommel-mit-spuelbrause-6-m",
+   "ausverkauft": false,
+   "hersteller_nr": "0901",
+   "quelle": "cancan",
+   "auf_auftrag": true
+  },
+  {
+   "sku": "7896-0902",
+   "gtin": null,
+   "name": "CanCan Schlauchtrommel mit Spülbrause, 10 m",
+   "kategorie": "Spülen & Wasser",
+   "unterkategorie": "Armaturen & Füller",
+   "text": "Wandmontierte Schlauchtrommel mit Spülbrause von CanCan. Der Schlauch zieht sich nach dem Gebrauch selbst wieder ein. Für Profiküchen, Vorbereitungsbereiche, Großküchen, Spülstraßen, Gemüsewaschplätze und Kombidämpfer.",
+   "merkmale": [
+    "Schlauchlänge 10 m",
+    "Wandmontage",
+    "Schlauchauslass einstellbar",
+    "Trommelnabe mit Polyamidlager",
+    "Gehäuse aus Edelstahl",
+    "Schlauch druckfest von 10 bis 30 bar"
+   ],
+   "masse_mm": {
+    "breite": 180,
+    "tiefe": 480,
+    "hoehe": 470
+   },
+   "gewicht_kg": 16,
+   "bilder": [
+    "https://domogastro.de/bilder/cancan/0902.webp"
+   ],
+   "preis_netto": 1000.0,
+   "bestand": null,
+   "lieferzeit_tage": [
+    10,
+    20
+   ],
+   "spedition": false,
+   "hersteller": "CanCan",
+   "staffel_netto": null,
+   "sicherheit": null,
+   "energie": null,
+   "varianten": [],
+   "slug": "cancan-schlauchtrommel-mit-spuelbrause-10-m",
+   "ausverkauft": false,
+   "hersteller_nr": "0902",
+   "quelle": "cancan",
+   "auf_auftrag": true
+  },
+  {
+   "sku": "7896-0904",
+   "gtin": null,
+   "name": "CanCan Schlauchtrommel mit Spülbrause, 15 m",
+   "kategorie": "Spülen & Wasser",
+   "unterkategorie": "Armaturen & Füller",
+   "text": "Wandmontierte Schlauchtrommel mit Spülbrause von CanCan. Der Schlauch zieht sich nach dem Gebrauch selbst wieder ein. Für Profiküchen, Vorbereitungsbereiche, Großküchen, Spülstraßen, Gemüsewaschplätze und Kombidämpfer.",
+   "merkmale": [
+    "Schlauchlänge 15 m",
+    "Wandmontage",
+    "Schlauchauslass einstellbar",
+    "Trommelnabe mit Polyamidlager",
+    "Gehäuse aus Edelstahl",
+    "Schlauch druckfest von 10 bis 30 bar"
+   ],
+   "masse_mm": {
+    "breite": 180,
+    "tiefe": 480,
+    "hoehe": 470
+   },
+   "gewicht_kg": 16.5,
+   "bilder": [
+    "https://domogastro.de/bilder/cancan/0904.webp"
+   ],
+   "preis_netto": 1126.0,
+   "bestand": null,
+   "lieferzeit_tage": [
+    10,
+    20
+   ],
+   "spedition": false,
+   "hersteller": "CanCan",
+   "staffel_netto": null,
+   "sicherheit": null,
+   "energie": null,
+   "varianten": [],
+   "slug": "cancan-schlauchtrommel-mit-spuelbrause-15-m",
+   "ausverkauft": false,
+   "hersteller_nr": "0904",
+   "quelle": "cancan",
+   "auf_auftrag": true
+  },
+  {
+   "sku": "7896-1001",
+   "gtin": null,
+   "name": "CanCan Topfwaschmaschine mit Bürste",
+   "kategorie": "Spülen & Wasser",
+   "unterkategorie": "Geschirr- & Gläserspüler",
+   "text": "Reinigt Töpfe, Pfannen und Kessel mit rotierender Wasch- oder Polierbürste, ohne Schrubben von Hand. Fest am Topfspülbecken montiert oder mobil auf dem Fahrwagen. Die Bürste wird hydraulisch angetrieben, so kommt am Wasser keine Elektrik an die Hand.",
+   "merkmale": [
+    "Waschbürste und Polierbürste",
+    "Hydraulikantrieb 40 bar, 360 U/min",
+    "Fahrwagen (11 kg) oder feste Montage",
+    "0,37 kW, 220–240 V, 50/60 Hz"
+   ],
+   "masse_mm": {
+    "breite": 640,
+    "tiefe": 600,
+    "hoehe": 1250
+   },
+   "gewicht_kg": 27,
+   "bilder": [
+    "https://domogastro.de/bilder/cancan/1001.webp"
+   ],
+   "preis_netto": 5250.0,
+   "bestand": null,
+   "lieferzeit_tage": [
+    10,
+    20
+   ],
+   "spedition": true,
+   "hersteller": "CanCan",
+   "staffel_netto": null,
+   "sicherheit": null,
+   "energie": null,
+   "varianten": [],
+   "slug": "cancan-topfwaschmaschine-mit-buerste",
+   "ausverkauft": false,
+   "hersteller_nr": "1001",
+   "quelle": "cancan",
+   "auf_auftrag": true
+  }
+ ]
+}
