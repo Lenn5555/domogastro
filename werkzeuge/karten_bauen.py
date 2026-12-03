@@ -7,9 +7,9 @@ import json, math, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-LAENDER = {"de": "DEU", "fr": "FRA", "es": "ESP", "it": "ITA", "cn": "CHN"}
+LAENDER = {"de": "DEU", "fr": "FRA", "es": "ESP", "it": "ITA", "cn": "CHN", "nl": "NLD"}
 # nur Festland + nahe Inseln (Frankreich ohne Übersee, Spanien ohne Kanaren)
-RAHMEN = {"fr": (-6, 41, 10, 52), "es": (-10, 35, 5, 44.5)}
+RAHMEN = {"fr": (-6, 41, 10, 52), "es": (-10, 35, 5, 44.5), "nl": (3, 50.5, 7.5, 54)}
 B, H, RAND = 200, 200, 8
 
 

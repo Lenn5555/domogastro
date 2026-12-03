@@ -593,6 +593,9 @@ def flagge(land, titel=""):
     if land == "es":
         inhalt = '<rect width="3" height="2" fill="#AA151B"/><rect y="0.5" width="3" height="1" fill="#F1BF00"/>'
         return f'<svg class="flagge" viewBox="0 0 3 2" role="img" aria-label="{e(titel)}">{t}{inhalt}</svg>'
+    if land == "nl":
+        inhalt = '<rect width="3" height="2" fill="#21468B"/><rect width="3" height="1.3333" fill="#fff"/><rect width="3" height="0.6667" fill="#AE1C28"/>'
+        return f'<svg class="flagge" viewBox="0 0 3 2" role="img" aria-label="{e(titel)}">{t}{inhalt}</svg>'
     if land == "it":
         inhalt = '<rect width="1" height="2" fill="#009246"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#CE2B37"/>'
         return f'<svg class="flagge" viewBox="0 0 3 2" role="img" aria-label="{e(titel)}">{t}{inhalt}</svg>'

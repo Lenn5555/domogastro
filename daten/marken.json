@@ -110,6 +110,25 @@
     "lat": 31.2304,
     "lon": 121.4737
    }
+  },
+  {
+   "hersteller": "Mobile Containing",
+   "name": "Mobile Containing",
+   "slug": "mobile-containing",
+   "land": "nl",
+   "land_name": "Niederlande",
+   "logo": "",
+   "kurz": "Tellerwärmer und Tellerstapler aus Dordrecht, Niederlande.",
+   "lang": [
+    "Mobile Containing ist ein niederländischer Hersteller von Lösungen für den internen Transport und die Lagerung, zum Beispiel Stapler mit Federsystem und Transportwagen. Das Unternehmen wurde 1971 gegründet und hat seinen Sitz in Dordrecht.",
+    "Gefertigt wird nach eigenen Angaben größtenteils bei der Schwesterfirma in den Niederlanden. Neben Serienprodukten baut Mobile Containing auch Ausführungen nach Maß, für Gastronomie, Gesundheitswesen und Industrie.",
+    "Bei uns finden Sie von Mobile Containing beheizte und unbeheizte Tellerstapler zum Einbau sowie fahrbare Tellerwärmer und Tellerstapler, auch im Design-Gehäuse, für Teller von 145 bis 338 mm Durchmesser."
+   ],
+   "sitz": {
+    "ort": "Dordrecht",
+    "lat": 51.8133,
+    "lon": 4.6901
+   }
   }
  ]
 }
