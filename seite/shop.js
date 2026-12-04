@@ -673,6 +673,7 @@
               sitzung = new ApplePaySession(4, {
                 countryCode: c.countryCode || "DE", currencyCode: "EUR",
                 merchantCapabilities: c.merchantCapabilities || ["supports3DS"], supportedNetworks: c.supportedNetworks || ["visa", "masterCard"],
+                requiredBillingContactFields: ["postalAddress", "name"],  // PayPal braucht die Rechnungsadresse der Karte
                 total: { label: "Domo Gastro", amount: betrag, type: "final" },
               });
             } catch (e) { st.className = "status meldung fehler"; st.textContent = "Apple Pay konnte nicht gestartet werden."; return; }
@@ -695,8 +696,11 @@
                 fertig(r, daten.kunde.email);
               }).catch(function (err) {
                 sitzung.completePayment(ApplePaySession.STATUS_FAILURE);
+                try { console.error("Apple Pay", err, JSON.stringify(err)); } catch (e) {}
+                var technisch = err && (err.paypalDebugId || err.debug_id || (err.details && err.details[0] && err.details[0].issue));
                 st.className = "status meldung fehler";
-                st.textContent = (err && err.message ? err.message : "Die Zahlung hat nicht geklappt.") + " Sie können auch „Überweisung (Vorkasse)“ wählen.";
+                st.textContent = (err && err.message && !/internal server error/i.test(err.message) ? err.message : "Die Apple-Pay-Zahlung hat nicht geklappt, es wurde nichts abgebucht.") +
+                  " Sie können auch Kreditkarte, PayPal oder „Überweisung (Vorkasse)“ wählen." + (technisch ? " (Fehlercode " + technisch + ")" : "");
               });
             };
             sitzung.oncancel = function () { st.className = "status meldung"; st.textContent = "Zahlung abgebrochen. Es wurde nichts abgebucht."; };
