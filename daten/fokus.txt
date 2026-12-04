@@ -1,0 +1,11 @@
+# Fokus-Artikel für Google Shopping: bekommen im Feed <g:custom_label_0>fokus</g:custom_label_0> (eigene Gebotsgruppe in der Kampagne).
+# Eine Artikelnummer oder ein Nummern-Anfang je Zeile, # = Kommentar. Lenn 2026-12-04 (Werbe-Thread):
+7860-AR09-0024  # Gashähnchengrill 8 Spieße
+7860-AR27-1135  # Elektro-Doppelfriteuse 2x 18 l mit Untergestell
+7860-AR27-1021  # Gasherd 6 Flammen mit Gasbackofen
+7860-AR15-0051  # Teigknetmaschine 62 l
+7860-69445      # Warmhaltegerät 3x GN 1/3
+7805-69425      # Wandheizung 1800 W
+7860-AR14-0056  # Pizzaofen Vollschamott
+7860-AR14-0053  # Pizzaofen Vollschamott
+7860-AR14-0049  # Pizzaofen Vollschamott

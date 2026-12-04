@@ -232,6 +232,9 @@ VERGLEICH = []
 # Nicht in Google-Shopping-Anzeigen (Lenn 2026-12-04, daten/nicht-bewerben.txt), bleiben im Shop
 NICHT_BEWERBEN = {z.split("#")[0].strip() for z in (ROOT / "daten/nicht-bewerben.txt").read_text(encoding="utf-8").splitlines()} - {""}
 
+# Fokus-Artikel für die Shopping-Kampagne (Lenn 2026-12-04, daten/fokus.txt; ganze Nummern oder Nummern-Anfänge)
+FOKUS = [z.split("#")[0].strip() for z in (ROOT / "daten/fokus.txt").read_text(encoding="utf-8").splitlines() if z.split("#")[0].strip()]
+
 
 def shopping_feed():
     """Produktdaten für Google Merchant Center (Google Shopping), Lenn 2026-11-20: site/google-shopping.xml.
@@ -289,6 +292,8 @@ def shopping_feed():
             t.append("<g:shipping_label>spedition</g:shipping_label>")
         if sku in NICHT_BEWERBEN or p["sku"] in NICHT_BEWERBEN:
             t.append("<g:excluded_destination>Shopping_ads</g:excluded_destination>")
+        if any(sku.startswith(f) or p["sku"].startswith(f) for f in FOKUS):
+            t.append("<g:custom_label_0>fokus</g:custom_label_0>")
         if not p.get("ausverkauft") and netto >= CFG.get("vergleich_ab_netto", 0):
             lzt = lz if isinstance(lz, list) and lz and lz[0] else [5, 10]
             VERGLEICH.append({
