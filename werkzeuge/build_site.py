@@ -229,6 +229,10 @@ def laender_tabelle():
 VERGLEICH = []
 
 
+# Nicht in Google-Shopping-Anzeigen (Lenn 2026-12-04, daten/nicht-bewerben.txt), bleiben im Shop
+NICHT_BEWERBEN = {z.split("#")[0].strip() for z in (ROOT / "daten/nicht-bewerben.txt").read_text(encoding="utf-8").splitlines()} - {""}
+
+
 def shopping_feed():
     """Produktdaten für Google Merchant Center (Google Shopping), Lenn 2026-11-20: site/google-shopping.xml.
     Preise brutto inkl. 19 % (Deutschland), während einer Preisaktion zusätzlich sale_price mit Zeitraum.
@@ -283,6 +287,8 @@ def shopping_feed():
             t.append(f"<g:item_group_id>{x(gruppe)}</g:item_group_id>")
         if p.get("spedition"):
             t.append("<g:shipping_label>spedition</g:shipping_label>")
+        if sku in NICHT_BEWERBEN or p["sku"] in NICHT_BEWERBEN:
+            t.append("<g:excluded_destination>Shopping_ads</g:excluded_destination>")
         if not p.get("ausverkauft") and netto >= CFG.get("vergleich_ab_netto", 0):
             lzt = lz if isinstance(lz, list) and lz and lz[0] else [5, 10]
             VERGLEICH.append({

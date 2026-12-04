@@ -1,0 +1,7 @@
+# Artikel, die NICHT in Google-Shopping-Anzeigen laufen sollen (bleiben im Shop sichtbar und bestellbar).
+# Im Feed bekommen sie <g:excluded_destination>Shopping_ads</g:excluded_destination>. Eine Artikelnummer je Zeile, # = Kommentar.
+# Lenn 2026-12-04 (Werbe-Thread, Preisvergleich Google Shopping):
+7860-69110  # Chafing Dish GN 1/1 Classic
+7860-69472  # Glühweinspender 4 l
+7860-69037  # Suppenwärmer emailliert 10 l
+7860-69397  # Retro-Wasserkocher 1700 ml
