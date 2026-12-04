@@ -105,7 +105,7 @@ export function kundenmail(env, b) {
   const privat = b.modus === "privat";
   const zahlung = b.zahlart === "Vorkasse"
     ? `Die Bankverbindung für Ihre Überweisung schicken wir Ihnen gleich in einer eigenen E-Mail. Wir versenden nach Zahlungseingang.`
-    : `Ihre Zahlung ${b.zahlart === "Kreditkarte" ? "per Kreditkarte (über PayPal)" : "über PayPal"} ist eingegangen. Vielen Dank! Wir versenden Ihre Bestellung jetzt.`;
+    : `Ihre Zahlung ${b.zahlart === "Kreditkarte" ? "per Kreditkarte (über PayPal)" : b.zahlart === "Apple Pay" ? "per Apple Pay" : "über PayPal"} ist eingegangen. Vielen Dank! Wir versenden Ihre Bestellung jetzt.`;
   return `Guten Tag ${b.kunde.name},
 
 vielen Dank für Ihre Bestellung bei Domo Gastro. Wir haben sie erhalten und prüfen sie jetzt. Diese E-Mail bestätigt den Eingang Ihrer Bestellung; die Annahme erfolgt nach unseren AGB mit der Auftragsbestätigung bzw. dem Versand.
@@ -191,7 +191,7 @@ Ihr Domo-Gastro-Team`;
 /* ---------- Widerruf ---------- */
 const stueck = (pos) => pos.map((p) => `  ${p.menge} × ${p.name} (Art.-Nr. ${p.sku})`).join("\n");
 const zeit = (iso) => new Date(iso).toLocaleString("de-DE", { timeZone: "Europe/Berlin", dateStyle: "long", timeStyle: "short" });
-const zahlweg = (b) => b.zahlart === "Vorkasse" ? "per Überweisung auf Ihr Konto (bitte senden Sie uns dazu Ihre IBAN, falls sie von der Zahlung abweicht)" : `über ${b.zahlart === "Kreditkarte" ? "PayPal zurück auf Ihre Kreditkarte" : "PayPal"}`;
+const zahlweg = (b) => b.zahlart === "Vorkasse" ? "per Überweisung auf Ihr Konto (bitte senden Sie uns dazu Ihre IBAN, falls sie von der Zahlung abweicht)" : `über ${b.zahlart === "Kreditkarte" ? "PayPal zurück auf Ihre Kreditkarte" : b.zahlart === "Apple Pay" ? "Apple Pay zurück auf Ihre Karte" : "PayPal"}`;
 
 export function widerrufKunde(env, b, w) {
   return `Guten Tag ${b.kunde.name},

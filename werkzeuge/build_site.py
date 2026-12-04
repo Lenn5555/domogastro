@@ -1134,7 +1134,8 @@ def warenkorb():
 <fieldset><legend>Zahlungsart</legend>
 <label class="check zahlart"><input type="radio" name="zahlart" value="Vorkasse" checked> <span><b>Überweisung (Vorkasse)</b><br><span class="klein">Die Bankverbindung kommt per E-Mail, wir versenden nach Zahlungseingang.</span></span></label>
 <label class="check zahlart sofort-art" hidden><input type="radio" name="zahlart" value="Kreditkarte"> <span><b>Kreditkarte</b><br><span class="klein">Sofort bezahlen mit Visa, Mastercard und weiteren Karten, sicher abgewickelt über PayPal. Ein PayPal-Konto ist nicht nötig.</span></span></label>
-<label class="check zahlart sofort-art" hidden><input type="radio" name="zahlart" value="PayPal"> <span><b>PayPal</b><br><span class="klein">Sofort bezahlen mit Ihrem PayPal-Konto.</span></span></label></fieldset>
+<label class="check zahlart sofort-art" hidden><input type="radio" name="zahlart" value="PayPal"> <span><b>PayPal</b><br><span class="klein">Sofort bezahlen mit Ihrem PayPal-Konto.</span></span></label>
+<label class="check zahlart applepay-art" hidden><input type="radio" name="zahlart" value="Apple Pay"> <span><b>Apple Pay</b><br><span class="klein">Sofort bezahlen mit Face ID oder Touch ID auf iPhone, iPad oder Mac, sicher abgewickelt über PayPal.</span></span></label></fieldset>
 <label class="check"><input type="checkbox" name="konto_anlegen"> Kundenkonto anlegen (Bestellungen verfolgen)</label>
 <label id="pw-feld" hidden>Passwort für Ihr Konto (mind. 10 Zeichen) <input type="password" name="passwort" minlength="10" autocomplete="new-password"></label>
 <label class="check nl-kasse nl-bew" hidden><input type="checkbox" name="newsletter"> <span>Newsletter (freiwillig, mit {NEWSLETTER['prozent']} % Willkommensrabatt): {nl_einwilligung()} Sie bekommen zuerst eine E-Mail zur Bestätigung.</span></label>

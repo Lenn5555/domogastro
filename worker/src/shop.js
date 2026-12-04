@@ -13,8 +13,8 @@ import { ustidPruefen } from "./ustid.js";
 import { mindestwertFehler, mindestwert, PRAEFIX as NL_PRAEFIX, WERBEHINWEIS_STAND, adressKern } from "./newsletter.js";
 
 export const MWST = 0.19;
-const ZAHLARTEN = ["Vorkasse", "Kreditkarte", "PayPal"];
-const SOFORT = ["Kreditkarte", "PayPal"]; // beide laufen über PayPal
+const ZAHLARTEN = ["Vorkasse", "Kreditkarte", "PayPal", "Apple Pay"];
+const SOFORT = ["Kreditkarte", "PayPal", "Apple Pay"]; // alle laufen über PayPal (Apple Pay: Lenn 2026-12-04)
 export const STATI = ["eingegangen", "zahlung_offen", "bezahlt", "in_bearbeitung", "versendet", "zugestellt", "storniert"];
 
 function bestellnummer() {
@@ -192,11 +192,13 @@ export async function ustidAnfrage(env, d) {
 }
 
 export function bezahlenInfo(env) {
-  return paypal.aktiv(env) ? { aktiv: true, client_id: env.PAYPAL_CLIENT_ID } : { aktiv: false };
+  // Apple Pay erst zeigen, wenn es im PayPal-Konto freigeschaltet und die Domain bestätigt ist (wrangler.toml APPLEPAY = "ja")
+  return paypal.aktiv(env) ? { aktiv: true, client_id: env.PAYPAL_CLIENT_ID, applepay: env.APPLEPAY === "ja" } : { aktiv: false };
 }
 
 export async function bezahlenStart(env, d, kunde, abruf = fetch) {
   if (!SOFORT.includes(d.zahlart)) throw new Fehler("Bitte eine Zahlungsart wählen.");
+  if (d.zahlart === "Apple Pay" && env.APPLEPAY !== "ja") throw new Fehler("Apple Pay ist gerade nicht verfügbar. Bitte eine andere Zahlungsart wählen.");
   const v = await vorbereiten(env, d, kunde);
   if (v.r.zahlbetrag === 0) throw new Fehler("Ihr Gutschein deckt den ganzen Betrag. Bitte wählen Sie „Überweisung“; Sie müssen nichts überweisen.");
   return paypal.anlegen(env, { nr: bestellnummer(), brutto: v.r.zahlbetrag, abdruck: v.abdruck }, abruf);

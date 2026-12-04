@@ -627,24 +627,96 @@
         if (!ppSkript) ppSkript = new Promise(function (ok, nein) {
           var sk = document.createElement("script");
           sk.src = "https://www.paypal.com/sdk/js?client-id=" + encodeURIComponent(info.client_id) +
-            "&currency=EUR&intent=capture&components=buttons&locale=de_DE&enable-funding=card&disable-funding=paylater,sepa";
+            "&currency=EUR&intent=capture&components=buttons" + (info.applepay ? ",applepay" : "") + "&locale=de_DE&enable-funding=card&disable-funding=paylater,sepa";
           sk.onload = function () { ok(window.paypal); };
           sk.onerror = function () { ppSkript = null; nein(new Error("PayPal konnte nicht geladen werden.")); };
           document.head.appendChild(sk);
         });
         return ppSkript;
       }
+      // Apple Pay über PayPal (Lenn 2026-12-04): nur in Safari auf Apple-Geräten mit Karte in der Wallet sichtbar.
+      // Ablauf: Apple-Pay-Blatt → PayPal prüft den Händler → /bezahlen/start legt die PayPal-Bestellung an →
+      // confirmOrder mit dem Apple-Token → /bezahlen/abschluss zieht ein und speichert (wie bei PayPal und Karte).
+      var apSkript = null;
+      function appleLaden() {
+        if (!apSkript) apSkript = new Promise(function (ok, nein) {
+          var sk = document.createElement("script");
+          sk.src = "https://applepay.cdn-apple.com/jsapi/1.latest/apple-pay-sdk.js";
+          sk.onload = ok; sk.onerror = function () { apSkript = null; nein(new Error("Apple Pay konnte nicht geladen werden.")); };
+          document.head.appendChild(sk);
+        });
+        return apSkript;
+      }
+      function applePayMoeglich() {
+        try { return !!(window.ApplePaySession && ApplePaySession.supportsVersion(4) && ApplePaySession.canMakePayments()); } catch (e) { return false; }
+      }
+      function applePayPruefen() {
+        var l = form.querySelector(".applepay-art");
+        if (!l || !info.aktiv || !info.applepay || !applePayMoeglich()) return;
+        l.hidden = false;  // PayPal wird erst geladen, wenn Apple Pay gewählt ist (Datenschutzerklärung)
+      }
+      function applePayZeigen(feld) {
+        Promise.all([paypalLaden(), appleLaden()]).then(function (x) {
+          if (quelle !== "applepay") return;
+          var pp = x[0], ap = pp.Applepay && pp.Applepay();
+          if (!ap) throw new Error("Apple Pay ist gerade nicht verfügbar.");
+          return ap.config().then(function (c) {
+          if (!c || !c.isEligible) throw new Error("Apple Pay ist gerade nicht verfügbar.");
+          if (quelle !== "applepay") return;
+          feld.innerHTML = '<apple-pay-button buttonstyle="black" type="buy" locale="de-DE" style="--apple-pay-button-width:100%;--apple-pay-button-height:46px;--apple-pay-button-border-radius:8px;display:block"></apple-pay-button>';
+          feld.firstChild.addEventListener("click", function () {
+            var st = $(".status", form);
+            if (!form.reportValidity() || gewerbeFehlt()) return;
+            st.className = "status meldung"; st.textContent = "";
+            var betrag = rechnen(ix).zahlbetrag.toFixed(2), daten = bestelldaten(), sitzung;
+            try {
+              sitzung = new ApplePaySession(4, {
+                countryCode: c.countryCode || "DE", currencyCode: "EUR",
+                merchantCapabilities: c.merchantCapabilities || ["supports3DS"], supportedNetworks: c.supportedNetworks || ["visa", "masterCard"],
+                total: { label: "Domo Gastro", amount: betrag, type: "final" },
+              });
+            } catch (e) { st.className = "status meldung fehler"; st.textContent = "Apple Pay konnte nicht gestartet werden."; return; }
+            sitzung.onvalidatemerchant = function (ev) {
+              ap.validateMerchant({ validationUrl: ev.validationURL, displayName: "Domo Gastro" })
+                .then(function (v) { sitzung.completeMerchantValidation(v.merchantSession); })
+                .catch(function () { sitzung.abort(); st.className = "status meldung fehler"; st.textContent = "Apple Pay ist gerade nicht verfügbar. Bitte eine andere Zahlungsart wählen."; });
+            };
+            sitzung.onpaymentauthorized = function (ev) {
+              st.className = "status meldung"; st.textContent = "Zahlung wird abgeschlossen …";
+              var id;
+              api("/bezahlen/start", daten).then(function (o) {
+                id = o.id;
+                return ap.confirmOrder({ orderId: id, token: ev.payment.token, billingContact: ev.payment.billingContact });
+              }).then(function () {
+                daten.paypal_id = id;
+                return api("/bezahlen/abschluss", daten);
+              }).then(function (r) {
+                sitzung.completePayment(ApplePaySession.STATUS_SUCCESS);
+                fertig(r, daten.kunde.email);
+              }).catch(function (err) {
+                sitzung.completePayment(ApplePaySession.STATUS_FAILURE);
+                st.className = "status meldung fehler";
+                st.textContent = (err && err.message ? err.message : "Die Zahlung hat nicht geklappt.") + " Sie können auch „Überweisung (Vorkasse)“ wählen.";
+              });
+            };
+            sitzung.oncancel = function () { st.className = "status meldung"; st.textContent = "Zahlung abgebrochen. Es wurde nichts abgebucht."; };
+            sitzung.begin();
+          });
+          });
+        }).catch(function (err) { feld.textContent = err.message + " Bitte eine andere Zahlungsart wählen."; });
+      }
       function zahlungZeigen() {
         var art = (form.querySelector("input[name=zahlart]:checked") || {}).value;
-        var sofort = info.aktiv && (art === "Kreditkarte" || art === "PayPal");
+        var sofort = info.aktiv && (art === "Kreditkarte" || art === "PayPal" || art === "Apple Pay");
         var knopf = $("button[type=submit]", form), box = $("#sofort"), feld = $("#paypal-knoepfe");
         var anfrage = rechnen(ix).anfrage.length > 0;  // Speditionsware ins Ausland: nur auf Anfrage
         knopf.hidden = sofort && !anfrage; box.hidden = !sofort || anfrage; knopf.disabled = anfrage;
         if (!sofort || anfrage) return;
         $(".sofort-summe", box).innerHTML = "Jetzt zu zahlen: <b>" + eur(rechnen(ix).zahlbetrag) + "</b>" + (rechnen(ix).satz ? " inkl. MwSt." : "") + (rechnen(ix).versand ? " inkl. Versand." : ", Versand kostenlos.") + "<br>Mit der Zahlung ist Ihre Bestellung verbindlich.";
-        var neu = art === "Kreditkarte" ? "card" : "paypal";
+        var neu = art === "Kreditkarte" ? "card" : art === "Apple Pay" ? "applepay" : "paypal";
         if (quelle === neu) return;
         quelle = neu; feld.textContent = "PayPal wird geladen …";
+        if (neu === "applepay") { applePayZeigen(feld); return; }
         paypalLaden().then(function (pp) {
           if (quelle !== neu) return;
           feld.textContent = "";
@@ -677,6 +749,7 @@
       if (DG.api) api("/bezahlen").then(function (x) {
         info = x || { aktiv: false };
         form.querySelectorAll(".sofort-art").forEach(function (l) { l.hidden = !info.aktiv; });
+        applePayPruefen();
         zahlungZeigen();
       }).catch(function () {});
 
