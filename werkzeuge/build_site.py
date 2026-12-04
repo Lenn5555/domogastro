@@ -57,11 +57,14 @@ _WEG = {z.split("#")[0].strip() for z in (ROOT / "daten/entfernt.txt").read_text
 PRODUKTE = [_p for _p in PRODUKTE if _p["sku"] not in _WEG]
 # Tote Bildlinks weglassen, Produkte ganz ohne Bild ausblenden (Lenn 2026-12-02, daten/tote-bilder.txt aus Workflow „Bilder prüfen“)
 _TOT = {z.split("#")[0].strip() for z in (ROOT / "daten/tote-bilder.txt").read_text(encoding="utf-8").splitlines()} - {""}
+# Bereinigte Fassungen fremder Bilder (Lenn 2026-12-04: schwarzer Strich links im Deckenhauben-Bild entfernt)
+BILD_ERSATZ = {"https://ts-systemtechnik.de/wp-content/uploads/2023/06/Deckenhaube-Kastenform.png":
+               "https://domogastro.de/bilder/ersatz/deckenhaube-kastenform.webp"}
 for _p in PRODUKTE:
-    _p["bilder"] = [b for b in _p.get("bilder") or [] if b not in _TOT]
+    _p["bilder"] = [BILD_ERSATZ.get(b, b) for b in _p.get("bilder") or [] if b not in _TOT]
     for _v in _p.get("varianten") or []:
         if _v.get("bilder"):
-            _v["bilder"] = [b for b in _v["bilder"] if b not in _TOT]
+            _v["bilder"] = [BILD_ERSATZ.get(b, b) for b in _v["bilder"] if b not in _TOT]
 PRODUKTE = [_p for _p in PRODUKTE if _p["bilder"]]
 # Artikel, die der Lieferant gerade nicht liefern kann: sichtbar, aber nicht bestellbar (Lenn 2026-12-01, daten/ausverkauft.txt)
 _AUS = {z.split("#")[0].strip() for z in (ROOT / "daten/ausverkauft.txt").read_text(encoding="utf-8").splitlines()} - {""}
