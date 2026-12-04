@@ -9,3 +9,17 @@
 7860-AR14-0056  # Pizzaofen Vollschamott
 7860-AR14-0053  # Pizzaofen Vollschamott
 7860-AR14-0049  # Pizzaofen Vollschamott
+# Saison Dezember, Lenn 2026-12-04
+7860-69110  # Chafing Dish GN 1/1
+7860-69336  # Elektrische Chafing Dish 8,5 l
+7860-69471  # Glühweinspender
+7860-69472  # Glühweinspender
+7860-69476  # Glühweinspender
+7805-69410  # Standheizstrahler
+7805-69411  # Standheizstrahler
+7805-69414  # Standheizstrahler
+7805-69420  # Deckenheizstrahler
+7805-69421  # Deckenheizstrahler
+7805-69422  # Deckenheizstrahler
+7805-69423  # Deckenheizstrahler
+7805-69424  # Wandheizung 1500 W
