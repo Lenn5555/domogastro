@@ -18,7 +18,7 @@ API_URL = "https://domogastro-shop.beinundfuss.workers.dev"
 # Mit Resend Pro (50.000/Monat, kein Tageslimit) z. B. auf 2000 erhöhen.
 NEWSLETTER_TAGESLIMIT = "60"
 # Apple Pay über PayPal (Lenn 2026-12-04): erst "ja", wenn im PayPal-Konto freigeschaltet und domogastro.de bestätigt
-APPLEPAY = "nein"
+APPLEPAY = "ja"
 BESTELL_EMAIL = "sales@ts-systec.de"
 # Absender muss bei Resend als Domain bestätigt sein (SPF, DKIM, DMARC). Bis dahin werden keine Mails verschickt.
 ABSENDER = "Domo Gastro <bestellung@domogastro.de>"
