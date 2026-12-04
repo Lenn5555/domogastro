@@ -24,6 +24,8 @@ jobs:
           SITE_VORSCHAU: ${{ inputs.vorschau }}
           # Ohne eigene Domain (Datei CNAME) liegt die Seite unter /domogastro
           SITE_BASIS: ${{ hashFiles('CNAME') == '' && '/domogastro' || '' }}
+      # Apple Pay über PayPal (Lenn 2026-12-04): Apple prüft die Domain über diese Datei von PayPal
+      - run: mkdir -p site/.well-known && curl -fsSL https://paypalobjects.com/devdoc/apple-pay/well-known/apple-developer-merchantid-domain-association -o site/.well-known/apple-developer-merchantid-domain-association && wc -c site/.well-known/apple-developer-merchantid-domain-association
       - uses: actions/upload-pages-artifact@v3
         with: { path: site }
   veroeffentlichen:
