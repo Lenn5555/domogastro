@@ -64,6 +64,8 @@
     if (!schluessel) return anmelden();
     let d;
     try { d = await rufen("/verwaltung"); } catch (err) { schluessel = ""; try { sessionStorage.removeItem("dg-verwaltung"); } catch {} return anmelden(err.message); }
+    // Ab jetzt zählt dieser Browser nicht mehr in der Statistik (Lenn 2026-12-04)
+    try { localStorage.setItem("dg-intern", "1"); } catch {}
     const bew = d.bewertungen.length ? d.bewertungen.map((b) => `<div class="v-karte"><b>${"★".repeat(b.sterne)}${"☆".repeat(5 - b.sterne)} ${esc(b.titel)}</b>
       ${b.text ? `<p>${esc(b.text)}</p>` : ""}<p class="klein">${esc(b.name)} · <a href="${DG.basis || ""}/produkt/${esc(b.produkt)}/">${esc(b.produkt)}</a> · ${esc(b.datum.slice(0, 16).replace("T", " "))}</p>
       <p class="klein">Verifizierter Kauf: <b>${b.verifiziert ? "ja" : "nein"}</b> · E-Mail: ${b.email ? esc(b.email) : "–"} · E-Mail bestätigt: ${b.herkunft === "konto" ? "über Kundenkonto" : "nein (ohne Konto abgegeben)"}</p>
@@ -100,7 +102,8 @@
     const nWiderruf = d.bestellungen.reduce((n, b) => n + (b.widerrufe || []).filter((w) => w.status !== "erstattet").length, 0);
     const todo = `<div class="v-karte"><b>Zu erledigen</b><p>${nZahlung || nVersand || nWiderruf ? `${nZahlung} Überweisung${nZahlung === 1 ? "" : "en"} abwarten · ${nVersand} Bestellung${nVersand === 1 ? "" : "en"} versenden${nWiderruf ? ` · <b>${nWiderruf} Widerruf${nWiderruf === 1 ? "" : "e"} erstatten</b>` : ""}` : "Alles erledigt."}</p></div>`;
     box.innerHTML = `${todo}<h2 id="v-statistik">Besucher und Käufe</h2><div id="v-stat" class="v-karte">Lädt …</div><h2>Gutscheine</h2>${mc}${gut}${nlGut}<h2 id="v-partner">Partnerprogramm</h2><div id="v-partner-box" class="v-karte">Lädt …</div><h2 id="v-newsletter">Newsletter</h2><div id="v-nl" class="v-karte">Lädt …</div><h2>Neueste Bewertungen (${d.bewertungen.length})</h2>${bew}<h2 id="v-bestellungen">Bestellungen (${d.bestellungen.length})</h2>${best}
-      <p><button class="btn sec" id="v-ab">Abmelden</button></p>`;
+      <p><button class="btn sec" id="v-ab">Abmelden</button></p>
+      <p class="klein">Dieser Browser wird nicht in der Statistik gezählt (auch nach dem Abmelden). Melde dich auf jedem Gerät, mit dem du im Shop testest, einmal hier an.</p>`;
     box.querySelectorAll("[data-bew]").forEach((k) => k.addEventListener("click", async () => {
       if (!confirm("Diese Bewertung endgültig löschen?")) return;
       k.disabled = true;

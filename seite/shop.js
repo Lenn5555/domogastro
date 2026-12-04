@@ -24,6 +24,8 @@
   // Beim Öffnen des Warenkorbs und beim Kassenbeginn geht der Korbinhalt (Artikelnummer, Menge) mit, ohne Kennung
   function zaehlen(e, q, mitKorb) {
     if (!DG.api || navigator.webdriver || /^\/verwaltung/.test(location.pathname)) return;
+    // Browser, in dem jemand in /verwaltung/ angemeldet war, zählt nicht mit (Lenn 2026-12-04: eigene Testkörbe verfälschten die Statistik)
+    try { if (localStorage.getItem("dg-intern") === "1") return; } catch (x) {}
     var daten = { e: e, q: q || "" };
     if (e === "seite") { var pf = location.pathname; if (B && pf.indexOf(B) === 0) pf = pf.slice(B.length) || "/"; daten.p = pf; }
     if (mitKorb) daten.k = korb().map(function (p) { return [p.sku, p.menge]; });
