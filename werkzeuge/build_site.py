@@ -1062,6 +1062,7 @@ def vertrauensleiste():
 
 
 def startseite(nach_kat):
+    st = "*" if any((p.get("versand_zuschlag") or {}).get("AT") for p in PRODUKTE) else ""  # Lenn 2026-12-06: Österreich auf der Startseite nennen
     ausgewaehlt, gesehen = [], set()
     for k in kategorien():
         for p in sorted((p for uk in nach_kat[k].values() for p in uk), key=lambda p: -(ab_preis(p) or 0)):
@@ -1076,7 +1077,7 @@ def startseite(nach_kat):
     inhalt = f"""<div class="hero g"><div class="in">
 <div class="copy"><div class="hand">Gute Gastronomie beginnt mit den richtigen Partnern!</div>
 <h1>Alles für Profis mit <em>Geschmack.</em></h1>
-<p class="lead">Profigeräte für Restaurant, Hotel, Café, Imbiss und die Küche zu Hause. Versandkostenfrei in ganz Deutschland, mit Preisen für Privat und Gewerbe.</p>
+<p class="lead">Profigeräte für Restaurant, Hotel, Café, Imbiss und die Küche zu Hause. Versandkostenfrei in Deutschland und Österreich{st}, mit Preisen für Privat und Gewerbe.</p>
 <div class="ctas"><a class="btn pri" href="{u('/' + slug(kategorien()[0]) + '/')}">Jetzt entdecken →</a><a class="btn sec" href="#bereiche">Sortiment ansehen</a></div></div>
 <div class="domo"><div class="domo-figur" data-ruhe="{u('/bilder/domo-ruhe.mp4')}" data-winken="{u('/bilder/domo-winken.mp4')}" data-lauf-start="{u('/bilder/domo-lauf-start.mp4')}" data-lauf="{u('/bilder/domo-lauf.mp4')}" data-lauf-ende="{u('/bilder/domo-lauf-ende.mp4')}"><img src="{u('/bilder/domo-start.webp')}" alt="Domo, das Erdmännchen von Domo Gastro, als Koch" width="552" height="1000" fetchpriority="high"><canvas width="1700" height="1000" aria-hidden="true"></canvas></div></div>
 <script src="{uv('/domo.js')}" defer></script>
@@ -1088,12 +1089,12 @@ def startseite(nach_kat):
 <section class="cats g" id="bereiche"><div class="in"><div class="sh"><h2>Nach Bereich einkaufen</h2></div><div class="cg">{kacheln}</div></div></section>
 <div class="ben g"><div class="in">
 <div><svg viewBox="0 0 34 34" fill="none" stroke="#22C3E6" stroke-width="2" aria-hidden="true"><rect x="6" y="9" width="22" height="18" rx="2"/><path d="M6 14h22M12 9V6h10v3"/></svg><span>Profi-Qualität für Küche und Gastronomie</span></div>
-<div><svg viewBox="0 0 34 34" fill="none" stroke="#22C3E6" stroke-width="2" aria-hidden="true"><path d="M3 10h17v13H3zM20 15h6l5 5v3H20z"/><circle cx="9" cy="25" r="3"/><circle cx="25" cy="25" r="3"/></svg><span>Versandkostenfrei in Deutschland</span></div>
+<div><svg viewBox="0 0 34 34" fill="none" stroke="#22C3E6" stroke-width="2" aria-hidden="true"><path d="M3 10h17v13H3zM20 15h6l5 5v3H20z"/><circle cx="9" cy="25" r="3"/><circle cx="25" cy="25" r="3"/></svg><span>Versandkostenfrei in Deutschland und Österreich{st}</span></div>
 <div><svg viewBox="0 0 34 34" fill="none" stroke="#22C3E6" stroke-width="2" aria-hidden="true"><path d="M5 17h24M17 5v24"/><circle cx="17" cy="17" r="12"/></svg><span>Preise für Privat und Gewerbe</span></div>
 <div><svg viewBox="0 0 34 34" fill="none" stroke="#22C3E6" stroke-width="2" aria-hidden="true"><path d="M6 26c0-6 5-9 11-9s11 3 11 9"/><circle cx="17" cy="10" r="5"/></svg><span>Beratung vom Fachhändler</span></div>
 </div></div>"""
     return seite("Domo Gastro – Zuhause in der Gastronomie", inhalt, "/",
-                 "Profigeräte für Gastronomie und Zuhause: Abzugshauben, Pizzaöfen, Fritteusen, Wärmetechnik und mehr. Preise für Privat und Gewerbe, versandkostenfrei in Deutschland.")
+                 "Profigeräte für Gastronomie und Zuhause: Abzugshauben, Pizzaöfen, Fritteusen, Wärmetechnik und mehr. Preise für Privat und Gewerbe, versandkostenfrei in Deutschland, Lieferung auch nach Österreich.")
 
 
 def kategorieseite(k, uk):
