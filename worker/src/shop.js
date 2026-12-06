@@ -51,14 +51,14 @@ export function rechnen(positionen, prozent = 0, land = "DE", ustidGueltig = fal
 function kundendaten(k, modus) {
   const d = {
     name: text(k?.name, 120), firma: text(k?.firma, 120), ustid: text(k?.ustid, 30), strasse: text(k?.strasse, 120),
-    plz: text(k?.plz, 10), ort: text(k?.ort, 80), telefon: text(k?.telefon, 40), hinweis: text(k?.hinweis, 1000),
+    plz: text(k?.plz, 12), ort: text(k?.ort, 80), telefon: text(k?.telefon, 40), hinweis: text(k?.hinweis, 1000),
   };
   if (!d.name || !d.strasse || !d.plz || !d.ort) throw new Fehler("Bitte Name und vollständige Rechnungsadresse angeben.");
   if (modus === "gewerbe" && !d.firma) throw new Fehler("Bitte den Firmennamen angeben oder oben auf „Privat“ wechseln.");
   // Eigene Lieferadresse nur, wenn der Kunde „gleich wie Rechnungsadresse“ abgewählt hat
   const l = k?.liefer;
   if (l && typeof l === "object") {
-    d.liefer = { firma: text(l.firma, 120), name: text(l.name, 120), strasse: text(l.strasse, 120), plz: text(l.plz, 10), ort: text(l.ort, 80) };
+    d.liefer = { firma: text(l.firma, 120), name: text(l.name, 120), strasse: text(l.strasse, 120), plz: text(l.plz, 12), ort: text(l.ort, 80) };
     if (!d.liefer.name || !d.liefer.strasse || !d.liefer.ort) throw new Fehler("Bitte Name und vollständige Lieferadresse angeben.");
   }
   // § 7 Abs. 3 UWG (Lenn 2026-11-24): Hinweis auf Werbung zu ähnlichen Produkten wurde an der Kasse gezeigt; Häkchen = sofortiger Widerspruch
@@ -67,7 +67,7 @@ function kundendaten(k, modus) {
   d.land = landVon(LAENDER, String(k?.land || "DE")) ? String(k?.land || "DE") : "";
   if (!d.land) throw new Fehler("In dieses Land liefern wir leider nicht. Schreiben Sie uns gern an sales@ts-systec.de.");
   const plz = d.liefer ? d.liefer.plz : d.plz;
-  if (d.land === "DE" ? !/^\d{5}$/.test(plz) : !/^[A-Za-z0-9][A-Za-z0-9 -]{2,9}$/.test(plz))
+  if (d.land === "DE" ? !/^\d{5}$/.test(plz) : !/^[A-Za-z0-9][A-Za-z0-9 .-]{0,11}$/.test(plz))
     throw new Fehler(d.land === "DE" ? "Bitte eine gültige deutsche Postleitzahl für die Lieferadresse angeben." : "Bitte eine gültige Postleitzahl für die Lieferadresse angeben.");
   return d;
 }

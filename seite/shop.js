@@ -796,7 +796,7 @@
       var landWahl = form.elements.land;
       landWahl.innerHTML = VERSAND.laender.map(function (l) { return '<option value="' + l.c + '"' + (l.c === landCode ? " selected" : "") + ">" + esc(l.n) + "</option>"; }).join("");
       var gl = form.elements.gleich;
-      function plzMuster() { return landCode === "DE" ? "[0-9]{5}" : "[A-Za-z0-9][A-Za-z0-9 \\-]{2,9}"; }
+      function plzMuster() { return landCode === "DE" ? "[0-9]{5}" : "[A-Za-z0-9][A-Za-z0-9 .\\-]{0,11}"; }
       function lieferUmschalten() {
         var eigen = !gl.checked;
         $("#liefer").hidden = !eigen;
