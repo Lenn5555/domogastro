@@ -1189,7 +1189,9 @@
     "tiefe": 650
    },
    "gewicht_kg": 64.0,
-   "bilder": [],
+   "bilder": [
+    "https://domogastro.de/bilder/casselin/CPACCD40E.webp"
+   ],
    "preis_netto": 2099.0,
    "bestand": null,
    "lieferzeit_tage": [
@@ -3356,7 +3358,9 @@
     "tiefe": 320
    },
    "gewicht_kg": 26.0,
-   "bilder": [],
+   "bilder": [
+    "https://domogastro.de/bilder/casselin/CTV600B.webp"
+   ],
    "preis_netto": 2199.0,
    "bestand": null,
    "lieferzeit_tage": [
@@ -3399,7 +3403,9 @@
     "tiefe": 320
    },
    "gewicht_kg": 27.35,
-   "bilder": [],
+   "bilder": [
+    "https://domogastro.de/bilder/casselin/CTVGV.webp"
+   ],
    "preis_netto": 2599.0,
    "bestand": null,
    "lieferzeit_tage": [
@@ -5145,7 +5151,9 @@
     "tiefe": 662
    },
    "gewicht_kg": 62.0,
-   "bilder": [],
+   "bilder": [
+    "https://domogastro.de/bilder/casselin/CTC3.webp"
+   ],
    "preis_netto": 2299.0,
    "bestand": null,
    "lieferzeit_tage": [
@@ -7841,7 +7849,9 @@
     "tiefe": 820
    },
    "gewicht_kg": 145.0,
-   "bilder": [],
+   "bilder": [
+    "https://domogastro.de/bilder/casselin/CFPF222.webp"
+   ],
    "preis_netto": 15799.0,
    "bestand": null,
    "lieferzeit_tage": [
@@ -8905,7 +8915,9 @@
     "tiefe": 540
    },
    "gewicht_kg": 32.8,
-   "bilder": [],
+   "bilder": [
+    "https://domogastro.de/bilder/casselin/CGPLD.webp"
+   ],
    "preis_netto": 1679.0,
    "bestand": null,
    "lieferzeit_tage": [
@@ -8995,7 +9007,9 @@
     "tiefe": 660
    },
    "gewicht_kg": 79.2,
-   "bilder": [],
+   "bilder": [
+    "https://domogastro.de/bilder/casselin/CGRCDB.webp"
+   ],
    "preis_netto": 3999.0,
    "bestand": null,
    "lieferzeit_tage": [
@@ -10774,7 +10788,9 @@
     "tiefe": 559
    },
    "gewicht_kg": 23.5,
-   "bilder": [],
+   "bilder": [
+    "https://domogastro.de/bilder/casselin/CPAST480.webp"
+   ],
    "preis_netto": 799.0,
    "bestand": null,
    "lieferzeit_tage": [
@@ -10819,7 +10835,9 @@
     "tiefe": 592
    },
    "gewicht_kg": 29.0,
-   "bilder": [],
+   "bilder": [
+    "https://domogastro.de/bilder/casselin/CPAST520.webp"
+   ],
    "preis_netto": 899.0,
    "bestand": null,
    "lieferzeit_tage": [
@@ -10908,7 +10926,9 @@
     "tiefe": 540
    },
    "gewicht_kg": 23.7,
-   "bilder": [],
+   "bilder": [
+    "https://domogastro.de/bilder/casselin/CPASF30B.webp"
+   ],
    "preis_netto": 539.0,
    "bestand": null,
    "lieferzeit_tage": [
@@ -11077,7 +11097,9 @@
     "tiefe": 540
    },
    "gewicht_kg": 40.6,
-   "bilder": [],
+   "bilder": [
+    "https://domogastro.de/bilder/casselin/CPASC60C.webp"
+   ],
    "preis_netto": 1099.0,
    "bestand": null,
    "lieferzeit_tage": [
@@ -11119,7 +11141,9 @@
     "tiefe": 540
    },
    "gewicht_kg": 69.0,
-   "bilder": [],
+   "bilder": [
+    "https://domogastro.de/bilder/casselin/CPASC90C.webp"
+   ],
    "preis_netto": 1799.0,
    "bestand": null,
    "lieferzeit_tage": [
@@ -11247,7 +11271,9 @@
     "tiefe": 540
    },
    "gewicht_kg": 23.7,
-   "bilder": [],
+   "bilder": [
+    "https://domogastro.de/bilder/casselin/CPASC30GB.webp"
+   ],
    "preis_netto": 889.0,
    "bestand": null,
    "lieferzeit_tage": [
@@ -11289,7 +11315,9 @@
     "tiefe": 540
    },
    "gewicht_kg": 40.6,
-   "bilder": [],
+   "bilder": [
+    "https://domogastro.de/bilder/casselin/CPASC60GB.webp"
+   ],
    "preis_netto": 1499.0,
    "bestand": null,
    "lieferzeit_tage": [
@@ -11375,7 +11403,9 @@
     "tiefe": 600
    },
    "gewicht_kg": 76.7,
-   "bilder": [],
+   "bilder": [
+    "https://domogastro.de/bilder/casselin/CPASC90GB.webp"
+   ],
    "preis_netto": 2299.0,
    "bestand": null,
    "lieferzeit_tage": [
@@ -11453,7 +11483,9 @@
     "tiefe": 700
    },
    "gewicht_kg": 61.3,
-   "bilder": [],
+   "bilder": [
+    "https://domogastro.de/bilder/casselin/CFOG6.webp"
+   ],
    "preis_netto": 2549.0,
    "bestand": null,
    "lieferzeit_tage": [
@@ -16486,7 +16518,9 @@
     "tiefe": 325
    },
    "gewicht_kg": 6.0,
-   "bilder": [],
+   "bilder": [
+    "https://domogastro.de/bilder/casselin/CEMIC11.webp"
+   ],
    "preis_netto": 319.0,
    "bestand": null,
    "lieferzeit_tage": [
@@ -16528,7 +16562,9 @@
     "tiefe": 325
    },
    "gewicht_kg": 11.0,
-   "bilder": [],
+   "bilder": [
+    "https://domogastro.de/bilder/casselin/CEMIC21.webp"
+   ],
    "preis_netto": 499.0,
    "bestand": null,
    "lieferzeit_tage": [
@@ -16570,7 +16606,9 @@
     "tiefe": 325
    },
    "gewicht_kg": 16.0,
-   "bilder": [],
+   "bilder": [
+    "https://domogastro.de/bilder/casselin/CEMIC31.webp"
+   ],
    "preis_netto": 679.0,
    "bestand": null,
    "lieferzeit_tage": [
@@ -20782,7 +20820,9 @@
     "tiefe": 609
    },
    "gewicht_kg": 13.0,
-   "bilder": [],
+   "bilder": [
+    "https://domogastro.de/bilder/casselin/C6PTN66.webp"
+   ],
    "preis_netto": 369.0,
    "bestand": null,
    "lieferzeit_tage": [
@@ -21292,7 +21332,9 @@
     "tiefe": 700
    },
    "gewicht_kg": 39.0,
-   "bilder": [],
+   "bilder": [
+    "https://domogastro.de/bilder/casselin/C7FOE4F80.webp"
+   ],
    "preis_netto": 1489.0,
    "bestand": null,
    "lieferzeit_tage": [
@@ -25311,7 +25353,9 @@
     "tiefe": 700
    },
    "gewicht_kg": 22.0,
-   "bilder": [],
+   "bilder": [
+    "https://domogastro.de/bilder/casselin/C7FE1340.webp"
+   ],
    "preis_netto": 2259.0,
    "bestand": null,
    "lieferzeit_tage": [
@@ -26251,7 +26295,9 @@
     "tiefe": 700
    },
    "gewicht_kg": 26.0,
-   "bilder": [],
+   "bilder": [
+    "https://domogastro.de/bilder/casselin/C7BM1200V40S.webp"
+   ],
    "preis_netto": 1489.0,
    "bestand": null,
    "lieferzeit_tage": [
@@ -26332,7 +26378,9 @@
     "tiefe": 700
    },
    "gewicht_kg": 19.0,
-   "bilder": [],
+   "bilder": [
+    "https://domogastro.de/bilder/casselin/C7PTN1T40.webp"
+   ],
    "preis_netto": 859.0,
    "bestand": null,
    "lieferzeit_tage": [
@@ -28912,7 +28960,9 @@
     "tiefe": 250
    },
    "gewicht_kg": 4.7,
-   "bilder": [],
+   "bilder": [
+    "https://domogastro.de/bilder/casselin/CSBG616.webp"
+   ],
    "preis_netto": 199.0,
    "bestand": null,
    "lieferzeit_tage": [
@@ -29761,7 +29811,9 @@
     "tiefe": 355
    },
    "gewicht_kg": null,
-   "bilder": [],
+   "bilder": [
+    "https://domogastro.de/bilder/casselin/CEMI1B.webp"
+   ],
    "preis_netto": 229.0,
    "bestand": null,
    "lieferzeit_tage": [
@@ -29796,7 +29848,9 @@
     "tiefe": 355
    },
    "gewicht_kg": null,
-   "bilder": [],
+   "bilder": [
+    "https://domogastro.de/bilder/casselin/CEMI2B.webp"
+   ],
    "preis_netto": 259.0,
    "bestand": null,
    "lieferzeit_tage": [
@@ -29831,7 +29885,9 @@
     "tiefe": 355
    },
    "gewicht_kg": null,
-   "bilder": [],
+   "bilder": [
+    "https://domogastro.de/bilder/casselin/CEMI3B.webp"
+   ],
    "preis_netto": 279.0,
    "bestand": null,
    "lieferzeit_tage": [
@@ -29866,7 +29922,9 @@
     "tiefe": 355
    },
    "gewicht_kg": null,
-   "bilder": [],
+   "bilder": [
+    "https://domogastro.de/bilder/casselin/CEMI4B.webp"
+   ],
    "preis_netto": 309.0,
    "bestand": null,
    "lieferzeit_tage": [
@@ -29901,7 +29959,9 @@
     "tiefe": 355
    },
    "gewicht_kg": null,
-   "bilder": [],
+   "bilder": [
+    "https://domogastro.de/bilder/casselin/CEMI5B.webp"
+   ],
    "preis_netto": 339.0,
    "bestand": null,
    "lieferzeit_tage": [
@@ -29936,7 +29996,9 @@
     "tiefe": 355
    },
    "gewicht_kg": null,
-   "bilder": [],
+   "bilder": [
+    "https://domogastro.de/bilder/casselin/CEMI6B.webp"
+   ],
    "preis_netto": 379.0,
    "bestand": null,
    "lieferzeit_tage": [
@@ -29971,7 +30033,9 @@
     "tiefe": 355
    },
    "gewicht_kg": null,
-   "bilder": [],
+   "bilder": [
+    "https://domogastro.de/bilder/casselin/CEMI7B.webp"
+   ],
    "preis_netto": 419.0,
    "bestand": null,
    "lieferzeit_tage": [
@@ -30043,7 +30107,9 @@
     "tiefe": 400
    },
    "gewicht_kg": 15.0,
-   "bilder": [],
+   "bilder": [
+    "https://domogastro.de/bilder/casselin/CAM60.webp"
+   ],
    "preis_netto": 229.0,
    "bestand": null,
    "lieferzeit_tage": [
@@ -30078,7 +30144,9 @@
     "tiefe": 400
    },
    "gewicht_kg": 18.0,
-   "bilder": [],
+   "bilder": [
+    "https://domogastro.de/bilder/casselin/CAM80.webp"
+   ],
    "preis_netto": 269.0,
    "bestand": null,
    "lieferzeit_tage": [
@@ -30112,7 +30180,9 @@
     "breite": 400
    },
    "gewicht_kg": 20.9,
-   "bilder": [],
+   "bilder": [
+    "https://domogastro.de/bilder/casselin/CAM100.webp"
+   ],
    "preis_netto": 309.0,
    "bestand": null,
    "lieferzeit_tage": [
@@ -30146,7 +30216,9 @@
     "breite": 400
    },
    "gewicht_kg": 23.8,
-   "bilder": [],
+   "bilder": [
+    "https://domogastro.de/bilder/casselin/CAM120.webp"
+   ],
    "preis_netto": 349.0,
    "bestand": null,
    "lieferzeit_tage": [
@@ -30180,7 +30252,9 @@
     "breite": 400
    },
    "gewicht_kg": 26.6,
-   "bilder": [],
+   "bilder": [
+    "https://domogastro.de/bilder/casselin/CAM140.webp"
+   ],
    "preis_netto": 399.0,
    "bestand": null,
    "lieferzeit_tage": [
@@ -32487,7 +32561,9 @@
     "hoehe": 440
    },
    "gewicht_kg": 5.4,
-   "bilder": [],
+   "bilder": [
+    "https://domogastro.de/bilder/casselin/CPC100.webp"
+   ],
    "preis_netto": 175.0,
    "bestand": null,
    "lieferzeit_tage": [
@@ -32878,7 +32954,9 @@
     "tiefe": 390
    },
    "gewicht_kg": 6.0,
-   "bilder": [],
+   "bilder": [
+    "https://domogastro.de/bilder/casselin/CDC3.webp"
+   ],
    "preis_netto": 349.0,
    "bestand": null,
    "lieferzeit_tage": [
@@ -32999,7 +33077,9 @@
     "tiefe": 388
    },
    "gewicht_kg": 7.4,
-   "bilder": [],
+   "bilder": [
+    "https://domogastro.de/bilder/casselin/CDCL3.webp"
+   ],
    "preis_netto": 429.0,
    "bestand": null,
    "lieferzeit_tage": [
@@ -33038,7 +33118,9 @@
     "tiefe": 388
    },
    "gewicht_kg": 9.6,
-   "bilder": [],
+   "bilder": [
+    "https://domogastro.de/bilder/casselin/CDCL4.webp"
+   ],
    "preis_netto": 509.0,
    "bestand": null,
    "lieferzeit_tage": [
@@ -33079,7 +33161,9 @@
     "hoehe": 735
    },
    "gewicht_kg": 29.0,
-   "bilder": [],
+   "bilder": [
+    "https://domogastro.de/bilder/casselin/CDCR3.webp"
+   ],
    "preis_netto": 599.0,
    "bestand": null,
    "lieferzeit_tage": [
@@ -33204,7 +33288,9 @@
     "tiefe": 320
    },
    "gewicht_kg": 6.0,
-   "bilder": [],
+   "bilder": [
+    "https://domogastro.de/bilder/casselin/CDLPF4.webp"
+   ],
    "preis_netto": 369.0,
    "bestand": null,
    "lieferzeit_tage": [
@@ -33244,7 +33330,9 @@
     "tiefe": 260
    },
    "gewicht_kg": 7.0,
-   "bilder": [],
+   "bilder": [
+    "https://domogastro.de/bilder/casselin/CDLPC4.webp"
+   ],
    "preis_netto": 409.0,
    "bestand": null,
    "lieferzeit_tage": [
@@ -33493,7 +33581,9 @@
     "tiefe": 265
    },
    "gewicht_kg": 2.05,
-   "bilder": [],
+   "bilder": [
+    "https://domogastro.de/bilder/casselin/CPBRE12.webp"
+   ],
    "preis_netto": 89.0,
    "bestand": null,
    "lieferzeit_tage": [
@@ -33529,7 +33619,9 @@
     "tiefe": 176
    },
    "gewicht_kg": 1.2,
-   "bilder": [],
+   "bilder": [
+    "https://domogastro.de/bilder/casselin/CPBRE13.webp"
+   ],
    "preis_netto": 69.0,
    "bestand": null,
    "lieferzeit_tage": [
@@ -33603,7 +33695,9 @@
     "tiefe": 325
    },
    "gewicht_kg": 4.4,
-   "bilder": [],
+   "bilder": [
+    "https://domogastro.de/bilder/casselin/CPBRE11.webp"
+   ],
    "preis_netto": 129.0,
    "bestand": null,
    "lieferzeit_tage": [
@@ -33679,7 +33773,9 @@
     "tiefe": 321
    },
    "gewicht_kg": 6.0,
-   "bilder": [],
+   "bilder": [
+    "https://domogastro.de/bilder/casselin/CSBREM2.webp"
+   ],
    "preis_netto": 289.0,
    "bestand": null,
    "lieferzeit_tage": [
@@ -33716,7 +33812,9 @@
     "tiefe": 203
    },
    "gewicht_kg": 5.0,
-   "bilder": [],
+   "bilder": [
+    "https://domogastro.de/bilder/casselin/CSBRES1.webp"
+   ],
    "preis_netto": 139.0,
    "bestand": null,
    "lieferzeit_tage": [
@@ -33753,7 +33851,9 @@
     "tiefe": 203
    },
    "gewicht_kg": 6.0,
-   "bilder": [],
+   "bilder": [
+    "https://domogastro.de/bilder/casselin/CSBRES2.webp"
+   ],
    "preis_netto": 219.0,
    "bestand": null,
    "lieferzeit_tage": [
@@ -33907,7 +34007,9 @@
     "tiefe": 298
    },
    "gewicht_kg": 3.25,
-   "bilder": [],
+   "bilder": [
+    "https://domogastro.de/bilder/casselin/CSBRE12.webp"
+   ],
    "preis_netto": 209.0,
    "bestand": null,
    "lieferzeit_tage": [
@@ -33944,7 +34046,9 @@
     "tiefe": 358
    },
    "gewicht_kg": 6.05,
-   "bilder": [],
+   "bilder": [
+    "https://domogastro.de/bilder/casselin/CSBRE11.webp"
+   ],
    "preis_netto": 279.0,
    "bestand": null,
    "lieferzeit_tage": [
@@ -33982,7 +34086,9 @@
     "tiefe": 460
    },
    "gewicht_kg": 17.0,
-   "bilder": [],
+   "bilder": [
+    "https://domogastro.de/bilder/casselin/CVBRE1.webp"
+   ],
    "preis_netto": 349.0,
    "bestand": null,
    "lieferzeit_tage": [
@@ -34144,7 +34250,9 @@
     "tiefe": 505
    },
    "gewicht_kg": 14.5,
-   "bilder": [],
+   "bilder": [
+    "https://domogastro.de/bilder/casselin/CPBCC.webp"
+   ],
    "preis_netto": 739.0,
    "bestand": null,
    "lieferzeit_tage": [
@@ -34339,7 +34447,9 @@
     "tiefe": 450
    },
    "gewicht_kg": 8.4,
-   "bilder": [],
+   "bilder": [
+    "https://domogastro.de/bilder/casselin/CPBN.webp"
+   ],
    "preis_netto": 349.0,
    "bestand": null,
    "lieferzeit_tage": [
@@ -34418,7 +34528,9 @@
     "tiefe": 352
    },
    "gewicht_kg": 5.0,
-   "bilder": [],
+   "bilder": [
+    "https://domogastro.de/bilder/casselin/CPBRE1GN.webp"
+   ],
    "preis_netto": 249.0,
    "bestand": null,
    "lieferzeit_tage": [
@@ -34456,7 +34568,9 @@
     "tiefe": 592
    },
    "gewicht_kg": 7.0,
-   "bilder": [],
+   "bilder": [
+    "https://domogastro.de/bilder/casselin/CPBRE3TN.webp"
+   ],
    "preis_netto": 439.0,
    "bestand": null,
    "lieferzeit_tage": [
@@ -34494,7 +34608,9 @@
     "tiefe": 428
    },
    "gewicht_kg": 6.0,
-   "bilder": [],
+   "bilder": [
+    "https://domogastro.de/bilder/casselin/CPBRE3VN.webp"
+   ],
    "preis_netto": 469.0,
    "bestand": null,
    "lieferzeit_tage": [
@@ -34532,7 +34648,9 @@
     "tiefe": 230
    },
    "gewicht_kg": 2.5,
-   "bilder": [],
+   "bilder": [
+    "https://domogastro.de/bilder/casselin/CPBRE1K.webp"
+   ],
    "preis_netto": 369.0,
    "bestand": null,
    "lieferzeit_tage": [
@@ -34570,7 +34688,9 @@
     "tiefe": 230
    },
    "gewicht_kg": 2.8,
-   "bilder": [],
+   "bilder": [
+    "https://domogastro.de/bilder/casselin/CPBRE2K.webp"
+   ],
    "preis_netto": 389.0,
    "bestand": null,
    "lieferzeit_tage": [
@@ -34608,7 +34728,9 @@
     "tiefe": 395
    },
    "gewicht_kg": 5.5,
-   "bilder": [],
+   "bilder": [
+    "https://domogastro.de/bilder/casselin/CPBRE3K.webp"
+   ],
    "preis_netto": 259.0,
    "bestand": null,
    "lieferzeit_tage": [
@@ -34760,7 +34882,9 @@
     "tiefe": 330
    },
    "gewicht_kg": 2.8,
-   "bilder": [],
+   "bilder": [
+    "https://domogastro.de/bilder/casselin/CPR12L.webp"
+   ],
    "preis_netto": 139.0,
    "bestand": null,
    "lieferzeit_tage": [
@@ -34871,7 +34995,9 @@
     "tiefe": 285
    },
    "gewicht_kg": 4.6,
-   "bilder": [],
+   "bilder": [
+    "https://domogastro.de/bilder/casselin/CPV24CHU.webp"
+   ],
    "preis_netto": 139.0,
    "bestand": null,
    "lieferzeit_tage": [
@@ -34982,7 +35108,9 @@
     "tiefe": 355
    },
    "gewicht_kg": 2.8,
-   "bilder": [],
+   "bilder": [
+    "https://domogastro.de/bilder/casselin/CPB3B.webp"
+   ],
    "preis_netto": 149.0,
    "bestand": null,
    "lieferzeit_tage": [
@@ -35018,7 +35146,9 @@
     "tiefe": 526
    },
    "gewicht_kg": 15.5,
-   "bilder": [],
+   "bilder": [
+    "https://domogastro.de/bilder/casselin/CPS1R.webp"
+   ],
    "preis_netto": 349.0,
    "bestand": null,
    "lieferzeit_tage": [
@@ -35054,7 +35184,9 @@
     "tiefe": 526
    },
    "gewicht_kg": 15.5,
-   "bilder": [],
+   "bilder": [
+    "https://domogastro.de/bilder/casselin/CPS2R.webp"
+   ],
    "preis_netto": 369.0,
    "bestand": null,
    "lieferzeit_tage": [
@@ -35090,7 +35222,9 @@
     "tiefe": 536
    },
    "gewicht_kg": 15.5,
-   "bilder": [],
+   "bilder": [
+    "https://domogastro.de/bilder/casselin/CPS3R.webp"
+   ],
    "preis_netto": 329.0,
    "bestand": null,
    "lieferzeit_tage": [
@@ -35126,7 +35260,9 @@
     "tiefe": 135
    },
    "gewicht_kg": 2.0,
-   "bilder": [],
+   "bilder": [
+    "https://domogastro.de/bilder/casselin/CPR3L.webp"
+   ],
    "preis_netto": 129.0,
    "bestand": null,
    "lieferzeit_tage": [
@@ -35162,7 +35298,9 @@
     "tiefe": 240
    },
    "gewicht_kg": 2.3,
-   "bilder": [],
+   "bilder": [
+    "https://domogastro.de/bilder/casselin/CPR4L.webp"
+   ],
    "preis_netto": 149.0,
    "bestand": null,
    "lieferzeit_tage": [
@@ -35198,7 +35336,9 @@
     "tiefe": 240
    },
    "gewicht_kg": 3.4,
-   "bilder": [],
+   "bilder": [
+    "https://domogastro.de/bilder/casselin/CPR6L.webp"
+   ],
    "preis_netto": 169.0,
    "bestand": null,
    "lieferzeit_tage": [
@@ -35274,7 +35414,9 @@
     "tiefe": 320
    },
    "gewicht_kg": 7.0,
-   "bilder": [],
+   "bilder": [
+    "https://domogastro.de/bilder/casselin/CPFR1F.webp"
+   ],
    "preis_netto": 239.0,
    "bestand": null,
    "lieferzeit_tage": [
@@ -35313,7 +35455,9 @@
     "tiefe": 395
    },
    "gewicht_kg": 10.7,
-   "bilder": [],
+   "bilder": [
+    "https://domogastro.de/bilder/casselin/CPFR2F.webp"
+   ],
    "preis_netto": 319.0,
    "bestand": null,
    "lieferzeit_tage": [
@@ -35352,7 +35496,9 @@
     "tiefe": 470
    },
    "gewicht_kg": 16.0,
-   "bilder": [],
+   "bilder": [
+    "https://domogastro.de/bilder/casselin/CPFR3F.webp"
+   ],
    "preis_netto": 379.0,
    "bestand": null,
    "lieferzeit_tage": [
@@ -37297,7 +37443,9 @@
     "tiefe": 723
    },
    "gewicht_kg": 91.0,
-   "bilder": [],
+   "bilder": [
+    "https://domogastro.de/bilder/casselin/CANV400LB.webp"
+   ],
    "preis_netto": 1819.0,
    "bestand": null,
    "lieferzeit_tage": [
@@ -37489,7 +37637,9 @@
     "hoehe": 900
    },
    "gewicht_kg": 44.0,
-   "bilder": [],
+   "bilder": [
+    "https://domogastro.de/bilder/casselin/CAB1P.webp"
+   ],
    "preis_netto": 819.0,
    "bestand": null,
    "lieferzeit_tage": [
@@ -40814,7 +40964,9 @@
     "tiefe": 647
    },
    "gewicht_kg": 41.0,
-   "bilder": [],
+   "bilder": [
+    "https://domogastro.de/bilder/casselin/CCAV31BZ.webp"
+   ],
    "preis_netto": 1319.0,
    "bestand": null,
    "lieferzeit_tage": [
@@ -40910,7 +41062,9 @@
     "tiefe": 770
    },
    "gewicht_kg": 104.0,
-   "bilder": [],
+   "bilder": [
+    "https://domogastro.de/bilder/casselin/CCAV163BZ.webp"
+   ],
    "preis_netto": 2879.0,
    "bestand": null,
    "lieferzeit_tage": [
@@ -41002,7 +41156,9 @@
     "tiefe": 380
    },
    "gewicht_kg": 28.5,
-   "bilder": [],
+   "bilder": [
+    "https://domogastro.de/bilder/casselin/CVR58LB.webp"
+   ],
    "preis_netto": 499.0,
    "bestand": null,
    "lieferzeit_tage": [
@@ -41044,7 +41200,9 @@
     "tiefe": 380
    },
    "gewicht_kg": 28.5,
-   "bilder": [],
+   "bilder": [
+    "https://domogastro.de/bilder/casselin/CVR58LN.webp"
+   ],
    "preis_netto": 499.0,
    "bestand": null,
    "lieferzeit_tage": [
@@ -42414,7 +42572,9 @@
     "hoehe": 446
    },
    "gewicht_kg": 45.0,
-   "bilder": [],
+   "bilder": [
+    "https://domogastro.de/bilder/casselin/CVG413B.webp"
+   ],
    "preis_netto": 1399.0,
    "bestand": null,
    "lieferzeit_tage": [
@@ -43470,7 +43630,9 @@
    ],
    "masse_mm": {},
    "gewicht_kg": null,
-   "bilder": [],
+   "bilder": [
+    "https://domogastro.de/bilder/casselin/CLV35U.webp"
+   ],
    "preis_netto": 1999.0,
    "bestand": null,
    "lieferzeit_tage": [
@@ -43611,7 +43773,9 @@
     "tiefe": 510
    },
    "gewicht_kg": 40.0,
-   "bilder": [],
+   "bilder": [
+    "https://domogastro.de/bilder/casselin/CLV40PVB.webp"
+   ],
    "preis_netto": 2399.0,
    "bestand": null,
    "lieferzeit_tage": [
@@ -43703,7 +43867,9 @@
    ],
    "masse_mm": {},
    "gewicht_kg": null,
-   "bilder": [],
+   "bilder": [
+    "https://domogastro.de/bilder/casselin/CLV40U.webp"
+   ],
    "preis_netto": 2459.0,
    "bestand": null,
    "lieferzeit_tage": [
@@ -44400,7 +44566,9 @@
     "tiefe": 755
    },
    "gewicht_kg": 124.0,
-   "bilder": [],
+   "bilder": [
+    "https://domogastro.de/bilder/casselin/CLVACB.webp"
+   ],
    "preis_netto": 5799.0,
    "bestand": null,
    "lieferzeit_tage": [
@@ -45295,7 +45463,9 @@
     "tiefe": 250
    },
    "gewicht_kg": 8.6,
-   "bilder": [],
+   "bilder": [
+    "https://domogastro.de/bilder/casselin/CSMJB.webp"
+   ],
    "preis_netto": 599.0,
    "bestand": null,
    "lieferzeit_tage": [
@@ -45339,7 +45509,9 @@
     "tiefe": 250
    },
    "gewicht_kg": 8.6,
-   "bilder": [],
+   "bilder": [
+    "https://domogastro.de/bilder/casselin/CSMJ.webp"
+   ],
    "preis_netto": 659.0,
    "bestand": null,
    "lieferzeit_tage": [
@@ -45423,7 +45595,9 @@
     "tiefe": 459
    },
    "gewicht_kg": 18.5,
-   "bilder": [],
+   "bilder": [
+    "https://domogastro.de/bilder/casselin/CLVAP.webp"
+   ],
    "preis_netto": 799.0,
    "bestand": null,
    "lieferzeit_tage": [
@@ -45549,7 +45723,9 @@
     "tiefe": 160
    },
    "gewicht_kg": 11.0,
-   "bilder": [],
+   "bilder": [
+    "https://domogastro.de/bilder/casselin/CAS20C.webp"
+   ],
    "preis_netto": 479.0,
    "bestand": null,
    "lieferzeit_tage": [

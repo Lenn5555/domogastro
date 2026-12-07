@@ -126,7 +126,8 @@ def main():
     wb = openpyxl.load_workbook(QUELLE, read_only=True)
     zeilen = [r for r in wb["Preise 2026"].iter_rows(min_row=7, values_only=True) if r[0] and isinstance(r[5], (int, float))]
     aus = {x.strip().upper() for x in AUSVERKAUFT.read_text().split() if x.strip()} if AUSVERKAUFT.exists() else set()
-    # Fotolink aus der Liste existiert bei casselin.com nicht (geprüft 2026-11-30): ohne Bild, bis Lenn Fotos liefert
+    # Fotolink aus der Liste existiert bei casselin.com nicht (geprüft 2026-11-30): ohne Bild, bis Lenn Fotos liefert.
+    # Lenn 2026-12-07: Casselin-Bilder (imagehd) für diese Artikel liegen jetzt in seite/bilder/casselin/<Nr>.webp und gehen vor.
     ohne_bild = set((ROOT / "daten/casselin-ohne-bild.txt").read_text().split()) if (ROOT / "daten/casselin-ohne-bild.txt").exists() else set()
     doppelt = {n for n, k in Counter(r[2].strip() for r in zeilen).items() if k > 1}
     produkte, slugs = [], set()
@@ -148,7 +149,8 @@ def main():
             "sku": sku, "gtin": str(ean) if ean else None, "name": name, "kategorie": kat, "unterkategorie": unter,
             "text": f"{name} von Casselin für die Profiküche." + (" " + "; ".join(merkmale[:3]) + "." if merkmale else ""),
             "merkmale": merkmale[:14], "masse_mm": ma, "gewicht_kg": gewicht(besch),
-            "bilder": [foto] if foto and not {roh, sku} & ohne_bild else [], "preis_netto": float(uvp), "bestand": None, "lieferzeit_tage": LIEFERZEIT,
+            "bilder": ([f"https://domogastro.de/bilder/casselin/{roh}.webp"] if (ROOT / f"seite/bilder/casselin/{roh}.webp").exists()
+                       else [foto] if foto and not {roh, sku} & ohne_bild else []), "preis_netto": float(uvp), "bestand": None, "lieferzeit_tage": LIEFERZEIT,
             "spedition": art == "Pallet", "hersteller": "Casselin", "staffel_netto": None, "sicherheit": None, "energie": None,
             "varianten": [], "slug": s, "ausverkauft": bool({roh.upper(), sku.upper()} & aus), "hersteller_nr": roh, "quelle": "casselin",
         })
