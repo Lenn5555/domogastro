@@ -629,7 +629,7 @@
         if (!ppSkript) ppSkript = new Promise(function (ok, nein) {
           var sk = document.createElement("script");
           sk.src = "https://www.paypal.com/sdk/js?client-id=" + encodeURIComponent(info.client_id) +
-            "&currency=EUR&intent=capture&components=buttons" + (info.applepay ? ",applepay" : "") + "&locale=de_DE&enable-funding=card&disable-funding=paylater,sepa";
+            "&currency=EUR&intent=capture&components=buttons" + (info.applepay ? ",applepay" : "") + "&locale=de_DE&enable-funding=card,paylater&disable-funding=sepa";
           sk.onload = function () { ok(window.paypal); };
           sk.onerror = function () { ppSkript = null; nein(new Error("PayPal konnte nicht geladen werden.")); };
           document.head.appendChild(sk);
@@ -726,8 +726,12 @@
         paypalLaden().then(function (pp) {
           if (quelle !== neu) return;
           feld.textContent = "";
-          pp.Buttons({
-            fundingSource: neu === "card" ? pp.FUNDING.CARD : pp.FUNDING.PAYPAL,
+          // PayPal-Auswahl: zusätzlich „Später bezahlen“ (nach 30 Tagen oder Ratenzahlung, Lenn 2026-12-10),
+          // falls PayPal es für diesen Kunden anbietet. Abrechnung wie PayPal: wir bekommen das Geld sofort.
+          var quellen = neu === "card" ? [pp.FUNDING.CARD] : [pp.FUNDING.PAYPAL, pp.FUNDING.PAYLATER];
+          quellen.forEach(function (fq) {
+          var b = pp.Buttons({
+            fundingSource: fq,
             style: { layout: "vertical", label: "pay" },
             onClick: function (_, actions) {
               if (!form.reportValidity() || gewerbeFehlt()) return actions.reject();
@@ -747,7 +751,9 @@
               var st = $(".status", form); st.className = "status meldung fehler";
               st.textContent = (err && err.message && !/^Fehler$/.test(err.message) ? err.message : "Die Zahlung hat nicht geklappt.") + " Sie können auch „Überweisung (Vorkasse)“ wählen.";
             },
-          }).render(feld);
+          });
+          if (b.isEligible()) { var platz = document.createElement("div"); feld.appendChild(platz); b.render(platz); }
+          });
         }).catch(function (err) { feld.textContent = err.message + " Bitte „Überweisung (Vorkasse)“ wählen."; });
       }
       form.addEventListener("change", function (e) { if (e.target.name === "zahlart") zahlungZeigen(); });
