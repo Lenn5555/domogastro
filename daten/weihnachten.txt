@@ -14,3 +14,4 @@
 7860-62500  # Silikonspatel mit Thermometer
 7860-60277  # Knoblauchpresse
 7860-61355  # Avocado-Schäler 5 in 1
+7860-62980  # Zwiebel-Hubschrauber (Lenn 2026-12-11)
