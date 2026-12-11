@@ -65,8 +65,16 @@ const STATUS = {
 };
 export const statusText = (s) => STATUS[s] || s;
 
+// Nur in der Mail an uns: Hersteller, dessen Artikelnummer (ohne unseren Präfix) und Produktlink (Lenn 2026-12-11)
+function intern(env, sku) {
+  const a = KATALOG.artikel[String(sku)];
+  if (!a) return "";
+  const her = a.sr ? "SKYRAINBOW (im Shop als T&S)" : a.h;
+  return `${her ? `\n    Hersteller: ${her}${a.hn ? `, Hersteller-Art.-Nr. ${a.hn}` : ""}` : ""}${a.s ? `\n    ${env.SITE_URL}/produkt/${a.s}/` : ""}`;
+}
+
 function posten(b, env = null) {
-  return b.positionen.map((p) => `  ${p.menge} × ${p.name} (Art.-Nr. ${p.sku})  je ${euro(p.netto)} netto${p.netto_vorher ? ` (statt ${euro(p.netto_vorher)}, ${b.steuer?.aktion?.name || "Aktion"} −${b.steuer?.aktion?.prozent || ""} %)` : ""}${env && KATALOG.artikel[String(p.sku)]?.s ? `\n    ${env.SITE_URL}/produkt/${KATALOG.artikel[String(p.sku)].s}/` : ""}`).join("\n");
+  return b.positionen.map((p) => `  ${p.menge} × ${p.name} (Art.-Nr. ${p.sku})  je ${euro(p.netto)} netto${p.netto_vorher ? ` (statt ${euro(p.netto_vorher)}, ${b.steuer?.aktion?.name || "Aktion"} −${b.steuer?.aktion?.prozent || ""} %)` : ""}${env ? intern(env, p.sku) : ""}`).join("\n");
 }
 // Steuerhinweis je Art (Lenn 2026-11-19, Auslandsversand)
 export function steuerHinweis(st) {

@@ -1363,7 +1363,13 @@ def main():
     # Katalog für den Shop-Server: Preise prüft der Server selbst, nie der Browser
     worker = ROOT / "worker/src"
     kat_von = {x["s"]: x["k"] for x in liste}  # Kategorie je Produkt: Bestandskunden-Werbung nur zu ähnlichen Produkten (§ 7 Abs. 3 UWG)
-    katalog = {"artikel": {sku: {"n": a["n"], "p": a["p"], "s": a["s"], "g": a["g"], "sp": a["sp"], "el": a["el"], **({"zu": a["zu"], "ve": a["ve"]} if a.get("zu") else {}), "k": kat_von.get(a["s"], "")} for sku, a in artikel.items()},
+    # Lenn 2026-12-11: Bestellmail an uns nennt Hersteller + Hersteller-Artikelnummer (ohne unseren Präfix), Skyrainbow-Ware als solche markiert
+    herkunft = {}
+    for p in PRODUKTE:
+        for v in [p] + list(p.get("varianten") or []):
+            hn = (v.get("hersteller_nr") or (p.get("hersteller_nr") if not p.get("varianten") else "") or v["sku"].split("-", 1)[-1])
+            herkunft[v["sku"]] = {"h": p.get("hersteller") or "", "hn": hn, **({"sr": 1} if p.get("quelle") == "skyrainbow" else {})}
+    katalog = {"artikel": {sku: {"n": a["n"], "p": a["p"], "s": a["s"], "g": a["g"], "sp": a["sp"], "el": a["el"], **({"zu": a["zu"], "ve": a["ve"]} if a.get("zu") else {}), "k": kat_von.get(a["s"], ""), **herkunft.get(sku, {})} for sku, a in artikel.items()},
                "produkte": {x["s"]: x["skus"] for x in liste}}
     (worker / "seiten.json").write_text(json.dumps(sorted(set(SEITEN)), ensure_ascii=False, separators=(",", ":")), encoding="utf-8")  # Seitenstatistik
     (worker / "katalog.json").write_text(json.dumps(katalog, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
