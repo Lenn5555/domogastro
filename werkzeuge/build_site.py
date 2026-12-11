@@ -34,6 +34,8 @@ PRODUKTE += json.loads((ROOT / "daten/ts-armaturen.json").read_text(encoding="ut
 PRODUKTE += json.loads((ROOT / "daten/cancan.json").read_text(encoding="utf-8"))["produkte"]
 # Skyrainbow-Artikel mit Lagerbestand (Lenn 2026-12-01, aus werkzeuge/import_skyrainbow.py)
 PRODUKTE += json.loads((ROOT / "daten/skyrainbow.json").read_text(encoding="utf-8"))["produkte"]
+# Einzelne Lagerartikel, die im Metro-Export fehlten (Lenn 2026-12-11)
+PRODUKTE += json.loads((ROOT / "daten/einzelartikel.json").read_text(encoding="utf-8"))["produkte"]
 # Ergänzungen zu einzelnen Artikeln (Preis, Texte, Bilder …), gehen vor den Importdaten (Lenn 2026-12-01)
 _ERG = {k: v for k, v in json.loads((ROOT / "daten/ergaenzungen.json").read_text(encoding="utf-8")).items() if not k.startswith("_")}
 for _p in PRODUKTE:

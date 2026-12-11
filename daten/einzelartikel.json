@@ -1,0 +1,39 @@
+{
+ "_hinweis": "Einzelne Lagerartikel, die im Metro-Export fehlten (Lenn 2026-12-11). Bilder in seite/bilder/einzel/.",
+ "produkte": [
+  {
+   "sku": "7860-67029",
+   "gtin": null,
+   "name": "Teigschaber rechteckig aus Edelstahl, 16,5 x 10,5 cm",
+   "kategorie": "Küchenhelfer",
+   "unterkategorie": "Küchenhelfer & Kleingeräte",
+   "text": "Rechteckiger Mehrzweck-Schaber aus Edelstahl 18/10 zum Kneten, Teilen, Abmessen und Reinigen. Die abgeschrägte Klinge löst auch klebrigen Brot- und Gebäckteig sauber von der Arbeitsfläche, die Maßskala auf der Klinge hilft beim gleichmäßigen Portionieren. Der rechteckige, rutschfeste Griff liegt sicher in der Hand. Für Profiküche, Bäckerei und Zuhause.",
+   "merkmale": [
+    "Edelstahl 18/10",
+    "Abgeschrägte Klinge mit Maßskala",
+    "Rutschfester, ergonomischer Griff",
+    "Spülmaschinengeeignet"
+   ],
+   "masse_mm": {
+    "breite": 165,
+    "tiefe": 105,
+    "hoehe": null
+   },
+   "bilder": [],
+   "preis_netto": 10.92,
+   "bestand": 10,
+   "lieferzeit_tage": [
+    3,
+    4
+   ],
+   "spedition": false,
+   "hersteller": "Lacor",
+   "staffel_netto": null,
+   "sicherheit": null,
+   "energie": null,
+   "varianten": [],
+   "slug": "teigschaber-rechteckig-edelstahl",
+   "quelle": "einzel"
+  }
+ ]
+}
