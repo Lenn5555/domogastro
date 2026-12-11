@@ -87,7 +87,7 @@
       <p class="klein">Verifizierter Kauf: <b>${b.verifiziert ? "ja" : "nein"}</b> · E-Mail: ${b.email ? esc(b.email) : "–"} · E-Mail bestätigt: ${b.herkunft === "konto" ? "über Kundenkonto" : "nein (ohne Konto abgegeben)"}</p>
       <button class="btn sec" data-bew="${b.id}">Löschen</button></div>`).join("")
       : "<p>Noch keine Bewertungen.</p>";
-    const best = d.bestellungen.length ? d.bestellungen.map((b) => `${fertig(b) ? `<details class="v-karte"><summary>` : `<div class="v-karte">`}<b>${esc(b.nr)}</b> · ${esc(b.datum.slice(0, 16).replace("T", " "))} · ${b.modus === "gewerbe" ? "Gewerbe" : "Privat"} · ${esc(b.zahlart)} · <b>${euro(b.brutto)}</b>${fertig(b) ? ` · ${b.status === "storniert" ? "storniert" : "✓ erledigt"}</summary>` : ""}
+    const karte = (b) => `${fertig(b) ? `<details class="v-karte"><summary>` : `<div class="v-karte">`}<b>${esc(b.nr)}</b> · ${esc(b.datum.slice(0, 16).replace("T", " "))} · ${b.modus === "gewerbe" ? "Gewerbe" : "Privat"} · ${esc(b.zahlart)} · <b>${euro(b.brutto)}</b>${fertig(b) ? ` · ${b.status === "storniert" ? "storniert" : "✓ erledigt"}</summary>` : ""}
       <p class="klein">Rechnung: ${esc([b.kunde.firma, b.kunde.name, b.kunde.strasse, `${b.kunde.plz} ${b.kunde.ort}`, b.email, b.kunde.telefon].filter(Boolean).join(" · "))}${b.transaktion ? ` · PayPal ${esc(b.transaktion)}` : ""}</p>
       <p class="klein">Lieferung: ${b.kunde.liefer ? esc([b.kunde.liefer.firma, b.kunde.liefer.name, b.kunde.liefer.strasse, `${b.kunde.liefer.plz} ${b.kunde.liefer.ort}`].filter(Boolean).join(" · ")) : "wie Rechnungsadresse"}</p>
       <p class="klein">${b.positionen.map((p) => `${p.menge} × ${esc(p.name)} (${esc(p.sku)})`).join("<br>")}</p>
@@ -101,8 +101,12 @@
       <form class="v-status" data-nr="${esc(b.nr)}"><select name="status">${Object.entries(STATI).map(([k, t]) => `<option value="${k}"${k === b.status ? " selected" : ""}>${t}</option>`).join("")}</select>
       <input name="sendung" placeholder="Sendungsnummer / Link" value="${esc(b.sendung || "")}">
       <label class="check klein"><input type="checkbox" name="mail" checked> Kunde per E-Mail informieren</label>
-      <button class="btn sec">Speichern</button></form></details>${fertig(b) ? "</details>" : "</div>"}`).join("")
-      : "<p>Noch keine Bestellungen.</p>";
+      <button class="btn sec">Speichern</button></form></details>${fertig(b) ? "</details>" : "</div>"}`;
+    // Lenn 2026-12-11: offene Bestellungen oben, alle erledigten zusammen in einem eingeklappten Block
+    const offeneB = d.bestellungen.filter((b) => !fertig(b)), erledigtB = d.bestellungen.filter(fertig);
+    const best = !d.bestellungen.length ? "<p>Noch keine Bestellungen.</p>"
+      : (offeneB.length ? offeneB.map(karte).join("") : "<p>Keine offenen Bestellungen.</p>")
+      + (erledigtB.length ? `<details class="v-erledigt"><summary><b>Erledigte Bestellungen (${erledigtB.length})</b></summary>${erledigtB.map(karte).join("")}</details>` : "");
     const g = d.gutscheine;
     const gut = g ? `<div class="v-karte"><b>Bewertungs-Gutscheine (5 %, seit 24.11.2026 nicht mehr vergeben)</b>
       <p>Vergeben: <b>${g.vergeben}</b> · eingelöst: <b>${g.eingeloest}</b>${g.vergeben ? ` (${Math.round(g.eingeloest / g.vergeben * 100)} %)` : ""}</p>
@@ -118,7 +122,7 @@
     const nZahlung = d.bestellungen.filter(offen).length, nVersand = d.bestellungen.filter(zuVersenden).length;
     const nWiderruf = d.bestellungen.reduce((n, b) => n + (b.widerrufe || []).filter((w) => w.status !== "erstattet").length, 0);
     const todo = `<div class="v-karte"><b>Zu erledigen</b><p>${nZahlung || nVersand || nWiderruf ? `${nZahlung} Überweisung${nZahlung === 1 ? "" : "en"} abwarten · ${nVersand} Bestellung${nVersand === 1 ? "" : "en"} versenden${nWiderruf ? ` · <b>${nWiderruf} Widerruf${nWiderruf === 1 ? "" : "e"} erstatten</b>` : ""}` : "Alles erledigt."}</p></div>`;
-    box.innerHTML = `${todo}<h2 id="v-bestellungen">Bestellungen (${d.bestellungen.length})</h2>${best}<h2 id="v-statistik">Besucher und Käufe</h2><div id="v-stat" class="v-karte">Lädt …</div><h2>Gutscheine</h2>${mc}${gut}${nlGut}<h2 id="v-partner">Partnerprogramm</h2><div id="v-partner-box" class="v-karte">Lädt …</div><h2 id="v-newsletter">Newsletter</h2><div id="v-nl" class="v-karte">Lädt …</div><h2>Neueste Bewertungen (${d.bewertungen.length})</h2>${bew}
+    box.innerHTML = `${todo}<h2 id="v-bestellungen">Bestellungen (${d.bestellungen.filter((b) => !fertig(b)).length} offen)</h2>${best}<h2 id="v-statistik">Besucher und Käufe</h2><div id="v-stat" class="v-karte">Lädt …</div><h2>Gutscheine</h2>${mc}${gut}${nlGut}<h2 id="v-partner">Partnerprogramm</h2><div id="v-partner-box" class="v-karte">Lädt …</div><h2 id="v-newsletter">Newsletter</h2><div id="v-nl" class="v-karte">Lädt …</div><h2>Neueste Bewertungen (${d.bewertungen.length})</h2>${bew}
       <p><button class="btn sec" id="v-ab">Abmelden</button></p>
       <p class="klein">Dieser Browser wird nicht in der Statistik gezählt (auch nach dem Abmelden). Melde dich auf jedem Gerät, mit dem du im Shop testest, einmal hier an.</p>`;
     box.querySelectorAll("[data-bew]").forEach((k) => k.addEventListener("click", async () => {
