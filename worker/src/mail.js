@@ -186,6 +186,19 @@ Sie erhalten diese einmalige E-Mail, weil Sie beim Bestellen zugestimmt haben. W
 export const verfolgen = (sendung) =>
   /^https?:\/\//.test(sendung) ? sendung : `https://gls-group.com/DE/de/paketverfolgung?match=${encodeURIComponent(sendung)}`;
 
+// Freie Nachricht aus der Verwaltung (Lenn 2026-12-11)
+export function nachrichtMail(k, inhalt) {
+  return `Guten Tag ${k.name},
+
+${inhalt}
+
+Ihre Bestellnummer: ${k.nr}
+Bei Fragen antworten Sie einfach auf diese E-Mail.
+
+Freundliche Grüße
+Ihr Domo-Gastro-Team`;
+}
+
 export function statusmail(env, b) {
   return `Guten Tag ${b.kunde.name},
 

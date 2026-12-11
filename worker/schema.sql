@@ -146,3 +146,6 @@ CREATE TABLE IF NOT EXISTS wertgutschein_einloesungen (nr TEXT PRIMARY KEY, code
 
 -- Aufrufe je Seite (Lenn 2026-12-02): nur Tag, Pfad (eine Seite des Shops) und Anzahl; keine IP, keine Kennung
 CREATE TABLE IF NOT EXISTS seitenaufrufe (tag TEXT NOT NULL, pfad TEXT NOT NULL, n INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (tag, pfad));
+
+-- Freie Nachrichten an Kunden aus der Verwaltung, z. B. Lieferverzögerung (Lenn 2026-12-11)
+CREATE TABLE IF NOT EXISTS nachrichten (id INTEGER PRIMARY KEY AUTOINCREMENT, nr TEXT NOT NULL, datum TEXT NOT NULL, betreff TEXT NOT NULL, text TEXT NOT NULL);

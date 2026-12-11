@@ -61,6 +61,20 @@
     }).join("");
   }
 
+  // Freie Mail an den Kunden im Domo-Gastro-Design, z. B. bei Lieferverzögerung (Lenn 2026-12-11)
+  const vorlage = "leider verzögert sich die Lieferung Ihrer Bestellung. Der Hersteller hat uns einen neuen Liefertermin genannt: voraussichtlich [Datum]. Wir versenden Ihre Bestellung, sobald die Ware bei uns ist, und schicken Ihnen dann die Sendungsnummer.\n\nWir bitten um Entschuldigung für die Verzögerung. Möchten Sie lieber stornieren, antworten Sie einfach auf diese E-Mail.";
+  function nachricht(b) {
+    const alt = (b.nachrichten || []).map((n) => `<p class="klein">✉ ${esc(n.datum.slice(0, 16).replace("T", " "))} · <b>${esc(n.betreff)}</b><br>${esc(n.text).replace(/\n/g, "<br>")}</p>`).join("");
+    return `<details class="klein"><summary>✉ Kunden schreiben${b.nachrichten?.length ? ` (${b.nachrichten.length} gesendet)` : ""}</summary>${alt}
+      <form class="v-nachricht" data-nr="${esc(b.nr)}">
+      <p>An: ${esc(b.email)} · Absender: Domo Gastro, Antworten gehen an sales@</p>
+      <p><input name="betreff" value="Ihre Bestellung ${esc(b.nr)}: neuer Liefertermin" style="width:100%"></p>
+      <p>Guten Tag ${esc(b.kunde.name)},</p>
+      <textarea name="text" rows="7" style="width:100%">${esc(vorlage)}</textarea>
+      <p>… danach automatisch: Bestellnummer, Hinweis „einfach antworten“, Freundliche Grüße, Ihr Domo-Gastro-Team.</p>
+      <button class="btn pri">Mail an Kunden senden</button> <span class="v-nachricht-meldung"></span></form></details>`;
+  }
+
   async function laden() {
     if (!DG.api) { box.innerHTML = `<p class="hinweis">Der Shop-Server ist noch nicht eingerichtet.</p>`; return; }
     if (!schluessel) return anmelden();
@@ -82,6 +96,7 @@
       ${b.kunde.hinweis ? `<p class="klein">Hinweis: ${esc(b.kunde.hinweis)}</p>` : ""}
       ${aufgabe(b)}
       ${widerrufe(b)}
+      ${nachricht(b)}
       <details class="klein"><summary>Status von Hand ändern</summary>
       <form class="v-status" data-nr="${esc(b.nr)}"><select name="status">${Object.entries(STATI).map(([k, t]) => `<option value="${k}"${k === b.status ? " selected" : ""}>${t}</option>`).join("")}</select>
       <input name="sendung" placeholder="Sendungsnummer / Link" value="${esc(b.sendung || "")}">
@@ -110,6 +125,14 @@
       if (!confirm("Diese Bewertung endgültig löschen?")) return;
       k.disabled = true;
       try { await rufen("/verwaltung/bewertung", { id: k.dataset.bew, freigeben: false }); laden(); } catch (err) { alert(err.message); k.disabled = false; }
+    }));
+    box.querySelectorAll(".v-nachricht").forEach((f) => f.addEventListener("submit", async (ev) => {
+      ev.preventDefault();
+      const m = f.querySelector(".v-nachricht-meldung");
+      if (/\[Datum\]/.test(f.text.value)) { m.textContent = "Bitte [Datum] durch den neuen Termin ersetzen."; return; }
+      const k = f.querySelector("button"); k.disabled = true; k.textContent = "Wird gesendet …";
+      try { await rufen("/verwaltung/nachricht", { nr: f.dataset.nr, betreff: f.betreff.value, text: f.text.value }); laden(); }
+      catch (err) { m.textContent = err.message; k.disabled = false; k.textContent = "Mail an Kunden senden"; }
     }));
     box.querySelectorAll(".v-status").forEach((f) => f.addEventListener("submit", async (ev) => {
       ev.preventDefault();

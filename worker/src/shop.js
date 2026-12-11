@@ -2,7 +2,7 @@
 import KATALOG from "./katalog.json" with { type: "json" };
 import { Fehler, text, email, jetzt, runden, zufall, sha256, gleich } from "./hilfe.js";
 import { anlegen as kontoAnlegen, oeffentlich } from "./konto.js";
-import { senden, kundenmail, vertriebsmail, statusmail, bewertungsmail, zahlungsmail, rechtsAnhaenge } from "./mail.js";
+import { senden, nachrichtMail, kundenmail, vertriebsmail, statusmail, bewertungsmail, zahlungsmail, rechtsAnhaenge } from "./mail.js";
 import * as paypal from "./paypal.js";
 import { widerrufeVon } from "./widerruf.js";
 import * as partner from "./partner.js";
@@ -353,7 +353,10 @@ export async function verwaltungListe(env) {
   const w = await env.DB.prepare("SELECT * FROM widerrufe ORDER BY id DESC LIMIT 300").all();
   const wNach = {};
   for (const x of w.results) (wNach[x.nr] ||= []).unshift({ ...x, positionen: JSON.parse(x.positionen) });
-  return { bestellungen: b.results.map((z) => ({ ...oeffentlich(z), email: z.email, kunde: JSON.parse(z.kunde), transaktion: z.transaktion, widerrufe: wNach[z.nr] || [] })), bewertungen: r.results,
+  const n = await env.DB.prepare("SELECT * FROM nachrichten ORDER BY id DESC LIMIT 500").all();
+  const nNach = {};
+  for (const x of n.results) (nNach[x.nr] ||= []).unshift(x);
+  return { bestellungen: b.results.map((z) => ({ ...oeffentlich(z), email: z.email, kunde: JSON.parse(z.kunde), transaktion: z.transaktion, widerrufe: wNach[z.nr] || [], nachrichten: nNach[z.nr] || [] })), bewertungen: r.results,
     gutscheine: await gutscheinStatistik(env, "DG5-"), newsletter_gutscheine: await gutscheinStatistik(env, NL_PRAEFIX), mehrfach_codes: await mehrfachStatistik(env) };
 }
 
@@ -381,6 +384,21 @@ async function mehrfachStatistik(env) {
     aus[code] = { ...MEHRFACH[code], alle: await summe("b.status <> 'storniert'"), bezahlt: await summe("b.status IN ('bezahlt', 'in_bearbeitung', 'versendet', 'zugestellt')") };
   }
   return aus;
+}
+
+// Freie Nachricht an den Kunden im Domo-Gastro-Mail-Design (z. B. Lieferverzögerung), wird bei der Bestellung gespeichert
+export async function verwaltungNachricht(env, d) {
+  const z = await env.DB.prepare("SELECT * FROM bestellungen WHERE nr = ?").bind(text(d.nr, 30)).first();
+  if (!z) throw new Fehler("Bestellung nicht gefunden.", 404);
+  const betreff = text(d.betreff, 150) || `Ihre Bestellung ${z.nr}`;
+  const inhalt = String(d.text ?? "").replace(/[\u0000-\u0008\u000B-\u001F\u007F]/g, "").replace(/\r\n/g, "\n").trim().slice(0, 5000);
+  if (!inhalt) throw new Fehler("Bitte einen Text eingeben.");
+  const kunde = JSON.parse(z.kunde);
+  const mail = nachrichtMail({ ...kunde, nr: z.nr }, inhalt);
+  const ok = await senden(env, z.email, betreff, mail);
+  if (!ok) throw new Fehler("Die Mail konnte nicht verschickt werden. Bitte später noch einmal versuchen.", 502);
+  await env.DB.prepare("INSERT INTO nachrichten (nr, datum, betreff, text) VALUES (?, ?, ?, ?)").bind(z.nr, jetzt(), betreff, inhalt).run();
+  return { ok: true };
 }
 
 export async function verwaltungStatus(env, ctx, d) {

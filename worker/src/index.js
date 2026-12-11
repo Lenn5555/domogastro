@@ -11,7 +11,7 @@
 // Küche:      POST /kueche (Küche mit KI planen: Rückfragen, dann Einkaufsliste mit Artikelnummern)
 // Newsletter:  POST /newsletter/anmelden, /newsletter/bestaetigen, /newsletter/abmelden; POST /newsletter/ein-klick?s=… (Mailprogramm, RFC 8058)
 // Partner:    GET /partner, POST /partner/werden, PUT /partner/auszahlung, POST /partner/auszahlen (mit Konto); Verwaltung: GET/POST /verwaltung/partner
-// Verwaltung: GET /verwaltung, GET /verwaltung/newsletter, POST /verwaltung/status, /verwaltung/bewertung (Schlüssel VERWALTUNG_SCHLUESSEL)
+// Verwaltung: GET /verwaltung, GET /verwaltung/newsletter, POST /verwaltung/status, /verwaltung/nachricht, /verwaltung/bewertung (Schlüssel VERWALTUNG_SCHLUESSEL)
 import { Fehler, json } from "./hilfe.js";
 import * as konto from "./konto.js";
 import * as shop from "./shop.js";
@@ -110,6 +110,7 @@ async function verteilen(request, env, ctx) {
     case "POST /verwaltung/newsletter/senden": await shop.verwaltungPruefen(env, request); return newsletter.versandStarten(env, d);
     case "POST /verwaltung/newsletter/abbrechen": await shop.verwaltungPruefen(env, request); return newsletter.versandAbbrechen(env, d);
     case "POST /verwaltung/status": await shop.verwaltungPruefen(env, request); return shop.verwaltungStatus(env, ctx, d);
+    case "POST /verwaltung/nachricht": await shop.verwaltungPruefen(env, request); return shop.verwaltungNachricht(env, d);
     case "POST /verwaltung/widerruf": await shop.verwaltungPruefen(env, request); return widerruf.verwaltungWiderruf(env, ctx, d);
     case "POST /verwaltung/bewertung": await shop.verwaltungPruefen(env, request); return shop.verwaltungBewertung(env, d);
     default: throw new Fehler("Nicht gefunden.", 404);
