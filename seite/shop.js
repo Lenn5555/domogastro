@@ -4,6 +4,8 @@
    keine Cookies, kein Tracking (nur eigene Tageszähler ohne Kennung, siehe zaehlen). Server (Konto, Bestellung, Bewertungen): window.DG.api; leer = noch nicht freigeschaltet. */
 (function () {
   "use strict";
+  // Befristete Hinweise (z. B. Weihnachtsferien) nach Ablauf ausblenden, auch wenn die Seite nicht neu gebaut wurde
+  try { var heute = new Date().toISOString().slice(0, 10); document.querySelectorAll("[data-bis]").forEach(function (el) { if (heute > el.getAttribute("data-bis")) el.hidden = true; }); } catch (e) {}
   var DG = window.DG || {};
   var MWST = DG.mwst || 0.19;
   var B = DG.basis || "";

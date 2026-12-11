@@ -1005,7 +1005,7 @@ def produktseite(p):
 <div class="bilder"><div class="gross">{f'<img src="{e(bilder[0])}" alt="{e(p["name"])}">' if bilder[0] else ''}</div><div class="daumen">{daumen}</div></div>
 <div class="info"><h1>{e(p['name'])}</h1><p class="marke">{marke_link(p['hersteller'])}</p>
 {wahl}{preis}
-<div class="status-zeile"><span class="lieferzeit">{e(lz)}</span></div>{AUFTRAG_HINWEIS if p.get("auf_auftrag") else ""}
+<div class="status-zeile"><span class="lieferzeit">{e(lz)}</span></div>{ferien_hinweis()}{AUFTRAG_HINWEIS if p.get("auf_auftrag") else ""}
 {kauf}{hinweis}
 <ul class="merkmale">{''.join(f'<li>{e(x)}</li>' for x in p['merkmale'])}</ul>
 <table class="tabelle">{tabelle}</table></div>
@@ -1112,7 +1112,7 @@ def kategorieseite(k, uk):
 
 def warenkorb():
     return f"""<div class="seite g"><div class="in"><h1 class="titel">Warenkorb und Kasse</h1>
-<div class="kasse" style="margin-top:24px"><div><div id="korb-liste"><p class="klein">Lädt …</p></div>
+{ferien_hinweis("meldung")}<div class="kasse" style="margin-top:24px"><div><div id="korb-liste"><p class="klein">Lädt …</p></div>
 <form id="bestellung" hidden style="margin-top:28px">
 <p class="klein" id="gast-hinweis">Sie bestellen als Gast. Ein Konto ist nicht nötig. <a href="{u('/konto/')}">Anmelden</a></p>
 <p class="meldung nur-gewerbe" hidden>Sie bestellen als <b>Gewerbekunde</b>. Preise netto zzgl. MwSt.; es gilt kein Widerrufsrecht.</p>
@@ -1232,10 +1232,22 @@ def ratgeber_hinweis(k):
                    for r in RATGEBER if r["kategorie"] == k)
 
 
+# Lenn 2026-12-11: Hinweis Weihnachtsferien. Bauen blendet ihn nach dem Enddatum aus, shop.js zusätzlich im Browser (data-bis).
+FERIEN_BIS = "2027-01-03"
+FERIEN_TEXT = "Vom 24.12. bis 03.01. kann es aufgrund der Weihnachtsferien zu verzögerten Lieferungen kommen."
+def ferien_hinweis(klasse="klein"):
+    import datetime
+    if datetime.date.today().isoformat() > FERIEN_BIS:
+        return ""
+    return f'<p class="{klasse} ferien-hinweis" data-bis="{FERIEN_BIS}">🎄 {FERIEN_TEXT}</p>'
+
+
 def textseite(titel, datei, pfad, beschreibung=""):
     inhalt = (RECHT / datei).read_text(encoding="utf-8") if (RECHT / datei).exists() else "<p class='platzhalter'>Text fehlt – so nicht veröffentlichen.</p>"
     inhalt = inhalt.replace('href="/', f'href="{BASIS}/')
-    inhalt = inhalt.replace("<!--LAENDER-->", laender_tabelle())  # Links in Rechtstexten auch unter /domogastro/ (Vorschau)
+    inhalt = inhalt.replace("<!--LAENDER-->", laender_tabelle())
+    if datei == "versand.html":
+        inhalt = ferien_hinweis("meldung") + inhalt  # Links in Rechtstexten auch unter /domogastro/ (Vorschau)
     return seite(f"{titel} | Domo Gastro", f'<div class="seite g"><div class="in text"><h1 class="titel">{titel}</h1>{inhalt}</div></div>', pfad, beschreibung)
 
 
