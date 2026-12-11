@@ -950,7 +950,9 @@ def fuesse_hinweis(versteckt=False, id_=""):
 # Kleine Domo-Szenen auf Produktseiten (Lenn 2026-12-11). Schlüssel = Artikelnummer, Wert = Dateiname ohne Endung in
 # seite/bilder/ (.mp4 oben Bild/unten Transparenz wie domo.js, .webp = Standbild). Abspielen: seite/domo-clip.js.
 DOMO_SZENEN = {"7860-69317": ("domo-fondue", "Domo angelt eine Erdbeere ins Schoko-Fondue"),
-               "7860-69617": ("domo-fondue", "Domo angelt eine Erdbeere ins Schoko-Fondue")}
+               "7860-69617": ("domo-fondue", "Domo angelt eine Erdbeere ins Schoko-Fondue"),
+               "7860-69318": ("domo-fondue", "Domo angelt eine Erdbeere in die Schokolade"),
+               "7860-69319": ("domo-fondue", "Domo angelt eine Erdbeere in die Schokolade")}
 
 
 def domo_szene(p):
@@ -960,7 +962,7 @@ def domo_szene(p):
         return ""
     name, alt = treffer
     return (f'<div class="domo-clip" data-video="{u("/bilder/" + name + ".mp4")}" title="Nochmal abspielen">'
-            f'<img src="{u("/bilder/" + name + ".webp")}" alt="{e(alt)}" width="400" height="600" loading="lazy">'
+            f'<img src="{u("/bilder/" + name + ".webp")}" alt="{e(alt)}" width="400" height="650" loading="lazy">'
             f'<canvas hidden aria-hidden="true"></canvas></div><script src="{uv("/domo-clip.js")}" defer></script>')
 
 
