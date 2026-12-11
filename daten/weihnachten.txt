@@ -1,0 +1,15 @@
+# Weihnachts-Shopping-Kampagne (Lenn 2026-12-11, bis 20.12.): bekommen im Feed <g:custom_label_1>weihnachten</g:custom_label_1>.
+# Eine Artikelnummer je Zeile, # = Kommentar. Nach der Aktion Datei leeren oder Zeilen löschen.
+7860-69617  # Schoko-Fondue 80 W
+7860-69317  # Schoko-Fondue 50 W
+7860-69318  # Schokobrunnen 35 W
+7860-69515  # Heißluftfritteuse CrystalFry 7 l
+7860-69508  # Heißluftfritteuse DuploAir 9 l
+7860-69397  # Retro-Wasserkocher mattgrau
+7860-69385  # Kaffeemühle 200 W
+7860-69310  # Eis-Crusher 0,5 l
+7860-69151  # Vakuumiergerät 120 W
+7860-67029  # Teigschaber Edelstahl
+7860-62500  # Silikonspatel mit Thermometer
+7860-60277  # Knoblauchpresse
+7860-61355  # Avocado-Schäler 5 in 1
