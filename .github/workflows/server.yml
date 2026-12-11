@@ -20,6 +20,9 @@ on:
       an:
         description: "nur für testmail: Empfänger (leer = Bestell-Adresse aus wrangler.toml)"
         required: false
+      art:
+        description: "nur für testmail: bestellung (Standard) oder nachricht (Kundennachricht + Bestellmail an uns)"
+        required: false
 permissions: { contents: read }
 jobs:
   server:
@@ -77,6 +80,7 @@ jobs:
         env:
           RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
           TESTMAIL_AN: ${{ inputs.an }}
+          TESTMAIL_ART: ${{ inputs.art }}
         run: |
           if [ -n "$TESTMAIL_AN" ]; then echo "::add-mask::$TESTMAIL_AN"; fi
           node werkzeuge/testmail.mjs
