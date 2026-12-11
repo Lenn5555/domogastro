@@ -7,10 +7,10 @@
    "name": "Teigschaber rechteckig aus Edelstahl, 16,5 x 10,5 cm",
    "kategorie": "Küchenhelfer",
    "unterkategorie": "Küchenhelfer & Kleingeräte",
-   "text": "Rechteckiger Mehrzweck-Schaber aus Edelstahl 18/10 zum Kneten, Teilen, Abmessen und Reinigen. Die abgeschrägte Klinge löst auch klebrigen Brot- und Gebäckteig sauber von der Arbeitsfläche, die Maßskala auf der Klinge hilft beim gleichmäßigen Portionieren. Der rechteckige, rutschfeste Griff liegt sicher in der Hand. Für Profiküche, Bäckerei und Zuhause.",
+   "text": "Rechteckiger Mehrzweck-Schaber aus Edelstahl 18/10 zum Kneten, Teilen, Abmessen und Reinigen. Die abgeschrägte Klinge löst auch klebrigen Brot- und Gebäckteig sauber von der Arbeitsfläche, die Maßskala (Zoll) auf der Klinge hilft beim gleichmäßigen Portionieren. Der rechteckige, rutschfeste Griff liegt sicher in der Hand. Für Profiküche, Bäckerei und Zuhause.",
    "merkmale": [
     "Edelstahl 18/10",
-    "Abgeschrägte Klinge mit Maßskala",
+    "Abgeschrägte Klinge mit Zoll-Skala",
     "Rutschfester, ergonomischer Griff",
     "Spülmaschinengeeignet"
    ],
@@ -19,7 +19,11 @@
     "tiefe": 105,
     "hoehe": null
    },
-   "bilder": [],
+   "bilder": [
+    "https://domogastro.de/bilder/einzel/7860-67029-1.webp",
+    "https://domogastro.de/bilder/einzel/7860-67029-2.webp",
+    "https://domogastro.de/bilder/einzel/7860-67029-3.webp"
+   ],
    "preis_netto": 10.92,
    "bestand": 10,
    "lieferzeit_tage": [
