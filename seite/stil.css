@@ -299,6 +299,8 @@ footer .steuerhinweis{margin-top:24px;font-size:12px;color:var(--mute)}
 /* Verwaltung */
 .v-karte{background:var(--n2);border-radius:14px;padding:16px 18px;margin:0 0 12px}
 .v-karte p{margin:6px 0}
+details.v-karte>summary{cursor:pointer}
+details.v-karte[open]>summary{margin-bottom:6px}
 .v-tabelle{width:100%;border-collapse:collapse;margin:8px 0}.v-tabelle th,.v-tabelle td{text-align:left;padding:4px 8px;border-bottom:1px solid var(--n3);word-break:break-all}
 .v-status{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
 .v-status select,.v-status input[name=sendung]{padding:8px 10px;border-radius:8px;background:var(--n1);color:var(--ink);border:1px solid var(--n3)}

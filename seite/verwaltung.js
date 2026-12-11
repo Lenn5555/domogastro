@@ -36,6 +36,8 @@
   // Kreditkarte/PayPal sind schon bezahlt. „In Bearbeitung“ und „Zugestellt“ braucht es nicht.
   const offen = (b) => ["eingegangen", "zahlung_offen"].includes(b.status);
   const zuVersenden = (b) => ["bezahlt", "in_bearbeitung"].includes(b.status);
+  // Lenn 2026-12-11: erledigte Bestellungen (versendet/zugestellt/storniert, kein offener Widerruf) eingeklappt
+  const fertig = (b) => ["versendet", "zugestellt", "storniert"].includes(b.status) && !(b.widerrufe || []).some((w) => w.status !== "erstattet");
   function aufgabe(b) {
     if (offen(b)) return `<p class="v-aufgabe">⏳ Wartet auf Überweisung von <b>${euro(b.brutto - (b.kunde.guthaben?.betrag || 0))}</b> (Verwendungszweck ${esc(b.nr)})
       <button class="btn pri" data-schritt="bezahlt" data-nr="${esc(b.nr)}">Zahlung ist eingegangen</button></p>`;
@@ -71,7 +73,7 @@
       <p class="klein">Verifizierter Kauf: <b>${b.verifiziert ? "ja" : "nein"}</b> · E-Mail: ${b.email ? esc(b.email) : "–"} · E-Mail bestätigt: ${b.herkunft === "konto" ? "über Kundenkonto" : "nein (ohne Konto abgegeben)"}</p>
       <button class="btn sec" data-bew="${b.id}">Löschen</button></div>`).join("")
       : "<p>Noch keine Bewertungen.</p>";
-    const best = d.bestellungen.length ? d.bestellungen.map((b) => `<div class="v-karte"><b>${esc(b.nr)}</b> · ${esc(b.datum.slice(0, 16).replace("T", " "))} · ${b.modus === "gewerbe" ? "Gewerbe" : "Privat"} · ${esc(b.zahlart)} · <b>${euro(b.brutto)}</b>
+    const best = d.bestellungen.length ? d.bestellungen.map((b) => `${fertig(b) ? `<details class="v-karte"><summary>` : `<div class="v-karte">`}<b>${esc(b.nr)}</b> · ${esc(b.datum.slice(0, 16).replace("T", " "))} · ${b.modus === "gewerbe" ? "Gewerbe" : "Privat"} · ${esc(b.zahlart)} · <b>${euro(b.brutto)}</b>${fertig(b) ? ` · ${b.status === "storniert" ? "storniert" : "✓ erledigt"}</summary>` : ""}
       <p class="klein">Rechnung: ${esc([b.kunde.firma, b.kunde.name, b.kunde.strasse, `${b.kunde.plz} ${b.kunde.ort}`, b.email, b.kunde.telefon].filter(Boolean).join(" · "))}${b.transaktion ? ` · PayPal ${esc(b.transaktion)}` : ""}</p>
       <p class="klein">Lieferung: ${b.kunde.liefer ? esc([b.kunde.liefer.firma, b.kunde.liefer.name, b.kunde.liefer.strasse, `${b.kunde.liefer.plz} ${b.kunde.liefer.ort}`].filter(Boolean).join(" · ")) : "wie Rechnungsadresse"}</p>
       <p class="klein">${b.positionen.map((p) => `${p.menge} × ${esc(p.name)} (${esc(p.sku)})`).join("<br>")}</p>
@@ -84,7 +86,7 @@
       <form class="v-status" data-nr="${esc(b.nr)}"><select name="status">${Object.entries(STATI).map(([k, t]) => `<option value="${k}"${k === b.status ? " selected" : ""}>${t}</option>`).join("")}</select>
       <input name="sendung" placeholder="Sendungsnummer / Link" value="${esc(b.sendung || "")}">
       <label class="check klein"><input type="checkbox" name="mail" checked> Kunde per E-Mail informieren</label>
-      <button class="btn sec">Speichern</button></form></details></div>`).join("")
+      <button class="btn sec">Speichern</button></form></details>${fertig(b) ? "</details>" : "</div>"}`).join("")
       : "<p>Noch keine Bestellungen.</p>";
     const g = d.gutscheine;
     const gut = g ? `<div class="v-karte"><b>Bewertungs-Gutscheine (5 %, seit 24.11.2026 nicht mehr vergeben)</b>
