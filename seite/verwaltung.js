@@ -205,7 +205,7 @@
       <p id="v-seiten"><b>Aufrufe je Seite</b> <span class="klein">(gezählt seit ${s.seitenAb ? new Date(s.seitenAb + "T12:00:00").toLocaleDateString("de-DE") : "heute"})</span></p>
       ${s.bereiche?.length ? `<table class="v-tabelle"><tr><th>Bereich</th><th>7 Tage</th><th>30 Tage</th><th>verschiedene Seiten</th></tr>
         ${s.bereiche.map((b) => `<tr><td>${esc(b.bereich)}</td><td>${b[7]}</td><td>${b[30]}</td><td>${b.seiten}</td></tr>`).join("")}</table>
-        <details open><summary>Einzelne Seiten (meistbesuchte zuerst)</summary>
+        <details><summary>Einzelne Seiten (meistbesuchte zuerst)</summary>
         <p><input type="search" id="v-seiten-filter" placeholder="Filtern, z. B. marke, raumplaner, fritteuse" style="width:100%;max-width:420px"></p>
         <table class="v-tabelle" id="v-seiten-tab"><tr><th>Seite</th><th>Bereich</th><th>7 Tage</th><th>30 Tage</th></tr>
         ${s.seiten.map((x) => `<tr data-such="${esc((x.pfad + " " + x.name + " " + x.bereich).toLowerCase())}"><td><a href="${esc(x.pfad)}" target="_blank" rel="noopener">${esc(x.name || x.pfad)}</a>${x.name ? `<br><span class="klein">${esc(x.pfad)}</span>` : ""}</td><td>${esc(x.bereich)}</td><td>${x[7]}</td><td>${x[30]}</td></tr>`).join("")}</table></details>`

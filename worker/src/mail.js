@@ -1,3 +1,4 @@
+import KATALOG from "./katalog.json" with { type: "json" };
 // E-Mails über Resend (Region EU). Ohne RESEND_API_KEY wird nichts verschickt, nur protokolliert.
 import TEXTE from "./texte.json" with { type: "json" };
 import { euro, runden } from "./hilfe.js";
@@ -64,8 +65,8 @@ const STATUS = {
 };
 export const statusText = (s) => STATUS[s] || s;
 
-function posten(b) {
-  return b.positionen.map((p) => `  ${p.menge} × ${p.name} (Art.-Nr. ${p.sku})  je ${euro(p.netto)} netto${p.netto_vorher ? ` (statt ${euro(p.netto_vorher)}, ${b.steuer?.aktion?.name || "Aktion"} −${b.steuer?.aktion?.prozent || ""} %)` : ""}`).join("\n");
+function posten(b, env = null) {
+  return b.positionen.map((p) => `  ${p.menge} × ${p.name} (Art.-Nr. ${p.sku})  je ${euro(p.netto)} netto${p.netto_vorher ? ` (statt ${euro(p.netto_vorher)}, ${b.steuer?.aktion?.name || "Aktion"} −${b.steuer?.aktion?.prozent || ""} %)` : ""}${env && KATALOG.artikel[String(p.sku)]?.s ? `\n    ${env.SITE_URL}/produkt/${KATALOG.artikel[String(p.sku)].s}/` : ""}`).join("\n");
 }
 // Steuerhinweis je Art (Lenn 2026-11-19, Auslandsversand)
 export function steuerHinweis(st) {
@@ -143,7 +144,7 @@ Rechnung: Hinweis „Steuerfreie innergemeinschaftliche Lieferung“ + beide USt
 export function vertriebsmail(env, b) {
   return `Neue Bestellung ${b.nr} (${b.modus === "privat" ? "PRIVAT" : "GEWERBE"}) – ${b.zahlart}${b.status === "bezahlt" ? `, BEZAHLT (über PayPal, Transaktion ${b.transaktion})` : ", Zahlung offen"}
 
-${posten(b)}
+${posten(b, env)}
 
 ${summen(b)}
 
