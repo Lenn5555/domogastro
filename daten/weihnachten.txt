@@ -3,6 +3,7 @@
 7860-69617  # Schoko-Fondue 80 W
 7860-69317  # Schoko-Fondue 50 W
 7860-69318  # Schokobrunnen 35 W
+7860-69319  # Schokobrunnen 80 W (Lenn 2026-12-11)
 7860-69515  # Heißluftfritteuse CrystalFry 7 l
 7860-69508  # Heißluftfritteuse DuploAir 9 l
 7860-69397  # Retro-Wasserkocher mattgrau
