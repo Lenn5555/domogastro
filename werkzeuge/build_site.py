@@ -947,6 +947,23 @@ def fuesse_hinweis(versteckt=False, id_=""):
             f'<button type="button" class="bf-zu" aria-label="Hinweis ausblenden">×</button></div>')
 
 
+# Kleine Domo-Szenen auf Produktseiten (Lenn 2026-12-11). Schlüssel = Artikelnummer, Wert = Dateiname ohne Endung in
+# seite/bilder/ (.mp4 oben Bild/unten Transparenz wie domo.js, .webp = Standbild). Abspielen: seite/domo-clip.js.
+DOMO_SZENEN = {"7860-69317": ("domo-fondue", "Domo angelt eine Erdbeere ins Schoko-Fondue"),
+               "7860-69617": ("domo-fondue", "Domo angelt eine Erdbeere ins Schoko-Fondue")}
+
+
+def domo_szene(p):
+    skus = [p.get("sku")] + [v.get("sku") for v in p.get("varianten") or []]
+    treffer = next((DOMO_SZENEN[s] for s in skus if s in DOMO_SZENEN), None)
+    if not treffer:
+        return ""
+    name, alt = treffer
+    return (f'<div class="domo-clip" data-video="{u("/bilder/" + name + ".mp4")}" title="Nochmal abspielen">'
+            f'<img src="{u("/bilder/" + name + ".webp")}" alt="{e(alt)}" width="400" height="600" loading="lazy">'
+            f'<canvas hidden aria-hidden="true"></canvas></div><script src="{uv("/domo-clip.js")}" defer></script>')
+
+
 def zubehoer_html(p):
     liste = ZUBEHOER_VON.get(p["slug"], [])
     if not liste:
@@ -1007,7 +1024,7 @@ def produktseite(p):
     inhalt = f"""<div class="seite g"><div class="in">
 <nav class="pfad" aria-label="Pfad"><a href="{u('/')}">Start</a> › <a href="{u('/' + slug(p['kategorie']) + '/')}">{e(p['kategorie'])}</a> › <a href="{u('/' + slug(p['kategorie']) + '/#' + p['unterkategorie'])}">{e(p['unterkategorie'])}</a></nav>
 <article class="produkt" data-slug="{e(p['slug'])}">
-<div class="bilder"><div class="gross">{f'<img src="{e(bilder[0])}" alt="{e(p["name"])}">' if bilder[0] else ''}</div><div class="daumen">{daumen}</div></div>
+<div class="bilder"><div class="gross">{f'<img src="{e(bilder[0])}" alt="{e(p["name"])}">' if bilder[0] else ''}{domo_szene(p)}</div><div class="daumen">{daumen}</div></div>
 <div class="info"><h1>{e(p['name'])}</h1><p class="marke">{marke_link(p['hersteller'])}</p>
 {wahl}{preis}
 <div class="status-zeile"><span class="lieferzeit">{e(lz)}</span></div>{ferien_hinweis()}{AUFTRAG_HINWEIS if p.get("auf_auftrag") else ""}
