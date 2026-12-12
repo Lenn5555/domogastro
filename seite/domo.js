@@ -90,6 +90,10 @@
   }
 
   var d = figur.dataset;
+  // Weihnachten (Lenn 2026-12-12): Clips mit roter Mütze, solange <html> die Klasse "weihnacht" trägt
+  if (document.documentElement.classList.contains("weihnacht") && d.ruheWeihnacht) {
+    d = { ruhe: d.ruheWeihnacht, winken: d.winkenWeihnacht, laufStart: d.laufStartWeihnacht, lauf: d.laufWeihnacht, laufEnde: d.laufEndeWeihnacht };
+  }
   if (gl && !ruhig && d.ruhe) {
     C.ruhe = clip(d.ruhe, true, STEH); aktiv = C.ruhe;
     C.ruhe.v.addEventListener("playing", function () { if (zeichnen()) figur.classList.add("laeuft"); });

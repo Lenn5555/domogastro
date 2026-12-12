@@ -563,3 +563,12 @@ details.v-karte[open]>summary{margin-bottom:6px}
 /* Domo steht unten rechts in der Ecke des großen Produktbilds */
 .bilder .gross .domo-clip{position:absolute;right:0;bottom:3%;width:24%;aspect-ratio:400/650;cursor:pointer;z-index:1}
 .bilder .gross .domo-clip img,.bilder .gross .domo-clip canvas{position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:normal;object-fit:contain}
+
+/* Weihnachten auf der Startseite (Lenn 2026-12-12), nur mit Klasse "weihnacht" an <html> (1.12.–6.1.) */
+.wb-baum{display:none}
+.weihnacht .hero .wb-schnee{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.weihnacht .hero>.in{z-index:1}
+.weihnacht .wb-baum{display:block;position:absolute;right:78%;bottom:-4px;height:min(430px,45vw);width:auto;z-index:0;pointer-events:none;filter:drop-shadow(0 14px 20px #0007)}
+.weihnacht .domo-figur{z-index:1}
+@media (max-width:900px){.weihnacht .wb-baum{height:260px;right:70%}}
+@media (max-width:640px){.weihnacht .wb-baum{height:210px;right:auto;left:42%;bottom:0}}

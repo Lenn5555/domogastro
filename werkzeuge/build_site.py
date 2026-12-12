@@ -1085,6 +1085,50 @@ def vertrauensleiste():
     return f'<section class="vertrauen g" aria-label="Darauf können Sie sich verlassen"><div class="in"><ul>{html}</ul>{fuss}</div></section>'
 
 
+# --- Weihnachten auf der Startseite (Lenn 2026-12-12) ---
+# Jedes Jahr vom 1.12. bis einschließlich 6.1.: Domo mit roter Mütze, Weihnachtsbaum, Schneefall.
+# Das Datum prüft der Browser selbst (Skript unten), damit die Deko am 7.1. auch ohne neuen Bau verschwindet.
+# Der Bau nimmt die Deko nur auf, wenn er in der Zeit oder bis zu 14 Tage davor läuft.
+WEIHNACHT_VON, WEIHNACHT_BIS = (12, 1), (1, 6)
+
+
+def weihnacht_im_bau():
+    from datetime import timedelta
+    heute = date.today()
+    def drin(t): return (t.month, t.day) >= WEIHNACHT_VON or (t.month, t.day) <= WEIHNACHT_BIS
+    return drin(heute) or drin(heute + timedelta(days=14))
+
+
+def weihnacht_schalter():
+    if not weihnacht_im_bau(): return ""
+    (vm, vt), (bm, bt) = WEIHNACHT_VON, WEIHNACHT_BIS
+    return ('<script>!function(){var d=new Date(),m=d.getMonth()+1,t=d.getDate();'
+            f'if((m>{vm}||m=={vm}&&t>={vt})||(m<{bm}||m=={bm}&&t<={bt}))document.documentElement.classList.add("weihnacht")}}()</script>')
+
+
+def weihnacht_baum():
+    if not weihnacht_im_bau(): return ""
+    return f'<img class="wb-baum" src="{uv("/bilder/weihnachtsbaum.svg")}" alt="" width="360" height="520" aria-hidden="true">'
+
+
+def weihnacht_clips():
+    if not weihnacht_im_bau(): return ""
+    return "".join(f' data-{k}-weihnacht="{u("/bilder/domo-" + k + "-weihnacht.mp4")}"' for k in ("ruhe", "winken", "lauf-start", "lauf", "lauf-ende"))
+
+
+def domo_startbild():
+    alt = "Domo, das Erdmännchen von Domo Gastro, als Koch"
+    if not weihnacht_im_bau():
+        return f'<img src="{u("/bilder/domo-start.webp")}" alt="{alt}" width="552" height="1000" fetchpriority="high">'
+    # Bild passend zum Datum wählen, bevor der Browser es lädt
+    return (f'<script>document.write(\'<img src="\'+(document.documentElement.classList.contains("weihnacht")?"{u("/bilder/domo-start-weihnacht.webp")}":"{u("/bilder/domo-start.webp")}")+\'" alt="{alt}" width="552" height="1000" fetchpriority="high">\')</script>'
+            f'<noscript><img src="{u("/bilder/domo-start.webp")}" alt="{alt}" width="552" height="1000"></noscript>')
+
+
+def weihnacht_skript():
+    return f'<script src="{uv("/weihnacht.js")}" defer></script>' if weihnacht_im_bau() else ""
+
+
 def startseite(nach_kat):
     st = "*" if any((p.get("versand_zuschlag") or {}).get("AT") for p in PRODUKTE) else ""  # Lenn 2026-12-06: Österreich auf der Startseite nennen
     ausgewaehlt, gesehen = [], set()
@@ -1103,8 +1147,8 @@ def startseite(nach_kat):
 <h1>Alles für Profis mit <em>Geschmack.</em></h1>
 <p class="lead">Profigeräte für Restaurant, Hotel, Café, Imbiss und die Küche zu Hause. Versandkostenfrei in Deutschland und Österreich{st}, mit Preisen für Privat und Gewerbe.</p>
 <div class="ctas"><a class="btn pri" href="{u('/' + slug(kategorien()[0]) + '/')}">Jetzt entdecken →</a><a class="btn sec" href="#bereiche">Sortiment ansehen</a></div></div>
-<div class="domo"><div class="domo-figur" data-ruhe="{u('/bilder/domo-ruhe.mp4')}" data-winken="{u('/bilder/domo-winken.mp4')}" data-lauf-start="{u('/bilder/domo-lauf-start.mp4')}" data-lauf="{u('/bilder/domo-lauf.mp4')}" data-lauf-ende="{u('/bilder/domo-lauf-ende.mp4')}"><img src="{u('/bilder/domo-start.webp')}" alt="Domo, das Erdmännchen von Domo Gastro, als Koch" width="552" height="1000" fetchpriority="high"><canvas width="1700" height="1000" aria-hidden="true"></canvas></div></div>
-<script src="{uv('/domo.js')}" defer></script>
+{weihnacht_schalter()}<div class="domo">{weihnacht_baum()}<div class="domo-figur" data-ruhe="{u('/bilder/domo-ruhe.mp4')}" data-winken="{u('/bilder/domo-winken.mp4')}" data-lauf-start="{u('/bilder/domo-lauf-start.mp4')}" data-lauf="{u('/bilder/domo-lauf.mp4')}" data-lauf-ende="{u('/bilder/domo-lauf-ende.mp4')}"{weihnacht_clips()}>{domo_startbild()}<canvas width="1700" height="1000" aria-hidden="true"></canvas></div></div>
+<script src="{uv('/domo.js')}" defer></script>{weihnacht_skript()}
 </div></div>
 {vertrauensleiste()}
 <div class="leiste g"><div class="in"><span>Für Restaurants</span><span>Für Hotels</span><span>Für Cafés</span><span>Für Imbisse</span><span>Für Catering</span><span>Für Zuhause</span></div></div>
