@@ -1,0 +1,32 @@
+# Skyrainbow-Lagerabgleich (Lenn 2026-12-15): täglich gegen 16 Uhr deutscher Zeit die Bestandsliste von Skyrainbow holen.
+# Ändert sich etwas, wird daten/skyrainbow-lager.json gespeichert und Website + Shop-Server neu veröffentlicht
+# (Bestand auf der Produktseite, Bestand 0 = ausverkauft, nicht bestellbar, nicht im Shopping-Feed).
+# Cron läuft in UTC: 15:00 UTC = 16 Uhr Winterzeit / 17 Uhr Sommerzeit. Von Hand: Actions → „Skyrainbow-Lager“ → Run workflow.
+name: Skyrainbow-Lager
+on:
+  schedule:
+    - cron: "0 15 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+concurrency: { group: lager, cancel-in-progress: false }
+jobs:
+  abgleich:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: python3 werkzeuge/skyrainbow_lager.py
+      - name: Speichern und veröffentlichen, falls sich etwas geändert hat
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          if git diff --quiet daten/skyrainbow-lager.json; then echo "Keine Änderung"; exit 0; fi
+          git config user.name "Lagerabgleich"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add daten/skyrainbow-lager.json
+          git commit -m "Skyrainbow-Lagerbestand $(date -u +%F)"
+          git push
+          gh workflow run seite.yml --ref main -f vorschau=nein
+          gh workflow run server.yml --ref main -f aktion=veroeffentlichen

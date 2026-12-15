@@ -73,6 +73,17 @@ _AUS = {z.split("#")[0].strip() for z in (ROOT / "daten/ausverkauft.txt").read_t
 for _p in PRODUKTE:
     if _p["sku"] in _AUS:
         _p["ausverkauft"] = True
+# Skyrainbow-Lagerbestand (Lenn 2026-12-15): täglich gegen 16 Uhr aus der Lieferantenliste (werkzeuge/skyrainbow_lager.py,
+# Workflow lager.yml). Bestand wird auf der Produktseite angezeigt; 0 oder nicht mehr gelistet = ausverkauft (nicht bestellbar,
+# nicht im Shopping-Feed). Kommt wieder Ware, wird der Artikel beim nächsten Abgleich automatisch wieder bestellbar.
+_SKY = ROOT / "daten/skyrainbow-lager.json"
+SKY_LAGER = json.loads(_SKY.read_text(encoding="utf-8"))["bestand"] if _SKY.exists() else {}
+for _p in PRODUKTE:
+    if _p.get("quelle") == "skyrainbow" and _p["sku"] in SKY_LAGER:
+        _p["bestand"] = SKY_LAGER[_p["sku"]]
+        _p["lager_zeigen"] = True
+        if _p["bestand"] <= 0:
+            _p["ausverkauft"] = True
 
 # Kategorien nachschärfen (Lenn 2026-11-30: „ob die Produkte in allen Kategorien Sinn machen“). Gilt für alle Quellen,
 # übersteht also neue Importe. Reihenfolge zählt: erste passende Regel gewinnt. (nur_in = nur wenn bisher in dieser Kategorie)
@@ -966,6 +977,14 @@ def domo_szene(p):
             f'<canvas hidden aria-hidden="true"></canvas></div><script src="{uv("/domo-clip.js")}" defer></script>')
 
 
+def lager_html(p):
+    """Lagerbestand bei Skyrainbow-Artikeln (Lenn 2026-12-15: „du schreibst allgemein immer den Lagerbestand dahin“)."""
+    if not p.get("lager_zeigen"):
+        return ""
+    n = p.get("bestand") or 0
+    return f'<span class="lager{" leer" if n <= 0 else ""}">{"Derzeit nicht auf Lager" if n <= 0 else f"{n} Stück auf Lager"}</span>'
+
+
 def zubehoer_html(p):
     liste = ZUBEHOER_VON.get(p["slug"], [])
     if not liste:
@@ -1029,7 +1048,7 @@ def produktseite(p):
 <div class="bilder"><div class="gross">{f'<img src="{e(bilder[0])}" alt="{e(p["name"])}">' if bilder[0] else ''}{domo_szene(p)}</div><div class="daumen">{daumen}</div></div>
 <div class="info"><h1>{e(p['name'])}</h1><p class="marke">{marke_link(p['hersteller'])}</p>
 {wahl}{preis}
-<div class="status-zeile"><span class="lieferzeit">{e(lz)}</span></div>{ferien_hinweis()}{AUFTRAG_HINWEIS if p.get("auf_auftrag") else ""}
+<div class="status-zeile"><span class="lieferzeit">{e(lz)}</span>{lager_html(p)}</div>{ferien_hinweis()}{AUFTRAG_HINWEIS if p.get("auf_auftrag") else ""}
 {kauf}{hinweis}
 <ul class="merkmale">{''.join(f'<li>{e(x)}</li>' for x in p['merkmale'])}</ul>
 <table class="tabelle">{tabelle}</table></div>

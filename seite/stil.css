@@ -563,3 +563,4 @@ details.v-karte[open]>summary{margin-bottom:6px}
 /* Domo steht unten rechts in der Ecke des großen Produktbilds */
 .bilder .gross .domo-clip{position:absolute;right:0;bottom:3%;width:24%;aspect-ratio:400/650;cursor:pointer;z-index:1}
 .bilder .gross .domo-clip img,.bilder .gross .domo-clip canvas{position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:normal;object-fit:contain}
+.status-zeile .lager{color:var(--ok);font-weight:600}.status-zeile .lager.leer{color:var(--warn)}
