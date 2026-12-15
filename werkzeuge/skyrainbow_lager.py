@@ -8,7 +8,7 @@ Gespeichert wird nur der Bestand unserer eigenen Shop-Artikel, keine weiteren Li
 
 Aufruf: python3 werkzeuge/skyrainbow_lager.py [URL oder Datei]
 """
-import csv, io, json, re, sys, urllib.request
+import base64, csv, io, json, os, re, sys, urllib.error, urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -20,9 +20,15 @@ PRAEFIX = "7880-"
 
 def laden(ort):
     if re.match(r"https?://", ort):
-        req = urllib.request.Request(ort, headers={"User-Agent": "domogastro-lagerabgleich"})
-        with urllib.request.urlopen(req, timeout=60) as r:
-            roh = r.read()
+        kopf = {"User-Agent": "domogastro-lagerabgleich"}
+        # Händler-Zugang (Basic Auth) als GitHub-Secret SKYRAINBOW_ZUGANG im Format „benutzer:passwort“
+        if os.environ.get("SKYRAINBOW_ZUGANG"):
+            kopf["Authorization"] = "Basic " + base64.b64encode(os.environ["SKYRAINBOW_ZUGANG"].encode()).decode()
+        try:
+            with urllib.request.urlopen(urllib.request.Request(ort, headers=kopf), timeout=60) as r:
+                roh = r.read()
+        except urllib.error.HTTPError as f:
+            sys.exit(f"Abruf fehlgeschlagen: HTTP {f.code}, WWW-Authenticate: {f.headers.get('WWW-Authenticate')}")
     else:
         roh = Path(ort).read_bytes()
     return list(csv.DictReader(io.StringIO(roh.decode("latin-1")), delimiter=";"))

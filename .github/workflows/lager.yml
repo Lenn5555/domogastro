@@ -19,6 +19,7 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: python3 werkzeuge/skyrainbow_lager.py
+        env: { SKYRAINBOW_ZUGANG: "${{ secrets.SKYRAINBOW_ZUGANG }}" }
       - name: Speichern und veröffentlichen, falls sich etwas geändert hat
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |
