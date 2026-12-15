@@ -20,15 +20,22 @@ PRAEFIX = "7880-"
 
 def laden(ort):
     if re.match(r"https?://", ort):
-        kopf = {"User-Agent": "domogastro-lagerabgleich"}
         # Händler-Zugang (Basic Auth) als GitHub-Secret SKYRAINBOW_ZUGANG im Format „benutzer:passwort“
-        if os.environ.get("SKYRAINBOW_ZUGANG"):
-            kopf["Authorization"] = "Basic " + base64.b64encode(os.environ["SKYRAINBOW_ZUGANG"].encode()).decode()
-        try:
-            with urllib.request.urlopen(urllib.request.Request(ort, headers=kopf), timeout=60) as r:
-                roh = r.read()
-        except urllib.error.HTTPError as f:
-            sys.exit(f"Abruf fehlgeschlagen: HTTP {f.code}, WWW-Authenticate: {f.headers.get('WWW-Authenticate')}")
+        zugang = os.environ.get("SKYRAINBOW_ZUGANG", "").strip()
+        versuche = [zugang.encode("utf-8")] + ([zugang.encode("latin-1")] if zugang and zugang.encode("utf-8") != zugang.encode("latin-1", "ignore") else [])
+        roh, fehler = None, None
+        for z in versuche or [b""]:
+            kopf = {"User-Agent": "domogastro-lagerabgleich"}
+            if z:
+                kopf["Authorization"] = "Basic " + base64.b64encode(z).decode()
+            try:
+                with urllib.request.urlopen(urllib.request.Request(ort, headers=kopf), timeout=60) as r:
+                    roh = r.read(); break
+            except urllib.error.HTTPError as f:
+                fehler = f
+        if roh is None:
+            hinweis = "" if ":" in zugang else " (Secret fehlt oder ohne Doppelpunkt zwischen Benutzer und Passwort)"
+            sys.exit(f"Abruf fehlgeschlagen: HTTP {fehler.code}{hinweis}, Benutzername hat {len(zugang.split(':', 1)[0])} Zeichen")
     else:
         roh = Path(ort).read_bytes()
     return list(csv.DictReader(io.StringIO(roh.decode("latin-1")), delimiter=";"))
