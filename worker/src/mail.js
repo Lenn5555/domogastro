@@ -165,24 +165,17 @@ Status ändern: ${env.SITE_URL}/verwaltung/`;
 }
 
 // Einmalige Bitte um Bewertung, nur nach Zustimmung beim Bestellen
-// Trustpilot-Profil (kostenloser Tarif, nur Links, kein Skript) – Lenn 2026-12-17
-export const TRUSTPILOT_BEWERTEN = "https://de.trustpilot.com/evaluate/domogastro.de";
-
 export function bewertungsmail(env, b, produkte, k = "") {
   return `Guten Tag ${b.kunde.name},
 
 Ihre Bestellung ${b.nr} sollte inzwischen bei Ihnen angekommen sein. Wir hoffen, Sie sind zufrieden!
 
-Wie war Ihr Einkauf bei uns insgesamt? Über eine ehrliche Bewertung auf Trustpilot freuen wir uns, egal ob gut oder kritisch:
-
-  ${TRUSTPILOT_BEWERTEN}
-${produkte.length ? `
-Und wenn Sie mögen: Bewerten Sie auch Ihre Artikel direkt im Shop. Ein paar Sterne genügen, ein Kommentar ist freiwillig. Damit helfen Sie anderen Kundinnen und Kunden bei der Auswahl.
+Würden Sie Ihre Artikel kurz bewerten? Ein paar Sterne genügen, ein Kommentar ist freiwillig. Damit helfen Sie anderen Kundinnen und Kunden bei der Auswahl.
 
 ${produkte.map((p) => `  ${p.name}\n  ${env.SITE_URL}/produkt/${p.slug}/${k ? `?bestellung=${encodeURIComponent(b.nr)}&k=${k}` : ""}#bewertungen`).join("\n\n")}
 
 Über diese Links wird Ihre Bewertung als „Verifizierter Kauf“ gekennzeichnet. Eine Anmeldung ist nicht nötig.
-` : ""}
+
 Freundliche Grüße
 Ihr Domo-Gastro-Team
 

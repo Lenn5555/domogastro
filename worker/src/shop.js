@@ -127,7 +127,7 @@ async function speichern(env, ctx, d, kunde, v, nr, zahlung = null) {
     kundeId = neu.id; sitzung = neu.sitzung;
   }
   // Bitte um Bewertung nur mit Konto (Bewerten setzt Anmeldung voraus) und nur mit ausdrücklicher Zustimmung
-  k.bewertungsmail = Boolean(d.bewertungsmail);
+  k.bewertungsmail = Boolean(d.bewertungsmail && kundeId);
   if (g?.mehrfach) {
     // Mehrfach-Code (z. B. DANKE5): einmal je Kunde; der eindeutige Index (code, kern) verhindert gleichzeitige Doppel-Einlösung
     await mehrfachSchonGenutzt(env, g.code, mail, kundeId);
@@ -469,7 +469,7 @@ async function bewertungsanfrageVormerken(env, z, status) {
     await partner.wertFreigeben(env, z.nr);
     return;
   }
-  if (!JSON.parse(z.kunde).bewertungsmail) return;
+  if (!z.kunde_id || !JSON.parse(z.kunde).bewertungsmail) return;
   // 7 Tage nach „versendet“ oder 3 Tage nach „zugestellt“, je nachdem, was früher ist
   const tage = status === "versendet" ? 7 : status === "zugestellt" ? 3 : 0;
   if (!tage) return;
@@ -483,19 +483,18 @@ export async function bewertungsanfragenSenden(env) {
   for (const { nr, faellig } of r.results) {
     const z = await env.DB.prepare("SELECT * FROM bestellungen WHERE nr = ?").bind(nr).first();
     let ergebnis = "uebersprungen";
-    // Gastbestellungen bekommen die Bitte auch (Lenn 2026-12-17: Trustpilot nach jeder Bestellung mit Einwilligung)
-    if (z && ["versendet", "zugestellt"].includes(z.status)) {
+    const kunde = z && z.kunde_id && await env.DB.prepare("SELECT id FROM kunden WHERE id = ?").bind(z.kunde_id).first();
+    if (kunde && ["versendet", "zugestellt"].includes(z.status)) {
       const b = ausZeile(z);
-      const schon = z.kunde_id ? (await env.DB.prepare("SELECT produkt FROM bewertungen WHERE kunde_id = ?").bind(z.kunde_id).all()).results.map((x) => x.produkt) : [];
+      const schon = (await env.DB.prepare("SELECT produkt FROM bewertungen WHERE kunde_id = ?").bind(z.kunde_id).all()).results.map((x) => x.produkt);
       const produkte = [];
       for (const p of b.positionen) {
         const slug = KATALOG.artikel[String(p.sku)]?.s;
         if (slug && !schon.includes(slug) && !produkte.some((x) => x.slug === slug)) produkte.push({ slug, name: p.name });
       }
-      // Auch wenn alle Artikel schon bewertet sind: Bitte um Shop-Bewertung bei Trustpilot
-      if (await senden(env, b.email, "Wie zufrieden sind Sie mit Ihrer Bestellung?", bewertungsmail(env, b, produkte, await kaufSchluessel(env, b.nr)))) ergebnis = jetzt();
+      if (produkte.length && await senden(env, b.email, "Wie zufrieden sind Sie mit Ihrer Bestellung?", bewertungsmail(env, b, produkte, await kaufSchluessel(env, b.nr)))) ergebnis = jetzt();
       // Versand fehlgeschlagen: morgen erneut versuchen, aber höchstens 14 Tage lang
-      else if (Date.parse(faellig) > Date.now() - 14 * TAG) continue;
+      else if (produkte.length && Date.parse(faellig) > Date.now() - 14 * TAG) continue;
     }
     await env.DB.prepare("UPDATE bewertungsanfragen SET gesendet = ? WHERE nr = ?").bind(ergebnis, nr).run();
   }

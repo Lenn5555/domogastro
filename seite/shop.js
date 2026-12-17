@@ -857,8 +857,10 @@
       auslandHinweise(); ustidPflicht();
       lieferUmschalten();
       var ka = form.elements.konto_anlegen;
-      // Bitte um Bewertung gibt es auch ohne Konto (Lenn 2026-12-17)
-      if (ka) ka.addEventListener("change", function () { $("#pw-feld").hidden = !ka.checked; form.elements.passwort.required = ka.checked; });
+      // Bitte um Bewertung nur mit Konto anbieten
+      function bewMail() { $("#bew-mail").hidden = !(s || (ka && ka.checked)); if ($("#bew-mail").hidden) form.elements.bewertungsmail.checked = false; }
+      if (ka) ka.addEventListener("change", function () { $("#pw-feld").hidden = !ka.checked; form.elements.passwort.required = ka.checked; bewMail(); });
+      bewMail();
       if (s && ka) ka.closest("label").hidden = true;
     });
   }
@@ -902,7 +904,10 @@
           if (!gemeldet) gtag("event", "conversion", { send_to: DG.ads + "/" + DG.adsKauf, value: b.netto || 0, currency: "EUR", transaction_id: b.nr });
         }
         ziel.innerHTML = (q.get("neu") ? '<p class="meldung ok">Vielen Dank! Ihre Bestellung ist eingegangen. Eine Bestätigung kommt per E-Mail.' +
-          (b.zahlart === "Vorkasse" ? " Die Bankverbindung kommt in einer eigenen E-Mail; Verwendungszweck ist Ihre Bestellnummer." : " Ihre Zahlung ist eingegangen, wir versenden jetzt.") + "</p>" : "") + bestellHtml(b, email);
+          (b.zahlart === "Vorkasse" ? " Die Bankverbindung kommt in einer eigenen E-Mail; Verwendungszweck ist Ihre Bestellnummer." : " Ihre Zahlung ist eingegangen, wir versenden jetzt.") + "</p>" +
+          // Bitte um Shop-Bewertung direkt nach der Bestellung (Lenn 2026-12-17: keine Mail, sofort auf der Seite). Nur Link, kein Trustpilot-Skript.
+          '<div class="kasten tp-bitte"><p><b>Wie war Ihr Einkauf bei uns?</b> Über eine ehrliche Bewertung auf Trustpilot freuen wir uns, egal ob gut oder kritisch. Das dauert nur eine Minute.</p>' +
+          '<p><a class="btn pri" href="https://de.trustpilot.com/evaluate/domogastro.de" target="_blank" rel="noopener">Jetzt auf Trustpilot bewerten</a></p></div>' : "") + bestellHtml(b, email);
       }).catch(function (err) { ziel.innerHTML = '<p class="meldung fehler">' + esc(err.message) + "</p>"; });
     }
     if (q.get("nr")) { form.elements.nr.value = q.get("nr"); form.elements.email.value = q.get("email") || ""; laden(q.get("nr"), q.get("email")); }
