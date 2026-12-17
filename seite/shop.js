@@ -857,10 +857,8 @@
       auslandHinweise(); ustidPflicht();
       lieferUmschalten();
       var ka = form.elements.konto_anlegen;
-      // Bitte um Bewertung nur mit Konto anbieten
-      function bewMail() { $("#bew-mail").hidden = !(s || (ka && ka.checked)); if ($("#bew-mail").hidden) form.elements.bewertungsmail.checked = false; }
-      if (ka) ka.addEventListener("change", function () { $("#pw-feld").hidden = !ka.checked; form.elements.passwort.required = ka.checked; bewMail(); });
-      bewMail();
+      // Bitte um Bewertung gibt es auch ohne Konto (Lenn 2026-12-17)
+      if (ka) ka.addEventListener("change", function () { $("#pw-feld").hidden = !ka.checked; form.elements.passwort.required = ka.checked; });
       if (s && ka) ka.closest("label").hidden = true;
     });
   }
