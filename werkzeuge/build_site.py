@@ -1165,7 +1165,7 @@ def warenkorb():
 <div class="adressen">
 <fieldset><legend>Rechnungsadresse</legend>
 <label class="nur-gewerbe" hidden>Firma <input type="text" name="firma" autocomplete="billing organization"></label>
-<label class="nur-gewerbe" hidden>USt-IdNr. (optional; im EU-Ausland für Lieferung ohne MwSt.) <input type="text" name="ustid" autocomplete="off" spellcheck="false"></label>
+<label class="nur-gewerbe" hidden>USt-IdNr. <input type="text" name="ustid" placeholder="z. B. DE123456789" autocomplete="off" spellcheck="false"></label>
 <p class="klein nur-gewerbe" id="ustid-status" role="status" hidden></p>
 <label>Vor- und Nachname <input type="text" name="name" required autocomplete="billing name"></label>
 <label>Straße und Hausnummer <input type="text" name="strasse" required autocomplete="billing street-address"></label>

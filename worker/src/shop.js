@@ -48,6 +48,7 @@ export function rechnen(positionen, prozent = 0, land = "DE", ustidGueltig = fal
   };
 }
 
+const USTID_FREI = ["CH", "LI"];
 function kundendaten(k, modus) {
   const d = {
     name: text(k?.name, 120), firma: text(k?.firma, 120), ustid: text(k?.ustid, 30), strasse: text(k?.strasse, 120),
@@ -69,6 +70,12 @@ function kundendaten(k, modus) {
   const plz = d.liefer ? d.liefer.plz : d.plz;
   if (d.land === "DE" ? !/^\d{5}$/.test(plz) : !/^[A-Za-z0-9][A-Za-z0-9 .-]{0,11}$/.test(plz))
     throw new Fehler(d.land === "DE" ? "Bitte eine gültige deutsche Postleitzahl für die Lieferadresse angeben." : "Bitte eine gültige Postleitzahl für die Lieferadresse angeben.");
+  // Lenn 2026-12-17: USt-IdNr. für Gewerbekunden Pflicht (auch DE), außer Lieferung in die Schweiz/Liechtenstein
+  if (modus === "gewerbe" && !USTID_FREI.includes(d.land)) {
+    if (!d.ustid) throw new Fehler("Bitte die USt-IdNr. angeben oder oben auf „Privat“ wechseln.");
+    if (!/^[A-Z]{2}[0-9A-Z+*]{8,12}$/.test(d.ustid.toUpperCase().replace(/[\s.\-]/g, "")))
+      throw new Fehler("Bitte eine gültige USt-IdNr. angeben (z. B. DE123456789).");
+  }
   return d;
 }
 

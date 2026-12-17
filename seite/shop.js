@@ -845,8 +845,16 @@
         auslandHinweise();
         lieferUmschalten(); preiseSetzen(); ustidPruefen();
       });
-      document.addEventListener("dg:modus", function () { auslandHinweise(); if (form.elements.ustid.value) ustidPruefen(); });
-      auslandHinweise();
+      // USt-IdNr. für Gewerbe Pflicht, außer Lieferung nach CH/LI (Lenn 2026-12-17)
+      function ustidPflicht() {
+        var pflicht = istGewerbe() && landCode !== "CH" && landCode !== "LI";
+        form.elements.ustid.required = pflicht;
+        var lb = form.elements.ustid.parentNode.firstChild;
+        if (lb && lb.nodeType === 3) lb.nodeValue = pflicht ? "USt-IdNr. " : "USt-IdNr. (optional) ";
+      }
+      landWahl.addEventListener("change", ustidPflicht);
+      document.addEventListener("dg:modus", function () { auslandHinweise(); ustidPflicht(); if (form.elements.ustid.value) ustidPruefen(); });
+      auslandHinweise(); ustidPflicht();
       lieferUmschalten();
       var ka = form.elements.konto_anlegen;
       // Bitte um Bewertung nur mit Konto anbieten
