@@ -99,11 +99,15 @@ async function vorbereiten(env, d, kunde) {
     ust = await ustidPruefen(env, k.ustid, land);
     if (!ust.gueltig) throw new Fehler(ust.fehler || "Die USt-IdNr. ist laut EU-Prüfung (VIES) nicht gültig. Bitte prüfen Sie sie oder bestellen Sie ohne USt-IdNr. mit Umsatzsteuer.");
   }
-  const r = rechnen(d.positionen, g ? g.prozent : 0, k.land, Boolean(ust?.gueltig));
+  const r = rechnen(d.positionen, g ? (g.betrag ? { betrag: g.betrag } : g.prozent) : 0, k.land, Boolean(ust?.gueltig));
   r.zahlbetrag = r.brutto;
   if (wg) { const an = runden(Math.min(wg.rest, r.brutto)); r.zahlbetrag = runden(r.brutto - an); r.guthaben = { code: wg.code, betrag: an }; }
   const mw = g ? mindestwertFehler(g.code, r.warenwert) : "";
   if (mw) throw new Fehler(mw);
+  if (g?.betrag && g.mindestwert) {
+    const ww = runden(r.warenwert * (1 + r.steuer.satz / 100));
+    if (ww < g.mindestwert) throw new Fehler(`Der Gutschein gilt ab ${euroText(g.mindestwert)} Bestellwert. Es fehlen noch ${euroText(runden(g.mindestwert - ww))}.`);
+  }
   // Der Browser zeigt den Betrag vor dem Absenden an; weicht er ab (z. B. Preisänderung), lieber neu bestätigen lassen
   if (d.gesamt_brutto != null && Math.abs(Number(d.gesamt_brutto) - r.brutto) > 0.01)
     throw new Fehler("Die Preise haben sich geändert. Bitte laden Sie den Warenkorb neu und prüfen Sie den Betrag.", 409);
@@ -137,13 +141,13 @@ async function speichern(env, ctx, d, kunde, v, nr, zahlung = null) {
     k.gutschein = { code: g.code, prozent: g.prozent, rabatt: r.rabatt };
   } else if (g) {
     // Code reservieren, bevor die Bestellung gespeichert wird (gleichzeitige Doppel-Einlösung verhindern)
-    const u = await env.DB.prepare("UPDATE gutscheine SET eingeloest_nr = ?, eingeloest_am = ? WHERE code = ? AND eingeloest_nr = ''").bind(nr, jetzt(), g.code).run();
+    const u = await env.DB.prepare(`UPDATE ${g.betrag ? "betragsgutscheine" : "gutscheine"} SET eingeloest_nr = ?, eingeloest_am = ? WHERE code = ? AND eingeloest_nr = ''`).bind(nr, jetzt(), g.code).run();
     if (!u.meta.changes) throw new Fehler("Dieser Gutscheincode wurde bereits eingelöst.");
-    k.gutschein = { code: g.code, prozent: g.prozent, rabatt: r.rabatt };
+    k.gutschein = { code: g.code, ...(g.betrag ? { betrag: g.betrag } : { prozent: g.prozent }), rabatt: r.rabatt };
   }
   const freigeben = async () => {
     if (g?.mehrfach) await env.DB.prepare("DELETE FROM code_einloesungen WHERE nr = ?").bind(nr).run();
-    else if (g) await env.DB.prepare("UPDATE gutscheine SET eingeloest_nr = '', eingeloest_am = '' WHERE code = ? AND eingeloest_nr = ?").bind(g.code, nr).run();
+    else if (g) await env.DB.prepare(`UPDATE ${g.betrag ? "betragsgutscheine" : "gutscheine"} SET eingeloest_nr = '', eingeloest_am = '' WHERE code = ? AND eingeloest_nr = ?`).bind(g.code, nr).run();
     await partner.wertFreigeben(env, nr);
   };
   if (r.guthaben) {
@@ -364,7 +368,8 @@ export async function verwaltungListe(env) {
   const nNach = {};
   for (const x of n.results) (nNach[x.nr] ||= []).unshift(x);
   return { bestellungen: b.results.map((z) => ({ ...oeffentlich(z), email: z.email, kunde: JSON.parse(z.kunde), transaktion: z.transaktion, widerrufe: wNach[z.nr] || [], nachrichten: nNach[z.nr] || [] })), bewertungen: r.results,
-    gutscheine: await gutscheinStatistik(env, "DG5-"), newsletter_gutscheine: await gutscheinStatistik(env, NL_PRAEFIX), mehrfach_codes: await mehrfachStatistik(env) };
+    gutscheine: await gutscheinStatistik(env, "DG5-"), newsletter_gutscheine: await gutscheinStatistik(env, NL_PRAEFIX), mehrfach_codes: await mehrfachStatistik(env),
+    betragsgutscheine: await betragsgutscheineListe(env) };
 }
 
 // Wie viele Gutscheine wurden vergeben/eingelöst, und was haben die Bestellungen damit eingebracht (ohne Stornos)?
@@ -434,6 +439,21 @@ function keineAktion(jetzt = Date.now()) {
 }
 // Mehrfach-Codes für alle (Lenn 2026-11-30: Paket-Flyer DANKE5): je Kunde einmal (E-Mail-Kern wie Newsletter, dazu Kundenkonto),
 // nicht mit anderen Gutscheinen oder Preisaktionen kombinierbar, gültig bis „bis“ (UTC). Storno gibt die Einlösung wieder frei.
+// Betrags-Gutscheine (Lenn 2026-12-17): legt Lenn in /verwaltung/ an, z. B. 10 € ab 50 € als Entschuldigung
+export const BETRAG_PRAEFIX = "DGE-";
+const euroText = (x) => Number(x).toLocaleString("de-DE", { style: "currency", currency: "EUR" });
+export async function verwaltungGutscheinAnlegen(env, d) {
+  const betrag = runden(Number(d.betrag)), mindestwert = runden(Number(d.mindestwert || 0));
+  if (!(betrag >= 1 && betrag <= 500)) throw new Fehler("Betrag bitte zwischen 1 und 500 €.");
+  if (!(mindestwert >= 0 && mindestwert <= 10000)) throw new Fehler("Mindestbestellwert bitte zwischen 0 und 10.000 €.");
+  const code = BETRAG_PRAEFIX + zufall(4).toUpperCase();
+  await env.DB.prepare("INSERT INTO betragsgutscheine (code, betrag, mindestwert, notiz, erstellt) VALUES (?, ?, ?, ?, ?)")
+    .bind(code, betrag, mindestwert, text(d.notiz, 200), jetzt()).run();
+  return { code, betrag, mindestwert };
+}
+async function betragsgutscheineListe(env) {
+  return (await env.DB.prepare("SELECT code, betrag, mindestwert, notiz, erstellt, eingeloest_nr, eingeloest_am FROM betragsgutscheine ORDER BY erstellt DESC LIMIT 100").all()).results;
+}
 export const MEHRFACH = { DANKE5: { prozent: 5, bis: "2027-12-31T22:59:59Z", name: "Paket-Flyer" } };
 async function mehrfachSchonGenutzt(env, code, mail, kundeId) {
   const z = await env.DB.prepare("SELECT nr FROM code_einloesungen WHERE code = ? AND (kern = ? OR (kunde_id IS NOT NULL AND kunde_id = ?)) LIMIT 1")
@@ -447,6 +467,12 @@ async function gutscheinLesen(env, code) {
     if (Date.now() > Date.parse(m.bis)) throw new Fehler("Dieser Gutscheincode ist abgelaufen.");
     return { code, prozent: m.prozent, mehrfach: true };
   }
+  if (code.startsWith(BETRAG_PRAEFIX)) {
+    const b = await env.DB.prepare("SELECT code, betrag, mindestwert, eingeloest_nr FROM betragsgutscheine WHERE code = ?").bind(code).first();
+    if (!b) throw new Fehler("Diesen Gutscheincode kennen wir nicht. Bitte prüfen Sie die Schreibweise.");
+    if (b.eingeloest_nr) throw new Fehler("Dieser Gutscheincode wurde bereits eingelöst.");
+    return { code: b.code, betrag: b.betrag, mindestwert: b.mindestwert };
+  }
   const g = await env.DB.prepare("SELECT code, prozent, eingeloest_nr FROM gutscheine WHERE code = ?").bind(code).first();
   if (!g) throw new Fehler("Diesen Gutscheincode kennen wir nicht. Bitte prüfen Sie die Schreibweise.");
   if (g.eingeloest_nr) throw new Fehler("Dieser Gutscheincode wurde bereits eingelöst.");
@@ -455,6 +481,7 @@ async function gutscheinLesen(env, code) {
 export async function gutscheinPruefen(env, d) {
   if (partner.istWertCode(gutscheinCode(d.code))) { const w = await partner.wertLesen(env, d.code); return { code: w.code, art: "wert", rest: w.rest }; }
   const g = await gutscheinLesen(env, gutscheinCode(d.code));
+  if (g.betrag) return { code: g.code, betrag: g.betrag, ...(g.mindestwert ? { mindestwert: g.mindestwert, mindest_brutto: true } : {}) };
   return { code: g.code, prozent: g.prozent, ...(g.code.startsWith(NL_PRAEFIX) && mindestwert() ? { mindestwert: mindestwert() } : {}) };
 }
 
@@ -465,6 +492,7 @@ async function bewertungsanfrageVormerken(env, z, status) {
     await env.DB.prepare("DELETE FROM bewertungsanfragen WHERE nr = ? AND gesendet = ''").bind(z.nr).run();
     // Gutschein und Shop-Guthaben einer stornierten Bestellung wieder freigeben
     await env.DB.prepare("UPDATE gutscheine SET eingeloest_nr = '', eingeloest_am = '' WHERE eingeloest_nr = ?").bind(z.nr).run();
+    await env.DB.prepare("UPDATE betragsgutscheine SET eingeloest_nr = '', eingeloest_am = '' WHERE eingeloest_nr = ?").bind(z.nr).run();
     await env.DB.prepare("DELETE FROM code_einloesungen WHERE nr = ?").bind(z.nr).run();
     await partner.wertFreigeben(env, z.nr);
     return;
