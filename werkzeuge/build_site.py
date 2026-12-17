@@ -1098,6 +1098,10 @@ def vertrauensleiste():
          "Ehrliche Preise", "Keine durchgestrichenen UVPs, keine Dauer-Rabatte"),
         (ic('<path d="M2 8h14v11H2zM16 12h5l4 4v3h-9z"/><circle cx="7" cy="21" r="2.3"/><circle cx="20" cy="21" r="2.3"/>'),
          "Versandkostenfrei" + ("*" if at else ""), "in Deutschland und Österreich"),
+        # Trustpilot (Lenn 2026-12-17): nur Link, kein Skript; keine Sterne/Note anzeigen, solange es keine echten Bewertungen gibt
+        ('<svg class="tp" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="4" fill="#00B67A"/><path d="M14 5.5l2.4 5.6 6.1.5-4.6 4 1.4 5.9L14 18.4l-5.3 3.1 1.4-5.9-4.6-4 6.1-.5z" fill="#fff"/></svg>',
+         "Ihre Meinung zählt",
+         '<a href="https://de.trustpilot.com/review/domogastro.de" target="_blank" rel="noopener">Bewerten Sie uns auf Trustpilot</a>'),
     ]
     html = "".join(f'<li>{i}<div><b>{t}</b><span>{z}</span></div></li>' for i, t, z in punkte)
     fuss = ('<p class="vl-fuss">* Österreich: Bei einzelnen Artikeln kommt ein Frachtzuschlag hinzu, er steht dann auf der Produktseite.</p>' if at else "")
