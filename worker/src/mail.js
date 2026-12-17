@@ -92,7 +92,7 @@ function summen(b) {
   const versand = !st || !st.land || st.land === "DE" ? "Versand (Deutschland): kostenlos"
     : `Versand nach ${st.landname}: ${euro(st.versand)} netto`;
   const satz = st ? String(st.satz).replace(".", ",") : "19";
-  const rabatt = g ? `Warenwert netto: ${euro(warenwert)}\nGutschein ${g.code} (${g.prozent} %): −${euro(g.rabatt)}` : `Warenwert netto: ${euro(warenwert)}`;
+  const rabatt = g ? `Warenwert netto: ${euro(warenwert)}\nGutschein ${g.code} (${g.betrag ? euro(g.betrag) : g.prozent + " %"}): −${euro(g.rabatt)}` : `Warenwert netto: ${euro(warenwert)}`;
   const steuer = st && st.satz === 0 ? `Umsatzsteuer: 0,00 € (${steuerHinweis(st)})` : `zzgl. ${satz} % MwSt.: ${euro(b.mwst)}`;
   const mehr = st && st.land && st.land !== "DE" ? `\n${MEHRVERSAND}` : "";
   return `${rabatt}\n${versand}\n${steuer}\nGesamtbetrag: ${euro(b.brutto)}${b.kunde?.guthaben ? `\nBezahlt mit Gutschein ${b.kunde.guthaben.code}: −${euro(b.kunde.guthaben.betrag)}\nNoch zu zahlen: ${euro(zuZahlen(b))}` : ""}${st?.art === "OSS" ? `\n${steuerHinweis(st)}` : ""}${mehr}`;

@@ -113,6 +113,7 @@ async function verteilen(request, env, ctx) {
     case "POST /verwaltung/nachricht": await shop.verwaltungPruefen(env, request); return shop.verwaltungNachricht(env, d);
     case "POST /verwaltung/widerruf": await shop.verwaltungPruefen(env, request); return widerruf.verwaltungWiderruf(env, ctx, d);
     case "POST /verwaltung/bewertung": await shop.verwaltungPruefen(env, request); return shop.verwaltungBewertung(env, d);
+    case "POST /verwaltung/gutschein": await shop.verwaltungPruefen(env, request); return shop.verwaltungGutscheinAnlegen(env, d);
     default: throw new Fehler("Nicht gefunden.", 404);
   }
 }

@@ -27,7 +27,10 @@ function schonWiderrufen(liste) {
 
 // Anteiliger Bruttobetrag; sind danach alle Artikel widerrufen, der Rest bis zum Gesamtbetrag (keine Rundungscents übrig)
 export function vorschlagRechnen(b, pos, vorher) {
-  const prozent = b.kunde?.gutschein?.prozent || 0;
+  const gs = b.kunde?.gutschein;
+  const ww = b.kunde?.steuer?.warenwert;
+  // Betrags-Gutschein: Rabatt anteilig auf alle Artikel verteilt (wie ein Prozent-Rabatt)
+  const prozent = gs ? (gs.prozent != null ? gs.prozent : (ww ? gs.rabatt / ww * 100 : 0)) : 0;
   const satz = b.kunde?.steuer ? b.kunde.steuer.satz : 19;
   const anteil = (liste) => runden(liste.reduce((s, p) => s + (b.positionen.find((x) => x.sku === p.sku)?.netto || 0) * p.menge, 0) * (1 - prozent / 100) * (1 + satz / 100));
   const danach = schonWiderrufen([...vorher, { positionen: pos }]);

@@ -91,7 +91,7 @@
       <p class="klein">Rechnung: ${esc([b.kunde.firma, b.kunde.name, b.kunde.strasse, `${b.kunde.plz} ${b.kunde.ort}`, b.email, b.kunde.telefon].filter(Boolean).join(" · "))}${b.transaktion ? ` · PayPal ${esc(b.transaktion)}` : ""}</p>
       <p class="klein">Lieferung: ${b.kunde.liefer ? esc([b.kunde.liefer.firma, b.kunde.liefer.name, b.kunde.liefer.strasse, `${b.kunde.liefer.plz} ${b.kunde.liefer.ort}`].filter(Boolean).join(" · ")) : "wie Rechnungsadresse"}</p>
       <p class="klein">${b.positionen.map((p) => `${p.menge} × ${esc(p.name)} (${esc(p.sku)})`).join("<br>")}</p>
-      ${b.kunde.gutschein ? `<p class="klein">Gutschein ${esc(b.kunde.gutschein.code)}: −${b.kunde.gutschein.prozent} % (−${euro(b.kunde.gutschein.rabatt)} netto)</p>` : ""}
+      ${b.kunde.gutschein ? `<p class="klein">Gutschein ${esc(b.kunde.gutschein.code)}: −${b.kunde.gutschein.betrag ? euro(b.kunde.gutschein.betrag) : b.kunde.gutschein.prozent + " %"} (−${euro(b.kunde.gutschein.rabatt)} netto)</p>` : ""}
       ${b.kunde.guthaben ? `<p class="klein">Shop-Gutschein ${esc(b.kunde.guthaben.code)}: −${euro(b.kunde.guthaben.betrag)} vom Zahlbetrag. Bei Widerruf diesen Teil NICHT in Geld erstatten: bei vollständigem Widerruf oder Storno geht er automatisch zurück auf den Gutschein, bei Teilwiderruf bitte Lenn/Claude fragen.</p>` : ""}
       ${b.kunde.hinweis ? `<p class="klein">Hinweis: ${esc(b.kunde.hinweis)}</p>` : ""}
       ${aufgabe(b)}
@@ -119,10 +119,20 @@
     const mc = Object.entries(d.mehrfach_codes || {}).map(([code, m]) => `<div class="v-karte"><b>Code ${esc(code)} (${m.prozent} %, ${esc(m.name)}, einmal je Kunde)</b>
       <p>Eingelöst: <b>${m.alle.anzahl}</b>× · Umsatz <b>${euro(m.alle.brutto)}</b> brutto (${euro(m.alle.netto)} netto) · gewährter Rabatt ${euro(m.alle.rabatt)} netto</p>
       <p class="klein">Davon bezahlt: ${m.bezahlt.anzahl} Bestellungen, ${euro(m.bezahlt.brutto)} brutto (${euro(m.bezahlt.netto)} netto). Stornierte Bestellungen zählen nicht mit.</p></div>`).join("");
+    // Betrags-Gutscheine (Lenn 2026-12-17): z. B. 10 € ab 50 € als Entschuldigung für eine Lieferverzögerung
+    const bgl = d.betragsgutscheine || [];
+    const bg = `<div class="v-karte"><b>Gutschein anlegen (fester Betrag, einmal einlösbar)</b>
+      <form id="v-gutschein" style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-top:8px">
+      <label class="klein">Betrag € (inkl. MwSt)<input name="betrag" type="number" min="1" max="500" step="0.01" value="10" required style="width:110px"></label>
+      <label class="klein">ab Bestellwert € (inkl. MwSt)<input name="mindestwert" type="number" min="0" max="10000" step="0.01" value="50" style="width:110px"></label>
+      <label class="klein" style="flex:1;min-width:180px">Notiz (nur für dich)<input name="notiz" maxlength="200" placeholder="z. B. Entschuldigung Lieferverzögerung DG-…"></label>
+      <button class="btn pri">Code erzeugen</button></form><p id="v-gutschein-neu" class="klein"></p>
+      <p class="klein">Nicht mit Preisaktionen kombinierbar. Den Code schickst du dem Kunden selbst, z. B. über „Nachricht an Kunden“ bei der Bestellung.</p>
+      ${bgl.length ? `<table class="klein" style="width:100%;margin-top:8px"><tr><th align="left">Code</th><th align="left">Wert</th><th align="left">Notiz</th><th align="left">Status</th></tr>${bgl.map((x) => `<tr><td><b>${esc(x.code)}</b></td><td>${euro(x.betrag)}${x.mindestwert ? ` ab ${euro(x.mindestwert)}` : ""}</td><td>${esc(x.notiz)}</td><td>${x.eingeloest_nr ? `eingelöst (${esc(x.eingeloest_nr)})` : "offen"}</td></tr>`).join("")}</table>` : ""}</div>`;
     const nZahlung = d.bestellungen.filter(offen).length, nVersand = d.bestellungen.filter(zuVersenden).length;
     const nWiderruf = d.bestellungen.reduce((n, b) => n + (b.widerrufe || []).filter((w) => w.status !== "erstattet").length, 0);
     const todo = `<div class="v-karte"><b>Zu erledigen</b><p>${nZahlung || nVersand || nWiderruf ? `${nZahlung} Überweisung${nZahlung === 1 ? "" : "en"} abwarten · ${nVersand} Bestellung${nVersand === 1 ? "" : "en"} versenden${nWiderruf ? ` · <b>${nWiderruf} Widerruf${nWiderruf === 1 ? "" : "e"} erstatten</b>` : ""}` : "Alles erledigt."}</p></div>`;
-    box.innerHTML = `${todo}<h2 id="v-bestellungen">Bestellungen (${d.bestellungen.filter((b) => !fertig(b)).length} offen)</h2>${best}<h2 id="v-statistik">Besucher und Käufe</h2><div id="v-stat" class="v-karte">Lädt …</div><h2>Gutscheine</h2>${mc}${gut}${nlGut}<h2 id="v-partner">Partnerprogramm</h2><div id="v-partner-box" class="v-karte">Lädt …</div><h2 id="v-newsletter">Newsletter</h2><div id="v-nl" class="v-karte">Lädt …</div><h2>Neueste Bewertungen (${d.bewertungen.length})</h2>${bew}
+    box.innerHTML = `${todo}<h2 id="v-bestellungen">Bestellungen (${d.bestellungen.filter((b) => !fertig(b)).length} offen)</h2>${best}<h2 id="v-statistik">Besucher und Käufe</h2><div id="v-stat" class="v-karte">Lädt …</div><h2>Gutscheine</h2>${bg}${mc}${gut}${nlGut}<h2 id="v-partner">Partnerprogramm</h2><div id="v-partner-box" class="v-karte">Lädt …</div><h2 id="v-newsletter">Newsletter</h2><div id="v-nl" class="v-karte">Lädt …</div><h2>Neueste Bewertungen (${d.bewertungen.length})</h2>${bew}
       <p><button class="btn sec" id="v-ab">Abmelden</button></p>
       <p class="klein">Dieser Browser wird nicht in der Statistik gezählt (auch nach dem Abmelden). Melde dich auf jedem Gerät, mit dem du im Shop testest, einmal hier an.</p>`;
     box.querySelectorAll("[data-bew]").forEach((k) => k.addEventListener("click", async () => {
@@ -130,6 +140,15 @@
       k.disabled = true;
       try { await rufen("/verwaltung/bewertung", { id: k.dataset.bew, freigeben: false }); laden(); } catch (err) { alert(err.message); k.disabled = false; }
     }));
+    document.getElementById("v-gutschein").addEventListener("submit", async (ev) => {
+      ev.preventDefault();
+      const f = ev.target, aus = document.getElementById("v-gutschein-neu");
+      try {
+        const g = await rufen("/verwaltung/gutschein", { betrag: f.betrag.value, mindestwert: f.mindestwert.value, notiz: f.notiz.value });
+        aus.innerHTML = `Neuer Code: <b style="font-size:18px;user-select:all">${esc(g.code)}</b> (${euro(g.betrag)}${g.mindestwert ? ` ab ${euro(g.mindestwert)} Bestellwert` : ""})`;
+        f.notiz.value = "";
+      } catch (err) { aus.textContent = err.message; }
+    });
     box.querySelectorAll(".v-nachricht").forEach((f) => f.addEventListener("submit", async (ev) => {
       ev.preventDefault();
       const m = f.querySelector(".v-nachricht-meldung");

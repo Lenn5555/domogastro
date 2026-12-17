@@ -43,6 +43,12 @@ CREATE TABLE IF NOT EXISTS gutscheine (
   erstellt TEXT NOT NULL, eingeloest_nr TEXT NOT NULL DEFAULT '', eingeloest_am TEXT NOT NULL DEFAULT ''
 );
 CREATE INDEX IF NOT EXISTS gutscheine_bewertung ON gutscheine(bewertung_id);
+-- Betrags-Gutscheine aus der Verwaltung (Lenn 2026-12-17, z. B. Entschuldigung für Lieferverzögerung): fester Euro-Betrag
+-- inkl. MwSt als Preisnachlass, ab Mindestbestellwert (Warenwert inkl. MwSt), einmal einlösbar, Code DGE-…; Storno gibt frei
+CREATE TABLE IF NOT EXISTS betragsgutscheine (
+  code TEXT PRIMARY KEY, betrag REAL NOT NULL, mindestwert REAL NOT NULL DEFAULT 0, notiz TEXT NOT NULL DEFAULT '',
+  erstellt TEXT NOT NULL, eingeloest_nr TEXT NOT NULL DEFAULT '', eingeloest_am TEXT NOT NULL DEFAULT ''
+);
 -- Mehrfach-Codes für alle (z. B. DANKE5 vom Paket-Flyer, Lenn 2026-11-30): eine Zeile je Bestellung, einmal je Kunde (E-Mail-Kern)
 CREATE TABLE IF NOT EXISTS code_einloesungen (nr TEXT PRIMARY KEY, code TEXT NOT NULL, kern TEXT NOT NULL, kunde_id INTEGER, datum TEXT NOT NULL);
 CREATE UNIQUE INDEX IF NOT EXISTS code_einloesungen_kern ON code_einloesungen(code, kern);

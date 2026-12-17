@@ -524,7 +524,7 @@
   function r2(x) { return Math.round(x * 100) / 100; }
   function rechnen(ix) {
     var pos = korb().map(function (p) { var a = ix.artikel[p.sku]; return a && a.p ? { sku: p.sku, menge: p.menge, a: a } : null; }).filter(Boolean);
-    var g = DGR.gesamtRechnen(VERSAND, landCode, pos, gutschein ? gutschein.prozent : 0, istGewerbe() && ustidOk, DG.aktion);
+    var g = DGR.gesamtRechnen(VERSAND, landCode, pos, gutschein ? (gutschein.betrag ? { betrag: gutschein.betrag } : gutschein.prozent) : 0, istGewerbe() && ustidOk, DG.aktion);
     g.pos = pos;
     g.anrechnung = guthaben ? r2(Math.min(guthaben.rest, g.brutto)) : 0;
     g.zahlbetrag = r2(g.brutto - g.anrechnung);
@@ -557,7 +557,7 @@
           AUSFUHR: "Steuerfreie Ausfuhr. Einfuhrumsatzsteuer, Zoll und Gebühren in " + esc(r.land.n) + " zahlen Sie bei der Zustellung.",
           OSS: "Mit der Umsatzsteuer des Lieferlandes (" + st + " %)." }[r.art] || "";
         sum.innerHTML = "<div><span>Warenwert " + (g || r.satz === 0 ? "netto" : "inkl. MwSt.") + "</span><b>" + eur(r2(r.warenwert * faktor)) + "</b></div>" +
-          (gutschein ? "<div><span>Gutschein " + esc(gutschein.code) + " (" + gutschein.prozent + " %)</span><b>−" + eur(r2(r.rabatt * faktor)) + "</b></div>" : "") +
+          (gutschein ? "<div><span>Gutschein " + esc(gutschein.code) + " (" + (gutschein.betrag ? eur(gutschein.betrag) + " brutto" : gutschein.prozent + " %") + ")</span><b>−" + eur(r2(r.rabatt * faktor)) + "</b></div>" : "") +
           "<div><span>" + versandText + (r.zuschlag ? " (inkl. Frachtzuschlag)" : "") + "</span><b>" + (r.versand ? eur(r2(r.versand * faktor)) : "kostenlos") + "</b></div>" +
           (r.satz === 0 ? "<div><span>Umsatzsteuer</span><b>0,00 €</b></div>" :
             g ? "<div><span>zzgl. " + st + " % MwSt.</span><b>" + eur(r.mwst) + "</b></div>" : "<div><span>darin " + st + " % MwSt.</span><b>" + eur(r.mwst) + "</b></div>") +
@@ -796,7 +796,9 @@
             guthaben = d; form.elements.gutschein.value = gutschein ? gutschein.code : ""; gs.className = "klein ok";
             gs.textContent = "Gutschein " + d.code + " eingelöst: " + eur(d.rest) + " Guthaben werden vom Zahlbetrag abgezogen."; zeichnen(); return;
           }
-          gutschein = d; gs.className = "klein ok"; gs.textContent = "Gutschein eingelöst: " + d.prozent + " % Rabatt auf den Warenwert." + (d.mindestwert ? " Gilt ab " + eur(d.mindestwert) + " Warenwert (netto)." : ""); zeichnen();
+          gutschein = d; gs.className = "klein ok"; gs.textContent = d.betrag
+            ? "Gutschein eingelöst: " + eur(d.betrag) + " Rabatt." + (d.mindestwert ? " Gilt ab " + eur(d.mindestwert) + " Bestellwert." : "")
+            : "Gutschein eingelöst: " + d.prozent + " % Rabatt auf den Warenwert." + (d.mindestwert ? " Gilt ab " + eur(d.mindestwert) + " Warenwert (netto)." : ""); zeichnen();
         }).catch(function (err) { gutschein = null; gs.className = "klein fehler"; gs.textContent = err.message; zeichnen(); });
       });
       form.elements.gutschein.addEventListener("input", function () { if (gutschein) { gutschein = null; gs.textContent = guthaben ? "Gutschein " + guthaben.code + " bleibt eingelöst." : ""; zeichnen(); } });

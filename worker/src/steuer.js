@@ -50,9 +50,12 @@ export function stueckpreis(aktion, netto, jetzt, sku) {
 export function gesamtRechnen(cfg, landCode, pos, prozent, ustidGueltig, aktion, jetzt) {
   var land = landVon(cfg, landCode || "DE");
   var warenwert = r2(pos.reduce(function (s, p) { return s + stueckpreis(aktion, p.a.p, jetzt, p.sku) * p.menge; }, 0));
-  var rabatt = r2(warenwert * (prozent || 0) / 100);
   var v = versandRechnen(cfg, land, pos);
   var st = steuerArt(cfg, land, ustidGueltig);
+  // prozent: Zahl (Prozent-Gutschein) oder { betrag } (Betrags-Gutschein, Euro inkl. MwSt; ohne MwSt-Pflicht = Euro netto)
+  var rabatt = prozent && typeof prozent === "object"
+    ? r2(Math.min(warenwert, prozent.betrag / (1 + st.satz / 100)))
+    : r2(warenwert * (prozent || 0) / 100);
   var netto = r2(warenwert - rabatt + v.versand);
   var mwst = r2(netto * st.satz / 100);
   var gesperrt = land && !land.elektro ? pos.filter(function (p) { return p.a.el; }) : [];
