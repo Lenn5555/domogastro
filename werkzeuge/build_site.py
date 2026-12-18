@@ -779,7 +779,7 @@ def markenleiste():
 
 def marke_kaufen(m, alle, kats):
     """Abschnitt „<Marke> kaufen bei Domo Gastro“: beantwortet „Wo bekomme ich <Marke> in Deutschland?“ für Suchmaschinen und KI-Suchen
-    (Lenn 2026-12-18). Nur Fakten aus den Shopdaten, keine Aussagen wie „autorisierter Händler“."""
+    (Lenn 2026-12-18). Nur Fakten aus den Shopdaten; „autorisierter Händler“ von Lenn am 2026-12-18 bestätigt (nicht bei T&S = eigene Marke)."""
     lz = Counter(tuple(p.get("lieferzeit_tage") or (p["varianten"][0].get("lieferzeit_tage") if p.get("varianten") else None) or ())
                  for p in alle)
     lz.pop((), None)
@@ -805,7 +805,8 @@ def marke_kaufen(m, alle, kats):
     ]
     liste = "".join(f"<li><b>{t}:</b> {v}</li>" for t, v in punkte)
     return (f'<section class="marke-kaufen"><h2>{n} kaufen bei Domo Gastro</h2>'
-            f'<p>Sie suchen {n} in Deutschland? Bei Domo Gastro bestellen Sie {n} direkt online, als Gewerbe- oder Privatkunde.</p>'
+            f'<p>Sie suchen {n} in Deutschland? {"T&amp;S ist unsere eigene Marke." if m["slug"] == "ts" else f"Domo Gastro ist autorisierter Händler für {n}."} '
+            f'Bei uns bestellen Sie {n} direkt online, als Gewerbe- oder Privatkunde.</p>'
             f'<ul>{liste}</ul>{extra}</section>')
 
 
@@ -1299,7 +1300,7 @@ RATGEBER = [
 def llms_txt():
     """/llms.txt (Vorschlag llmstxt.org) für KI-Suchen, Lenn 2026-12-18: kurze Shopbeschreibung + wichtigste Seiten, bei jedem Bauen aktuell."""
     a = lambda pfad: SITE_URL + pfad
-    marken = "\n".join(f"- [{m['name']}]({a('/marke/' + m['slug'] + '/')}): {m['kurz']} Herkunft: {m['land_name']}." for m in MARKEN)
+    marken = "\n".join(f"- [{m['name']}]({a('/marke/' + m['slug'] + '/')}): {m['kurz']} Herkunft: {m['land_name']}.{'' if m['slug'] == 'ts' else ' Domo Gastro ist autorisierter Händler.'}" for m in MARKEN)
     kats = "\n".join(f"- [{k}]({a('/' + slug(k) + '/')}): {KAT_TEXT.get(k, '')}" for k in kategorien())
     rg = "\n".join(f"- [{r['h1']}]({a('/ratgeber/' + r['slug'] + '/')}): {r['beschreibung']}" for r in RATGEBER)
     return f"""# Domo Gastro
