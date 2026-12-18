@@ -5,7 +5,8 @@
 name: Skyrainbow-Lager
 on:
   schedule:
-    - cron: "0 15 * * *"
+    - cron: "7 15 * * *"   # 16:07 Berlin (Winter); volle Stunde ist bei GitHub überlastet und verspätet sich um Stunden
+    - cron: "47 16 * * *"  # Nachlauf, falls der erste Lauf ausfällt (ohne Änderung passiert nichts)
   workflow_dispatch:
 permissions:
   contents: write
