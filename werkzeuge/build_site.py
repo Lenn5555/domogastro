@@ -777,6 +777,39 @@ def markenleiste():
             f'<div class="in marken-alle"><a class="btn sec" href="{u("/marken/")}">Alle Marken ansehen</a></div></section>')
 
 
+def marke_kaufen(m, alle, kats):
+    """Abschnitt „<Marke> kaufen bei Domo Gastro“: beantwortet „Wo bekomme ich <Marke> in Deutschland?“ für Suchmaschinen und KI-Suchen
+    (Lenn 2026-12-18). Nur Fakten aus den Shopdaten, keine Aussagen wie „autorisierter Händler“."""
+    lz = Counter(tuple(p.get("lieferzeit_tage") or (p["varianten"][0].get("lieferzeit_tage") if p.get("varianten") else None) or ())
+                 for p in alle)
+    lz.pop((), None)
+    if lz:
+        haeufig = lz.most_common(1)[0][0]
+        lzt = lieferzeit(list(haeufig)).replace("Lieferzeit ", "")
+        lzt = (f"meist {lzt}" if len(lz) > 1 else lzt) + " (genaue Angabe auf jeder Produktseite)"
+    else:
+        lzt = "auf Anfrage"
+    at = any((p.get("versand_zuschlag") or {}).get("AT") for p in alle)
+    kat_links = ", ".join(f'<a href="{u("/" + slug(k) + "/")}">{e(k)}</a>' for k, _ in sorted(kats.items(), key=lambda x: -x[1]))
+    extra = "".join(f"<p>{e(z)}</p>" for z in m.get("kaufen", []))
+    n = e(m["name"])
+    punkte = [
+        ("Sortiment", f"{n}-Produkte aus den Bereichen {kat_links}, alle direkt online bestellbar."),
+        ("Lieferzeit", e(lzt)),
+        ("Versand", "Versandkostenfrei in Deutschland und Österreich" + (" (bei einzelnen Artikeln Frachtzuschlag für Österreich)" if at else "")
+                    + f'. Weitere EU-Länder und die Schweiz zu festen Preisen, siehe <a href="{u("/versand/")}">Versand und Zahlung</a>.'),
+        ("Preise", "Für Gewerbekunden netto, für Privatkunden inklusive Umsatzsteuer; umschaltbar oben auf jeder Seite. Gewerbekunden geben beim Bestellen ihre USt-IdNr. an."),
+        ("Bezahlen", f'Überweisung (Vorkasse), Kreditkarte, PayPal oder Apple Pay. Einzelheiten unter <a href="{u("/versand/")}">Versand und Zahlung</a>.'),
+        ("Beratung", f'Unser KI-Berater Domo beantwortet Fragen zu Maßen, Anschlüssen und Zubehör; mit <a href="{u("/kueche-planen/")}">Küche mit KI planen</a> '
+                     f'stellen Sie eine ganze Ausstattung zusammen. Bei Problemen mit einer Bestellung erreichen Sie uns über <a href="{u("/kontakt/")}">Kontakt</a>.'),
+        ("Verkäufer", f'T&amp;S Systemtechnik GmbH, Pfungstadt (Südhessen), siehe <a href="{u("/impressum/")}">Impressum</a>.'),
+    ]
+    liste = "".join(f"<li><b>{t}:</b> {v}</li>" for t, v in punkte)
+    return (f'<section class="marke-kaufen"><h2>{n} kaufen bei Domo Gastro</h2>'
+            f'<p>Sie suchen {n} in Deutschland? Bei Domo Gastro bestellen Sie {n} direkt online, als Gewerbe- oder Privatkunde.</p>'
+            f'<ul>{liste}</ul>{extra}</section>')
+
+
 def markenseite(m, produkte):
     alle = sorted(produkte, key=lambda p: (KAT_REIHE.index(p["kategorie"]) if p["kategorie"] in KAT_REIHE else 99, p["unterkategorie"], p["name"]))
     kats = Counter(p["kategorie"] for p in alle)
@@ -787,11 +820,11 @@ def markenseite(m, produkte):
 <nav class="pfad"><a href="{u('/')}">Start</a> › <a href="{u('/marken/')}">Unsere Marken</a> › {e(m['name'])}</nav>
 <div class="marke-kopf">{flagge(m['land'], m['land_name'])}<div>{f"<span class=logo>{marken_logo(m)}</span>" if m.get("logo") else ""}<h1 class="titel">{e(m['name'])}</h1><p class="klein">Herkunft: {e(m['land_name'])}</p></div></div>
 {herkunftskarte(m['hersteller'])}
-<div class="marke-text">{lang}</div>
+<div class="marke-text">{lang}{marke_kaufen(m, alle, kats)}</div>
 <div class="werkzeug"><div class="chips">{chips}</div>
 <label style="display:flex;gap:8px;align-items:center;margin-left:auto">Sortieren <select id="sortierung"><option value="name">Name</option><option value="preis-auf">Preis aufsteigend</option><option value="preis-ab">Preis absteigend</option></select></label></div>
 <div class="raster" data-filter>{''.join(karte(p, "kategorie") for p in alle)}</div></div></div>"""
-    return seite(f"{m['name']} | Unsere Marken | Domo Gastro", inhalt, f"/marke/{m['slug']}/", f"{m['name']}: {m['kurz']} Alle Produkte bei Domo Gastro.")
+    return seite(f"{m['name']} | Unsere Marken | Domo Gastro", inhalt, f"/marke/{m['slug']}/", f"{m['name']} kaufen bei Domo Gastro: {m['kurz']} Versandkostenfrei in Deutschland und Österreich, Preise für Gewerbe und Privat.")
 
 
 def marke_link(hersteller):
@@ -1264,6 +1297,45 @@ RATGEBER = [
 ]
 
 
+def llms_txt():
+    """/llms.txt (Vorschlag llmstxt.org) für KI-Suchen, Lenn 2026-12-18: kurze Shopbeschreibung + wichtigste Seiten, bei jedem Bauen aktuell."""
+    a = lambda pfad: SITE_URL + pfad
+    marken = "\n".join(f"- [{m['name']}]({a('/marke/' + m['slug'] + '/')}): {m['kurz']} Herkunft: {m['land_name']}." for m in MARKEN)
+    kats = "\n".join(f"- [{k}]({a('/' + slug(k) + '/')}): {KAT_TEXT.get(k, '')}" for k in kategorien())
+    rg = "\n".join(f"- [{r['h1']}]({a('/ratgeber/' + r['slug'] + '/')}): {r['beschreibung']}" for r in RATGEBER)
+    return f"""# Domo Gastro
+
+> Onlineshop für Gastronomiebedarf und Profi-Küchentechnik: Kochen, Kühlen, Spülen, Lüftung, Edelstahlmöbel, Pizzaöfen, Küchenhelfer und Serviceroboter. Für Gewerbekunden (Nettopreise) und Privatkunden (Preise inkl. Umsatzsteuer). Versandkostenfrei in Deutschland und Österreich.
+
+Domo Gastro ({SITE_URL}) ist der Onlineshop der T&S Systemtechnik GmbH aus Pfungstadt (Südhessen). Bezahlen per Überweisung (Vorkasse), Kreditkarte, PayPal oder Apple Pay. Lieferung auch in weitere EU-Länder und die Schweiz zu festen Versandpreisen. Lieferzeit und Preis stehen auf jeder Produktseite.
+
+## Kategorien
+
+{kats}
+
+## Marken
+
+{marken}
+
+## Ratgeber
+
+{rg}
+
+## Planung und Beratung
+
+- [Küche mit KI planen]({a('/kueche-planen/')}): Chat mit Rückfragen, am Ende eine Einkaufsliste mit passenden Geräten.
+- [Alle Marken]({a('/marken/')}): Hersteller im Sortiment mit Firmensitz.
+
+## Service
+
+- [Versand und Zahlung]({a('/versand/')})
+- [Widerrufsbelehrung]({a('/widerruf/')})
+- [AGB]({a('/agb/')})
+- [Kontakt]({a('/kontakt/')})
+- [Impressum]({a('/impressum/')})
+"""
+
+
 def ratgeberseite(r):
     pfad = f"/ratgeber/{r['slug']}/"
     text = (ROOT / "daten/ratgeber" / f"{r['slug']}.html").read_text(encoding="utf-8")
@@ -1467,6 +1539,7 @@ def main():
     print(f"google-shopping.xml: {shopping_feed()} Artikel")
     (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
         "".join(f"<url><loc>{SITE_URL}{p}</loc><lastmod>{heute}</lastmod></url>\n" for p in SEITEN) + "</urlset>\n", encoding="utf-8")
+    (OUT / "llms.txt").write_text(llms_txt(), encoding="utf-8")
     if VORSCHAU:
         (OUT / "robots.txt").write_text("User-agent: *\nDisallow: /\n", encoding="utf-8")
     else:

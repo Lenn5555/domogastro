@@ -1,5 +1,5 @@
 {
- "_hinweis": "Markenleiste „Unsere Marken“ auf der Startseite und Markenseiten /marke/<slug>/ (Lenn 2026-12-01). Reihenfolge = Reihenfolge in der Leiste. land: de, fr, es, it, cn (Flaggen in build_site.py). logo: Pfad unter seite/ (leer = Schriftzug). hersteller = Wert im Feld hersteller der Produkte. sitz: Firmensitz des Herstellers (Ort, lat, lon) für die Herkunftskarte; Umrisse in daten/karten.json (werkzeuge/karten_bauen.py).",
+ "_hinweis": "Markenleiste „Unsere Marken“ auf der Startseite und Markenseiten /marke/<slug>/ (Lenn 2026-12-01). Reihenfolge = Reihenfolge in der Leiste. land: de, fr, es, it, cn (Flaggen in build_site.py). logo: Pfad unter seite/ (leer = Schriftzug). hersteller = Wert im Feld hersteller der Produkte. sitz: Firmensitz des Herstellers (Ort, lat, lon) für die Herkunftskarte; Umrisse in daten/karten.json (werkzeuge/karten_bauen.py). kaufen = optionale Zusatzsätze für den Abschnitt „<Marke> kaufen bei Domo Gastro“ (KI-Suche, Lenn 2026-12-18).",
  "marken": [
   {
    "hersteller": "T&S",
@@ -38,7 +38,10 @@
     "ort": "Corbas bei Lyon",
     "lat": 45.6676,
     "lon": 4.9019
-   }
+   },
+   "kaufen": [
+    "Die Module der Kochlinien 600 und 700 passen jeweils nur zu Geräten derselben Linie. Achten Sie beim Zusammenstellen einer Kochzeile deshalb darauf, alle Module aus einer Linie zu wählen."
+   ]
   },
   {
    "hersteller": "Prismafood",
@@ -57,7 +60,10 @@
     "ort": "Valvasone (Pordenone)",
     "lat": 45.996,
     "lon": 12.866
-   }
+   },
+   "kaufen": [
+    "Zu den Pizzaöfen finden Sie das passende Untergestell als Zubehör direkt auf der jeweiligen Produktseite. Große Geräte wie Pizzaöfen liefern wir per Spedition bis Bordsteinkante; die Spedition meldet sich vorher telefonisch."
+   ]
   },
   {
    "hersteller": "Lacor",
