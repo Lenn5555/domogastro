@@ -802,7 +802,6 @@ def marke_kaufen(m, alle, kats):
         ("Bezahlen", f'Überweisung (Vorkasse), Kreditkarte, PayPal oder Apple Pay. Einzelheiten unter <a href="{u("/versand/")}">Versand und Zahlung</a>.'),
         ("Beratung", f'Unser KI-Berater Domo beantwortet Fragen zu Maßen, Anschlüssen und Zubehör; mit <a href="{u("/kueche-planen/")}">Küche mit KI planen</a> '
                      f'stellen Sie eine ganze Ausstattung zusammen. Bei Problemen mit einer Bestellung erreichen Sie uns über <a href="{u("/kontakt/")}">Kontakt</a>.'),
-        ("Verkäufer", f'T&amp;S Systemtechnik GmbH, Pfungstadt (Südhessen), siehe <a href="{u("/impressum/")}">Impressum</a>.'),
     ]
     liste = "".join(f"<li><b>{t}:</b> {v}</li>" for t, v in punkte)
     return (f'<section class="marke-kaufen"><h2>{n} kaufen bei Domo Gastro</h2>'
