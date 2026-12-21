@@ -50,6 +50,9 @@ for _z in (ROOT / "daten/preis-anpassung.csv").read_text(encoding="utf-8").split
 for _p in PRODUKTE:
     if _p["sku"] in _PREIS and not _p.get("varianten"):
         _p["preis_netto"] = _PREIS[_p["sku"]]
+    for _v in _p.get("varianten") or []:  # Haubenbreiten usw. (Lenn 2026-12-21: 5 % unter METRO auch für Varianten)
+        if _v.get("sku") in _PREIS:
+            _v["preis_netto"] = _PREIS[_v["sku"]]
 # Tellerwärmer und Tellerstapler (T&S-Artikel) kommen von Mobile Containing (Lenn 2026-12-03); Casselin-Tellerwärmer bleiben Casselin
 for _p in PRODUKTE:
     if _p.get("hersteller") not in ("Casselin", "Prismafood") and re.search(r"Tellerw[äa]rmer|Tellerstapler", _p["name"], re.I):
