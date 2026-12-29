@@ -1,6 +1,6 @@
 {
 "_hinweis": "Erzeugt von werkzeuge/skyrainbow_lager.py (täglich per Workflow lager.yml) – nicht von Hand ändern.",
-"stand": "2026-12-23 20:34 UTC",
+"stand": "2026-12-29 21:47 UTC",
 "bestand": {
 "7880-4-Wheels": 4,
 "7880-4Wheels-H": 8,
@@ -279,7 +279,7 @@
 "7880-THSTR126BL1": 33,
 "7880-THSTR126BR1": 12,
 "7880-THSTR126SBL1": 2,
-"7880-THSTR126SBR1": 14,
+"7880-THSTR126SBR1": 13,
 "7880-THSTR127BL1": 6,
 "7880-THSTR127BM1": 29,
 "7880-THSTR127BM2": 10,
@@ -353,7 +353,7 @@
 "7880-THWBS1R204S": 16,
 "7880-THWBS1R63S": 1,
 "7880-THWBS1R64S": 25,
-"7880-THWBS1R65": 19,
+"7880-THWBS1R65": 18,
 "7880-THWBS1R83S": 11,
 "7880-THWBS1R84S": 5,
 "7880-THWBS2R103S": 0,
