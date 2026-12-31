@@ -1,6 +1,6 @@
 {
 "_hinweis": "Erzeugt von werkzeuge/skyrainbow_lager.py (täglich per Workflow lager.yml) – nicht von Hand ändern.",
-"stand": "2026-12-29 21:47 UTC",
+"stand": "2026-12-31 21:18 UTC",
 "bestand": {
 "7880-4-Wheels": 4,
 "7880-4Wheels-H": 8,
@@ -22,7 +22,7 @@
 "7880-GD-THLG": 13,
 "7880-GD-THLModelle": 67,
 "7880-GD-THP": 290,
-"7880-GD-THPZ": 397,
+"7880-GD-THPZ": 396,
 "7880-GD-THS": 274,
 "7880-GD-THS9-SET2": 504,
 "7880-GD-THSAI": 82,
