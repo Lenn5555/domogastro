@@ -138,5 +138,110 @@
   "passt_zu": [
    "7890-CFRPE2440"
   ]
+ },
+ "7890-CCI2": {
+  "text": "Servierwagen 2 Böden von Casselin für die Profiküche. Rostfreier Stahl; 4 Räder, 2 mit Bremse; Tragfähigkeit: 120 kg.",
+  "merkmale": [
+   "Rostfreier Stahl",
+   "4 Räder, 2 mit Bremse",
+   "Tragfähigkeit: 120 kg",
+   "Abmessungen der Böden: B 823 x T 503 mm",
+   "Nutzbare Abmessungen der Böden: B 755 x T 440 mm",
+   "Abstand zwischen den Böden: 570 mm",
+   "Einfache Montage"
+  ],
+  "masse_mm": {
+   "breite": 850,
+   "tiefe": 525,
+   "hoehe": 945
+  },
+  "gewicht_kg": 10.15
+ },
+ "7890-CCI3": {
+  "text": "Servierwagen 3 Böden von Casselin für die Profiküche. Rostfreier Stahl; 4 Räder, 2 mit Bremse; Tragfähigkeit: 120 kg.",
+  "merkmale": [
+   "Rostfreier Stahl",
+   "4 Räder, 2 mit Bremse",
+   "Tragfähigkeit: 120 kg",
+   "Abmessungen der Böden: B 823 x T 503 mm",
+   "Nutzbare Abmessungen der Böden: B 755 x T 440 mm",
+   "Abstand oben/Mitte: 275 mm",
+   "Abstand Mitte/unten: 270 mm",
+   "Einfache Montage"
+  ],
+  "masse_mm": {
+   "breite": 850,
+   "tiefe": 525,
+   "hoehe": 945
+  },
+  "gewicht_kg": 13.9
+ },
+ "7890-CCP3": {
+  "text": "Hot-Dog Spiesstoaster 3 von Casselin für die Profiküche. Edelstahl; 3 Spieße aus eloxiertem Aluminium, Höhe 185 mm; Ein/Aus-Schalter mit Kontrollleuchte.",
+  "merkmale": [
+   "Edelstahl",
+   "3 Spieße aus eloxiertem Aluminium, Höhe 185 mm",
+   "Ein/Aus-Schalter mit Kontrollleuchte",
+   "Leistung: 110 W / 230 V"
+  ],
+  "masse_mm": {
+   "breite": 220,
+   "tiefe": 220,
+   "hoehe": 250
+  },
+  "gewicht_kg": 2.5
+ },
+ "7890-CCP4": {
+  "text": "Hot-Dog Spiesstoaster 4 von Casselin für die Profiküche. Edelstahl; 4 Spieße aus eloxiertem Aluminium, Höhe 185 mm; Ein/Aus-Schalter mit Kontrollleuchte.",
+  "merkmale": [
+   "Edelstahl",
+   "4 Spieße aus eloxiertem Aluminium, Höhe 185 mm",
+   "Ein/Aus-Schalter mit Kontrollleuchte",
+   "Leistung: 110 W / 230 V"
+  ],
+  "masse_mm": {
+   "breite": 260,
+   "tiefe": 300,
+   "hoehe": 290
+  },
+  "gewicht_kg": 4.3
+ },
+ "7890-CCBM3V": {
+  "text": "Speisen-Ausgabewagen, 3 x GN 1/1 von Casselin für die Profiküche. Edelstahl 18/10; 3 tiefgezogene Becken für GN 1/1; Temperatur je Becken getrennt regelbar von 0 °C bis 90 °C.",
+  "merkmale": [
+   "Edelstahl 18/10",
+   "3 tiefgezogene Becken für GN 1/1",
+   "Temperatur je Becken getrennt regelbar von 0 °C bis 90 °C",
+   "Je Becken ein Ablaufhahn",
+   "Überhitzungsschutz durch Thermostat",
+   "Ein/Aus-Schalter mit Kontrollleuchte und Heizanzeige",
+   "4 Lenkrollen, 2 mit Bremse",
+   "Leistung: 2,1 kW / 230 V"
+  ],
+  "masse_mm": {
+   "breite": 1250,
+   "tiefe": 700,
+   "hoehe": 900
+  },
+  "gewicht_kg": 54.0
+ },
+ "7890-CDEC10": {
+  "text": "Heißwasser-Spender 10L von Casselin für die Profiküche. Edelstahlgehäuse und Deckel; Doppelwandiges Edelstahlgehäuse; Füllstandsanzeige.",
+  "merkmale": [
+   "Edelstahlgehäuse und Deckel",
+   "Doppelwandiges Edelstahlgehäuse",
+   "Füllstandsanzeige",
+   "Fassungsvermögen: 10 Liter",
+   "Temperatur stufenlos regelbar von 30°C bis 100°C",
+   "Sicherheitsthermostat mit zugänglicher Reset-Taste",
+   "Antitropf Wasserhahn",
+   "Leistung: 1,6 kW / 230 V"
+  ],
+  "masse_mm": {
+   "breite": 225,
+   "tiefe": 225,
+   "hoehe": 470
+  },
+  "gewicht_kg": 2.5
  }
 }
